@@ -1,0 +1,266 @@
+{
+  "cover": {
+    "src": "/assets/optimized/fitness/cover.webp",
+    "width": 1600,
+    "height": 900,
+    "small": "/assets/optimized/fitness/cover-720.webp",
+    "smallWidth": 720
+  },
+  "pages": [
+    {
+      "width": 1440,
+      "height": 2674,
+      "segments": [
+        {
+          "src": "/assets/optimized/fitness/page-01-1.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-01-1-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-01-2.webp",
+          "width": 1440,
+          "height": 1234,
+          "small": "/assets/optimized/fitness/page-01-2-720.webp",
+          "smallWidth": 720
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 2631,
+      "segments": [
+        {
+          "src": "/assets/optimized/fitness/page-02-1.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-02-1-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-02-2.webp",
+          "width": 1440,
+          "height": 1191,
+          "small": "/assets/optimized/fitness/page-02-2-720.webp",
+          "smallWidth": 720
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 3359,
+      "segments": [
+        {
+          "src": "/assets/optimized/fitness/page-03-1.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-03-1-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-03-2.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-03-2-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-03-3.webp",
+          "width": 1440,
+          "height": 479,
+          "small": "/assets/optimized/fitness/page-03-3-720.webp",
+          "smallWidth": 720
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 717,
+      "segments": [
+        {
+          "src": "/assets/optimized/fitness/page-04-1.webp",
+          "width": 1440,
+          "height": 717,
+          "small": "/assets/optimized/fitness/page-04-1-720.webp",
+          "smallWidth": 720
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 1790,
+      "segments": [
+        {
+          "src": "/assets/optimized/fitness/page-05-1.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-05-1-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-05-2.webp",
+          "width": 1440,
+          "height": 350,
+          "small": "/assets/optimized/fitness/page-05-2-720.webp",
+          "smallWidth": 720
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 1879,
+      "segments": [
+        {
+          "src": "/assets/optimized/fitness/page-06-1.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-06-1-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-06-2.webp",
+          "width": 1440,
+          "height": 439,
+          "small": "/assets/optimized/fitness/page-06-2-720.webp",
+          "smallWidth": 720
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 3779,
+      "segments": [
+        {
+          "src": "/assets/optimized/fitness/page-07-1.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-07-1-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-07-2.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-07-2-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-07-3.webp",
+          "width": 1440,
+          "height": 899,
+          "small": "/assets/optimized/fitness/page-07-3-720.webp",
+          "smallWidth": 720
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 3938,
+      "segments": [
+        {
+          "src": "/assets/optimized/fitness/page-08-1.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-08-1-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-08-2.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-08-2-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-08-3.webp",
+          "width": 1440,
+          "height": 1058,
+          "small": "/assets/optimized/fitness/page-08-3-720.webp",
+          "smallWidth": 720
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 3888,
+      "segments": [
+        {
+          "src": "/assets/optimized/fitness/page-09-1.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-09-1-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-09-2.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-09-2-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-09-3.webp",
+          "width": 1440,
+          "height": 1008,
+          "small": "/assets/optimized/fitness/page-09-3-720.webp",
+          "smallWidth": 720
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 3275,
+      "segments": [
+        {
+          "src": "/assets/optimized/fitness/page-10-1.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-10-1-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-10-2.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-10-2-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-10-3.webp",
+          "width": 1440,
+          "height": 395,
+          "small": "/assets/optimized/fitness/page-10-3-720.webp",
+          "smallWidth": 720
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 3243,
+      "segments": [
+        {
+          "src": "/assets/optimized/fitness/page-11-1.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-11-1-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-11-2.webp",
+          "width": 1440,
+          "height": 1440,
+          "small": "/assets/optimized/fitness/page-11-2-720.webp",
+          "smallWidth": 720
+        },
+        {
+          "src": "/assets/optimized/fitness/page-11-3.webp",
+          "width": 1440,
+          "height": 363,
+          "small": "/assets/optimized/fitness/page-11-3-720.webp",
+          "smallWidth": 720
+        }
+      ]
+    }
+  ]
+}

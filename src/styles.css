@@ -2301,7 +2301,7 @@ h3 {
   justify-self: center;
   display: inline-flex;
   align-items: center;
-  gap: clamp(36px, 4.6vw, 86px);
+  gap: clamp(18px, 3vw, 56px);
   min-height: 54px;
   padding: 0;
 }
@@ -2319,6 +2319,7 @@ h3 {
   font-weight: 340;
   letter-spacing: 0;
   cursor: pointer;
+  white-space: nowrap;
   transition:
     color 280ms ease,
     font-weight 280ms ease,
@@ -2998,7 +2999,7 @@ h3 {
 @media (max-width: 1360px) {
   .project-tabs button {
     padding: 0;
-    font-size: 36px;
+    font-size: clamp(22px, 2.4vw, 32px);
   }
 
   .project-hero-card {
@@ -4498,5 +4499,51 @@ h3 {
 
   .contact-row-static {
     font-size: 14px;
+  }
+}
+
+/* Long PDF pages retain their readable width; only nearby image tiles stay mounted. */
+.portfolio-long-pages {
+  display: grid;
+  gap: 28px;
+  padding: 24px 5vw 64px;
+  scroll-snap-type: none;
+}
+
+.portfolio-long-page {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #15151a;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+}
+
+.portfolio-tile {
+  width: 100%;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.portfolio-tile img {
+  width: 100%;
+  height: auto;
+  display: block;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 600px) {
+  .portfolio-detail-heading {
+    width: calc(100% - 40px);
+    padding: 90px 0 16px;
+  }
+
+  .portfolio-detail-heading h1 {
+    font-size: 28px;
+  }
+
+  .portfolio-long-pages {
+    padding-top: 12px;
+    gap: 18px;
   }
 }

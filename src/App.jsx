@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import imageAssets from "./image-assets.json";
+import fitnessPortfolio from "./fitness-portfolio.json";
 import {
   ChevronRight,
   Copy,
@@ -32,6 +33,8 @@ const workExperiences = [
 const projects = [
   {
     id: "crm",
+    copyKey: 0,
+    tabLabel: "CRM",
     title: "CRM销售管理系统",
     description:
       "围绕销售线索、客户跟进、商机推进与数据看板搭建的一套 B 端产品设计，强调高频任务效率、信息层级与跨角色协作。",
@@ -41,7 +44,18 @@ const projects = [
     meta: "PC端",
   },
   {
+    id: "fitness",
+    copyKey: "fitness",
+    title: "健身app",
+    detailTitle: "燃野健身APP",
+    meta: "c端-app",
+    image: assetPath(fitnessPortfolio.cover.src),
+    gallery: fitnessPortfolio.pages,
+    segmented: true,
+  },
+  {
     id: "xiangchuang",
+    copyKey: 1,
     title: "翔创官网",
     description:
       "围绕企业品牌展示、业务介绍与线索转化进行官网体验优化，后续可补充视觉稿、页面结构与上线沉淀。",
@@ -52,6 +66,7 @@ const projects = [
   },
   {
     id: "rongchang",
+    copyKey: 2,
     title: "荣昌数智贷",
     description:
       "面向金融业务场景的产品体验设计，后续可补充核心流程、风控信息层级、表单体验与关键页面截图。",
@@ -62,6 +77,7 @@ const projects = [
   },
   {
     id: "dashboard",
+    copyKey: 3,
     title: "数据大屏",
     description:
       "聚焦数据指标、驾驶舱布局与动态展示节奏，后续可补充大屏视觉、数据模块与动效说明。",
@@ -72,7 +88,7 @@ const projects = [
   },
 ];
 
-const projectTabs = ["CRM", "翔创官网", "荣昌数智贷", "数据大屏"];
+const projectTabs = projects.map((project) => project.tabLabel || project.title);
 
 const heroTitle = "孟肖依的个人作品集网站";
 const legacyHeroTitle = "孟肖依的个人网站";
@@ -88,7 +104,7 @@ function assetPath(path) {
 }
 
 const imageMetadata = Object.fromEntries(
-  Object.values(imageAssets).map((entry) => [assetPath(entry.src), entry]),
+  [...Object.values(imageAssets), fitnessPortfolio.cover].map((entry) => [assetPath(entry.src), entry]),
 );
 
 function OptimizedImage({ src, loading = "lazy", sizes = "100vw", ...props }) {
@@ -837,7 +853,7 @@ function App() {
                 onClick={() => changeProject(tabIndex)}
                 key={tab}
               >
-                <EditableText as="span" copyId={`projects.tab.${tabIndex}`}>
+                <EditableText as="span" copyId={`projects.tab.${projects[tabIndex].copyKey}`}>
                   {tab}
                 </EditableText>
               </button>
@@ -856,10 +872,10 @@ function App() {
             <article className="project-peek project-peek-left" aria-label="上一个项目预览">
               <OptimizedImage src={previousProject.image} alt={`${previousProject.title}作品图片`} />
               <div>
-                <EditableText as="span" copyId={`project.${previousProjectIndex}.meta`}>
+                <EditableText as="span" copyId={`project.${previousProject.copyKey}.meta`}>
                   {previousProject.meta}
                 </EditableText>
-                <EditableText as="strong" copyId={`project.${previousProjectIndex}.title`}>
+                <EditableText as="strong" copyId={`project.${previousProject.copyKey}.title`}>
                   {previousProject.title}
                 </EditableText>
               </div>
@@ -885,10 +901,10 @@ function App() {
             <article className="project-peek project-peek-right" aria-label="下一个项目预览">
               <OptimizedImage src={nextProject.image} alt={`${nextProject.title}作品图片`} />
               <div>
-                <EditableText as="span" copyId={`project.${nextProjectIndex}.meta`}>
+                <EditableText as="span" copyId={`project.${nextProject.copyKey}.meta`}>
                   {nextProject.meta}
                 </EditableText>
-                <EditableText as="strong" copyId={`project.${nextProjectIndex}.title`}>
+                <EditableText as="strong" copyId={`project.${nextProject.copyKey}.title`}>
                   {nextProject.title}
                 </EditableText>
               </div>
@@ -904,7 +920,7 @@ function App() {
           </div>
 
           <div className="project-mobile-list" aria-label="项目作品列表">
-            {projects.map((project, projectIndex) => (
+            {projects.map((project) => (
               <a
                 className="project-mobile-card"
                 href={projectLink(project)}
@@ -914,10 +930,10 @@ function App() {
               >
                 <OptimizedImage src={project.image} alt={`${project.title}作品封面`} />
                 <div>
-                  <EditableText as="span" copyId={`project.${projectIndex}.meta`}>
+                  <EditableText as="span" copyId={`project.${project.copyKey}.meta`}>
                     {project.meta}
                   </EditableText>
-                  <EditableText as="strong" copyId={`project.${projectIndex}.title`}>
+                  <EditableText as="strong" copyId={`project.${project.copyKey}.title`}>
                     {project.title}
                   </EditableText>
                 </div>
@@ -1005,6 +1021,50 @@ function App() {
   );
 }
 
+// Mount only nearby tiles; fixed aspect ratios preserve scroll position when unloading.
+function PortfolioTile({ tile, alt, first }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(first);
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
+    }, { rootMargin: "900px 0px" });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="portfolio-tile" style={{ aspectRatio: `${tile.width} / ${tile.height}` }}>
+      {visible && <img src={assetPath(tile.src)}
+        srcSet={`${assetPath(tile.small)} ${tile.smallWidth}w, ${assetPath(tile.src)} ${tile.width}w`}
+        sizes="(max-width: 1200px) 90vw, 1080px"
+        width={tile.width} height={tile.height} alt={alt}
+        decoding="async" fetchPriority={first ? "high" : "auto"}
+        draggable={false} onDragStart={(event) => event.preventDefault()} />}
+    </div>
+  );
+}
+
+function SegmentedPortfolioGallery({ project }) {
+  return (
+    <div className="portfolio-detail-pages portfolio-long-pages"
+      onContextMenu={(event) => event.preventDefault()}>
+      {project.gallery.map((page, pageIndex) => (
+        <figure className="portfolio-long-page" key={pageIndex}
+          aria-label={`${project.detailTitle}作品集第${pageIndex + 1}页`}>
+          {page.segments.map((tile, tileIndex) => (
+            <PortfolioTile key={tile.src} tile={tile} first={pageIndex === 0 && tileIndex === 0}
+              alt={`${project.detailTitle}作品集第${pageIndex + 1}页，第${tileIndex + 1}部分`} />
+          ))}
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 function PortfolioDetailPage({ project, copyNotice, onContactClick }) {
   return (
     <main className="portfolio-detail-page">
@@ -1037,9 +1097,10 @@ function PortfolioDetailPage({ project, copyNotice, onContactClick }) {
 
       <header className="portfolio-detail-heading">
         <span>{project.meta}</span>
-        <h1>{project.title}</h1>
+        <h1>{project.detailTitle || project.title}</h1>
       </header>
 
+      {project.segmented ? <SegmentedPortfolioGallery project={project} /> : (
       <div className="portfolio-detail-pages">
         {project.gallery.map((page, index) => (
           <figure className="portfolio-detail-page-frame" key={page}>
@@ -1056,6 +1117,7 @@ function PortfolioDetailPage({ project, copyNotice, onContactClick }) {
           </figure>
         ))}
       </div>
+      )}
     </main>
   );
 }
