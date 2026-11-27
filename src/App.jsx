@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import imageAssets from "./image-assets.json";
-import fitnessPortfolio from "./fitness-portfolio.json";
 import {
   ChevronRight,
   Copy,
@@ -42,16 +41,6 @@ const projects = [
     gallery: portfolioPages("portfolio-crm", 39, 2),
     tags: ["CRM", "SaaS", "B端体验", "数据看板"],
     meta: "PC端",
-  },
-  {
-    id: "fitness",
-    copyKey: "fitness",
-    title: "健身app",
-    detailTitle: "燃野健身APP",
-    meta: "c端-app",
-    image: assetPath(fitnessPortfolio.cover.src),
-    gallery: fitnessPortfolio.pages,
-    segmented: true,
   },
   {
     id: "xiangchuang",
@@ -104,7 +93,7 @@ function assetPath(path) {
 }
 
 const imageMetadata = Object.fromEntries(
-  [...Object.values(imageAssets), fitnessPortfolio.cover].map((entry) => [assetPath(entry.src), entry]),
+  Object.values(imageAssets).map((entry) => [assetPath(entry.src), entry]),
 );
 
 function OptimizedImage({ src, loading = "lazy", sizes = "100vw", ...props }) {
