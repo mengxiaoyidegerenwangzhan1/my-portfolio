@@ -4738,3 +4738,39 @@ html[data-portfolio-motion] .project-hero-card:hover::after { animation:none;opa
  .hero .hero-title,.hero-lead span,.hero-actions,.contact-panel { opacity:1;transform:none;animation:none; }
  .hero-right-glow { animation:none; }
 }
+
+/* V2.2.1 — localized pointer light and a fixed, reusable star pool. */
+.portfolio-pointer-layer {
+  position: fixed; inset: 0; z-index: 70; overflow: hidden;
+  pointer-events: none; isolation: isolate; contain: layout style paint;
+}
+.portfolio-pointer-halo {
+  position: absolute; left: 0; top: 0; width: 128px; height: 128px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(225,195,255,.15) 0%, rgba(161,139,255,.09) 24%, rgba(123,110,255,.035) 48%, transparent 70%);
+  opacity: 0; transform: translate3d(-160px,-160px,0);
+  transition: opacity 180ms ease-out;
+}
+.portfolio-pointer-layer[data-pointer-active="true"] .portfolio-pointer-halo {
+  opacity: .88;
+}
+.portfolio-pointer-star {
+  position: absolute; top: 0; left: 0; width: 4px; height: 4px;
+  border-radius: 50%; background: #f6eaff;
+  box-shadow: 0 0 7px rgba(194,149,255,.68);
+  opacity: 0; pointer-events: none;
+}
+.portfolio-pointer-star:nth-child(2n)::before,
+.portfolio-pointer-star:nth-child(2n)::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1px;
+  background: linear-gradient(90deg,transparent,rgba(250,235,255,.85),transparent);
+  transform: translate(-50%,-50%);
+}
+.portfolio-pointer-star:nth-child(2n)::after { transform: translate(-50%,-50%) rotate(90deg); }
+html[data-portfolio-motion="lite"] .portfolio-pointer-halo {
+  background: radial-gradient(circle, rgba(225,195,255,.12) 0%, rgba(161,139,255,.06) 30%, transparent 70%);
+}
+@media (prefers-reduced-motion: reduce), (any-hover: none), (any-pointer: coarse) and (not (any-pointer: fine)) {
+  .portfolio-pointer-layer { display: none; }
+}
+html[data-page-hidden="true"] .portfolio-pointer-layer { visibility: hidden; }

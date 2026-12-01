@@ -240,50 +240,86 @@ function EditableText({ as: Tag = "span", copyId, children, elementRef, ...props
 }
 
 // Pointer particles update only this small overlay, never the page content.
-function StarTrails({ experienceRef }) {
-  const [stars, setStars] = useState([]);
+function StarTrails() {
   const overlayRef = useRef(null);
-
   useEffect(() => {
-    const main = overlayRef.current?.parentElement;
-    if (!main || !richMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timers = new Set();
-    let lastFrame = 0;
-    let nextId = 0;
-    const onPointerMove = (event) => {
-      const now = performance.now();
-      if (document.hidden || event.pointerType === "touch" || now - lastFrame < 100) return;
-      lastFrame = now;
-      const section = experienceRef.current;
-      if (section?.contains(event.target)) {
-        const rect = section.getBoundingClientRect();
-        section.style.setProperty("--about-x", `${((event.clientX - rect.left) / rect.width) * 100}%`);
-        section.style.setProperty("--about-y", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+    const layer = overlayRef.current;
+    if (!layer) return;
+    const mouseMedia = window.matchMedia("(any-hover: hover) and (any-pointer: fine)");
+    const reducedMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const halo = layer.querySelector(".portfolio-pointer-halo");
+    const stars = Array.from(layer.querySelectorAll(".portfolio-pointer-star"));
+    const animations = new Array(stars.length);
+    if (!halo || !stars.length) return;
+    let frame = 0, active = false, x = 0, y = 0, tx = 0, ty = 0;
+    let lastStar = -Infinity, lastX = -Infinity, lastY = -Infinity, index = 0;
+    const duration = richMotion ? 540 : 470;
+    const interval = richMotion ? 90 : 125;
+    const draw = (now) => {
+      frame = 0;
+      if (!active) return;
+      x += (tx - x) * .34;
+      y += (ty - y) * .34;
+      if (Math.abs(tx - x) + Math.abs(ty - y) < .8) { x = tx; y = ty; }
+      halo.style.transform = `translate3d(${x - 64}px,${y - 64}px,0)`;
+      if (now - lastStar >= interval && Math.hypot(tx - lastX, ty - lastY) >= 9) {
+        const slot = index++ % stars.length;
+        const star = stars[slot];
+        animations[slot]?.cancel();
+        const drift = slot % 2 ? 6 : -6;
+        if (typeof star.animate === "function") {
+          animations[slot] = star.animate([
+            { opacity: .78, transform: `translate3d(${tx - 2}px,${ty - 2}px,0) scale(1)` },
+            { opacity: 0, transform: `translate3d(${tx + drift - 2}px,${ty - 14}px,0) scale(.4)` }
+          ], { duration, easing: "ease-out", fill: "none" });
+        }
+        lastStar = now; lastX = tx; lastY = ty;
       }
-      const id = nextId++;
-      const star = { id, x: event.clientX, y: event.clientY, size: 4 + (id % 4),
-        driftX: id % 2 === 0 ? -10 : 10, driftY: -18 - (id % 5) * 4 };
-      setStars((items) => [...items.slice(-5), star]);
-      const timer = window.setTimeout(() => {
-        timers.delete(timer);
-        setStars((items) => items.filter((item) => item.id !== id));
-      }, 600);
-      timers.add(timer);
+      if (x !== tx || y !== ty) frame = requestAnimationFrame(draw);
     };
-    main.addEventListener("pointermove", onPointerMove, { passive: true });
+    const stop = () => {
+      active = false;
+      layer.dataset.pointerActive = "false";
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      animations.forEach(animation => animation?.cancel());
+      lastStar = -Infinity; lastX = -Infinity; lastY = -Infinity;
+    };
+    const onMove = (event) => {
+      if (!mouseMedia.matches || reducedMedia.matches || document.hidden || event.pointerType === "touch") return;
+      tx = event.clientX; ty = event.clientY;
+      if (!active) {
+        x = tx; y = ty;
+        active = true;
+        layer.dataset.pointerActive = "true";
+      }
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+    const onOut = (event) => { if (!event.relatedTarget) stop(); };
+    const onVisibility = () => { if (document.hidden) stop(); };
+    const onPreference = () => { if (!mouseMedia.matches || reducedMedia.matches) stop(); };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerout", onOut, { passive: true });
+    window.addEventListener("blur", stop);
+    document.addEventListener("visibilitychange", onVisibility);
+    mouseMedia.addEventListener?.("change", onPreference);
+    reducedMedia.addEventListener?.("change", onPreference);
     return () => {
-      main.removeEventListener("pointermove", onPointerMove);
-      timers.forEach((timer) => window.clearTimeout(timer));
+      stop();
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerout", onOut);
+      window.removeEventListener("blur", stop);
+      document.removeEventListener("visibilitychange", onVisibility);
+      mouseMedia.removeEventListener?.("change", onPreference);
+      reducedMedia.removeEventListener?.("change", onPreference);
     };
-  }, [experienceRef]);
-
+  }, []);
   return (
-    <div ref={overlayRef} className="star-trails global-star-trails" aria-hidden="true">
-      {stars.map((star) => <span key={star.id} style={{
-        "--trail-x": `${star.x}px`, "--trail-y": `${star.y}px`,
-        "--trail-size": `${star.size}px`, "--trail-dx": `${star.driftX}px`,
-        "--trail-dy": `${star.driftY}px`,
-      }} />)}
+    <div ref={overlayRef} className="portfolio-pointer-layer" aria-hidden="true">
+      <div className="portfolio-pointer-halo" />
+      {Array.from({ length: richMotion ? 6 : 4 }, (_, index) => (
+        <span className="portfolio-pointer-star" key={index} />
+      ))}
     </div>
   );
 }
@@ -564,7 +600,7 @@ function App() {
           ))}
         </div>
       </div>
-      <StarTrails experienceRef={experienceRef} />
+      <StarTrails />
       <header className={`site-nav ${isTopVisible ? "is-top-visible" : ""}`}>
         <a className="hero-period" href="#top" aria-label="回到首页" onClick={(event) => jumpToSection(event, "#top")}>
           <EditableText copyId="hero.period">UI&UX Designer 2022-2026</EditableText>
