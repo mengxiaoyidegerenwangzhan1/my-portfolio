@@ -4636,3 +4636,31 @@ html[data-page-hidden="true"] *::after { animation-play-state: paused !important
     transition-duration: 1ms !important;
   }
 }
+
+/* V2.1.1: subtle, opacity-only star twinkles on both desktop and mobile. */
+html[data-portfolio-motion] .contact-starfield span,
+html[data-portfolio-motion] .global-site-starfield span {
+  animation: none;
+  opacity: .26;
+  transform: none;
+  filter: none;
+}
+html[data-portfolio-motion] .contact-starfield span::before,
+html[data-portfolio-motion] .contact-starfield span::after {
+  animation: none;
+}
+@keyframes portfolioMicroTwinkle {
+  0%, 100% { opacity: .20; }
+  45% { opacity: .62; }
+  70% { opacity: .34; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-portfolio-motion] main:not(.portfolio-detail-page) .global-site-starfield span:nth-child(3n+2),
+  html[data-portfolio-motion] main > section[data-motion-visible="true"] .contact-starfield span:nth-child(4n+3) {
+    animation: portfolioMicroTwinkle 9s ease-in-out var(--star-delay, 0s) infinite;
+  }
+  html[data-portfolio-motion] main:not(.portfolio-detail-page) .global-site-starfield span:nth-child(6n+5),
+  html[data-portfolio-motion] main > section[data-motion-visible="true"] .contact-starfield span:nth-child(8n+7) {
+    animation-duration: 12s;
+  }
+}
