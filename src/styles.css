@@ -4547,3 +4547,92 @@ h3 {
     gap: 18px;
   }
 }
+
+/* Portfolio V2.1 — preserve layout and image resolution while reducing rendering work. */
+html { scroll-behavior: auto; scroll-snap-type: none; }
+.hero, .experience-section, .projects-section, .contact-section, .portfolio-detail-page-frame {
+  scroll-snap-align: none; scroll-snap-stop: normal;
+}
+.portfolio-detail-pages { scroll-snap-type: none; }
+.portfolio-detail-page-frame {
+  height: calc(100vh - 116px);
+  height: calc(100svh - 116px);
+  min-height: 260px;
+  grid-template-rows: minmax(0, 1fr);
+}
+.portfolio-detail-page-frame img { max-height: 100%; }
+.global-ambient { mix-blend-mode: normal; }
+.global-aurora { filter: blur(12px); animation-duration: 32s; }
+.global-aurora::before, .global-aurora::after { animation: none; filter: blur(12px); }
+.global-rotating-glow { filter: blur(28px); animation: none; mix-blend-mode: normal; }
+.contact-starfield span, .global-site-starfield span {
+  animation-name: portfolioStarTwinkle; filter: none; opacity: .24;
+  box-shadow: 0 0 6px rgba(210, 190, 255, .3);
+}
+.contact-starfield span::before, .contact-starfield span::after {
+  animation: none; filter: none; opacity: .30;
+}
+@keyframes portfolioStarTwinkle {
+  0%, 100% { opacity: .16; transform: scale(.85); }
+  45% { opacity: .55; transform: scale(1.15); }
+}
+.star-trails span { animation-duration: 600ms; }
+.nav-actions, .copy-toast, .personal-card, .about-pill, .work-card,
+.project-hero-card, .showcase-arrow, .portfolio-detail-contact {
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+main > section:not([data-motion-visible="true"]) .contact-starfield span,
+main > section:not([data-motion-visible="true"]) .contact-starfield span::before,
+main > section:not([data-motion-visible="true"]) .contact-starfield span::after,
+main > section:not([data-motion-visible="true"])::before,
+main > section:not([data-motion-visible="true"])::after,
+main > section:not([data-motion-visible="true"]) .experience-aurora,
+main > section:not([data-motion-visible="true"]) .id-photo-card::before {
+  animation-play-state: paused;
+}
+.portfolio-detail-page .global-aurora,
+.portfolio-detail-page .global-site-starfield span,
+.portfolio-detail-page::after { animation: none; }
+.portfolio-detail-page::after { filter: blur(12px); }
+.portfolio-detail-page .portfolio-detail-contact {
+  -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgba(28, 20, 52, .92);
+}
+html[data-portfolio-motion="lite"] .global-aurora,
+html[data-portfolio-motion="lite"] .global-aurora::before,
+html[data-portfolio-motion="lite"] .global-aurora::after,
+html[data-portfolio-motion="lite"] .global-rotating-glow,
+html[data-portfolio-motion="lite"] .contact-starfield span,
+html[data-portfolio-motion="lite"] .contact-starfield span::before,
+html[data-portfolio-motion="lite"] .contact-starfield span::after,
+html[data-portfolio-motion="lite"] .projects-section::before,
+html[data-portfolio-motion="lite"] .projects-section::after,
+html[data-portfolio-motion="lite"] .project-hero-card:hover::after,
+html[data-portfolio-motion="lite"] .experience-section.is-visible::before,
+html[data-portfolio-motion="lite"] .experience-section.is-visible::after,
+html[data-portfolio-motion="lite"] .experience-section.is-visible .experience-aurora,
+html[data-portfolio-motion="lite"] .id-photo-card::before {
+  animation: none; 
+}
+html[data-portfolio-motion="lite"] .global-aurora,
+html[data-portfolio-motion="lite"] .global-aurora::before,
+html[data-portfolio-motion="lite"] .global-aurora::after,
+html[data-portfolio-motion="lite"] .global-rotating-glow { filter: none; }
+html[data-portfolio-motion="lite"] .experience-section.is-visible .experience-aurora { opacity: .55; filter: blur(8px); }
+html[data-portfolio-motion="lite"] .nav-actions,
+html[data-portfolio-motion="lite"] .copy-toast,
+html[data-portfolio-motion="lite"] .personal-card,
+html[data-portfolio-motion="lite"] .about-pill,
+html[data-portfolio-motion="lite"] .work-card,
+html[data-portfolio-motion="lite"] .project-hero-card,
+html[data-portfolio-motion="lite"] .showcase-arrow {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html[data-portfolio-motion="lite"] .global-star-trails { display: none; }
+html[data-page-hidden="true"] *, html[data-page-hidden="true"] *::before,
+html[data-page-hidden="true"] *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  html *, html *::before, html *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

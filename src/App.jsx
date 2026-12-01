@@ -87,6 +87,57 @@ const contactPhoneDisplay = "130 9905 6059";
 const contactEmail = "443370547@qq.com";
 const editableCopyStorageKey = "mengxiaoyi-portfolio-copy";
 
+/* V2.1: conservative device hints; visual content is always identical. */
+const richMotion = typeof window !== "undefined" &&
+  window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+  (navigator.hardwareConcurrency || 4) >= 8 &&
+  (!navigator.deviceMemory || navigator.deviceMemory >= 8) &&
+  !navigator.connection?.saveData &&
+  !/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType || "");
+const starCount = richMotion ? 14 : 9;
+if (typeof document !== "undefined") {
+  document.documentElement.dataset.portfolioMotion = richMotion ? "full" : "lite";
+}
+const pointerTimes = new WeakMap();
+function allowPointerMotion(event, allowLite = false) {
+  if (event.pointerType === "touch" || document.hidden || (!richMotion && !allowLite)) return false;
+  const now = performance.now(), target = event.currentTarget;
+  if (!target || now - (pointerTimes.get(target) ?? -Infinity) < (richMotion ? 33 : 55)) return false;
+  pointerTimes.set(target, now);
+  return true;
+}
+function observeMotion() {
+  const root = document.documentElement;
+  const sync = () => { root.dataset.pageHidden = String(document.hidden); };
+  sync();
+  document.addEventListener("visibilitychange", sync);
+  const sections = document.querySelectorAll("main > section");
+  let observer;
+  if ("IntersectionObserver" in window) {
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.dataset.motionVisible = String(entry.isIntersecting);
+    }, {threshold: 0});
+    sections.forEach(section => observer.observe(section));
+  } else {
+    sections.forEach(section => { section.dataset.motionVisible = "true"; });
+  }
+  return () => { observer?.disconnect(); document.removeEventListener("visibilitychange", sync); };
+}
+const frameCallbacks = new WeakMap();
+let frameObserver;
+function watchPortfolioFrame(node, update) {
+  if (!node) return;
+  if (!("IntersectionObserver" in window)) { update(true); return; }
+  if (!frameObserver) frameObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) frameCallbacks.get(entry.target)?.(entry.isIntersecting);
+  }, {rootMargin: "900px 0px"});
+  frameCallbacks.set(node, update);
+  frameObserver.observe(node);
+  return () => { frameObserver.unobserve(node); frameCallbacks.delete(node); };
+}
+
+
 function assetPath(path) {
   const optimized = imageAssets[path.split("?")[0]];
   return `${import.meta.env.BASE_URL}${(optimized?.src || path).replace(/^\/+/, "")}`;
@@ -145,10 +196,12 @@ function HeroBackground() {
 
   useEffect(() => {
     const connection = navigator.connection;
-    if (!posterReady || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || "") ||
+    if (!richMotion || !("IntersectionObserver" in window) || !posterReady || connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType || "") ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Let the poster and text paint before downloading decorative motion.
-    const timer = window.setTimeout(() => setLoadVideo(true), 1200);
+    const timer = window.setTimeout(() => {
+      if (!document.hidden && window.scrollY < window.innerHeight * 0.75) setLoadVideo(true);
+    }, 2500);
     return () => window.clearTimeout(timer);
   }, [posterReady]);
 
@@ -161,9 +214,9 @@ function HeroBackground() {
       else video.pause();
     };
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
       updatePlayback();
-    });
+    }, { threshold: [0, 0.2] });
     observer.observe(video);
     document.addEventListener("visibilitychange", updatePlayback);
     return () => {
@@ -237,13 +290,13 @@ function StarTrails({ experienceRef }) {
 
   useEffect(() => {
     const main = overlayRef.current?.parentElement;
-    if (!main || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!main || !richMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timers = new Set();
     let lastFrame = 0;
     let nextId = 0;
     const onPointerMove = (event) => {
       const now = performance.now();
-      if (event.pointerType === "touch" || now - lastFrame < 34) return;
+      if (document.hidden || event.pointerType === "touch" || now - lastFrame < 100) return;
       lastFrame = now;
       const section = experienceRef.current;
       if (section?.contains(event.target)) {
@@ -254,11 +307,11 @@ function StarTrails({ experienceRef }) {
       const id = nextId++;
       const star = { id, x: event.clientX, y: event.clientY, size: 4 + (id % 4),
         driftX: id % 2 === 0 ? -10 : 10, driftY: -18 - (id % 5) * 4 };
-      setStars((items) => [...items.slice(-22), star]);
+      setStars((items) => [...items.slice(-5), star]);
       const timer = window.setTimeout(() => {
         timers.delete(timer);
         setStars((items) => items.filter((item) => item.id !== id));
-      }, 960);
+      }, 600);
       timers.add(timer);
     };
     main.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -302,7 +355,7 @@ function App() {
   const introTextRef = useRef(null);
   const introRoleRef = useRef(null);
   const copyTimerRef = useRef(null);
-  const scrollSnapLockRef = useRef(false);
+  useEffect(() => observeMotion(), []);
 
   const getCopy = (copyId, fallback) => {
     if (Object.prototype.hasOwnProperty.call(editableCopy, copyId)) {
@@ -402,76 +455,6 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const getSnapSections = () =>
-      ["top", "experience", "projects", "contact"]
-        .map((id) => document.getElementById(id))
-        .filter(Boolean);
-
-    const releaseLock = () => {
-      window.clearTimeout(scrollSnapLockRef.current);
-      scrollSnapLockRef.current = window.setTimeout(() => {
-        scrollSnapLockRef.current = false;
-      }, 760);
-    };
-
-    const handleWheel = (event) => {
-      if (
-        window.innerWidth <= 820 ||
-        event.ctrlKey ||
-        Math.abs(event.deltaY) < 18
-      ) {
-        return;
-      }
-
-      const sections = getSnapSections();
-      if (!sections.length) return;
-
-      event.preventDefault();
-      if (scrollSnapLockRef.current) return;
-
-      const direction = event.deltaY > 0 ? 1 : -1;
-      const scrollTop = window.scrollY;
-      const scrollTolerance = 24;
-      const currentIndex = sections.reduce((closestIndex, section, index) => {
-        const closestDistance = Math.abs(sections[closestIndex].offsetTop - scrollTop);
-        const sectionDistance = Math.abs(section.offsetTop - scrollTop);
-
-        return sectionDistance < closestDistance ? index : closestIndex;
-      }, 0);
-      const nextIndex =
-        direction > 0
-          ? sections.findIndex((section) => section.offsetTop > scrollTop + scrollTolerance)
-          : sections.reduce(
-              (targetIndex, section, index) =>
-                section.offsetTop < scrollTop - scrollTolerance ? index : targetIndex,
-              -1,
-            );
-      const boundedNextIndex =
-        nextIndex === -1
-          ? currentIndex
-          : Math.max(0, Math.min(sections.length - 1, nextIndex));
-
-      scrollSnapLockRef.current = true;
-      if (boundedNextIndex === currentIndex) {
-        releaseLock();
-        return;
-      }
-
-      window.scrollTo({
-        top: sections[boundedNextIndex].offsetTop,
-        behavior: "smooth",
-      });
-      releaseLock();
-    };
-
-    window.addEventListener("wheel", handleWheel, { passive: false });
-    return () => {
-      window.removeEventListener("wheel", handleWheel);
-      window.clearTimeout(scrollSnapLockRef.current);
-    };
-  }, []);
-
-  useEffect(() => {
     const card = introCardRef.current;
     const title = introTitleRef.current;
     const introText = introTextRef.current;
@@ -512,6 +495,7 @@ function App() {
   }, []);
 
   const moveHeroLight = (event) => {
+    if (!allowPointerMotion(event)) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
     const y = ((event.clientY - rect.top) / rect.height) * 100;
@@ -521,6 +505,7 @@ function App() {
   };
 
   const moveTitleLight = (event) => {
+    if (!allowPointerMotion(event)) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
     const y = ((event.clientY - rect.top) / rect.height) * 100;
@@ -531,6 +516,7 @@ function App() {
 
 
   const moveProjectLight = (event) => {
+    if (!allowPointerMotion(event, true)) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
     const y = ((event.clientY - rect.top) / rect.height) * 100;
@@ -561,7 +547,6 @@ function App() {
     const section = document.querySelector(href);
     if (!section) return;
 
-    scrollSnapLockRef.current = false;
     window.history.pushState(null, "", href);
     window.scrollTo({
       top: section.offsetTop,
@@ -628,7 +613,7 @@ function App() {
         <div className="global-aurora" />
         <div className="global-rotating-glow" />
         <div className="contact-starfield global-site-starfield">
-          {Array.from({ length: 32 }).map((_, index) => (
+          {Array.from({ length: starCount }).map((_, index) => (
             <span key={index} />
           ))}
         </div>
@@ -679,7 +664,7 @@ function App() {
         <div className="hero-noise" />
         <div className="hero-right-glow" aria-hidden="true" />
         <div className="contact-starfield hero-starfield" aria-hidden="true">
-          {Array.from({ length: 32 }).map((_, index) => (
+          {Array.from({ length: starCount }).map((_, index) => (
             <span key={index} />
           ))}
         </div>
@@ -732,7 +717,7 @@ function App() {
         <div className="personal-grid-bg" aria-hidden="true" />
         <div className="experience-aurora" aria-hidden="true" />
         <div className="contact-starfield experience-starfield" aria-hidden="true">
-          {Array.from({ length: 32 }).map((_, index) => (
+          {Array.from({ length: starCount }).map((_, index) => (
             <span key={index} />
           ))}
         </div>
@@ -824,7 +809,7 @@ function App() {
       >
         <div className="project-glow-dock" aria-hidden="true" />
         <div className="contact-starfield project-starfield" aria-hidden="true">
-          {Array.from({ length: 32 }).map((_, index) => (
+          {Array.from({ length: starCount }).map((_, index) => (
             <span key={index} />
           ))}
         </div>
@@ -939,7 +924,7 @@ function App() {
       >
         <OptimizedImage className="contact-bg-image" src={assetPath("/assets/contact-ending-bg.png")} alt="" aria-hidden="true" />
         <div className="contact-starfield" aria-hidden="true">
-          {Array.from({ length: 32 }).map((_, index) => (
+          {Array.from({ length: starCount }).map((_, index) => (
             <span key={index} />
           ))}
         </div>
@@ -1054,6 +1039,28 @@ function SegmentedPortfolioGallery({ project }) {
   );
 }
 
+
+function PortfolioPageFrame({ src, title, index }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(index === 0);
+  useEffect(() => watchPortfolioFrame(ref.current, setVisible), []);
+  const metadata = imageMetadata[src];
+  return (
+    <figure ref={ref} className="portfolio-detail-page-frame">
+      {visible && <img
+        src={src}
+        srcSet={metadata?.small ? `${assetPath(metadata.small)} ${metadata.smallWidth}w, ${src} ${metadata.width}w` : undefined}
+        sizes={metadata?.small ? "(max-width: 900px) 94vw, 1500px" : undefined}
+        width={metadata?.width} height={metadata?.height}
+        alt={`${title}作品集第${index + 1}页`}
+        loading="eager" decoding="async"
+        fetchPriority={index === 0 ? "high" : "auto"}
+        draggable={false} onContextMenu={(event) => event.preventDefault()}
+      />}
+    </figure>
+  );
+}
+
 function PortfolioDetailPage({ project, copyNotice, onContactClick }) {
   return (
     <main className="portfolio-detail-page">
@@ -1061,7 +1068,7 @@ function PortfolioDetailPage({ project, copyNotice, onContactClick }) {
         <div className="global-aurora" />
         <div className="global-rotating-glow" />
         <div className="contact-starfield global-site-starfield">
-          {Array.from({ length: 32 }).map((_, index) => (
+          {Array.from({ length: starCount }).map((_, index) => (
             <span key={index} />
           ))}
         </div>
@@ -1092,18 +1099,7 @@ function PortfolioDetailPage({ project, copyNotice, onContactClick }) {
       {project.segmented ? <SegmentedPortfolioGallery project={project} /> : (
       <div className="portfolio-detail-pages">
         {project.gallery.map((page, index) => (
-          <figure className="portfolio-detail-page-frame" key={page}>
-            <OptimizedImage
-              src={page}
-              alt={`${project.title}作品集第${index + 1}页`}
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : "auto"}
-              sizes="(max-width: 900px) 94vw, 1500px"
-              decoding="async"
-              draggable="false"
-              onContextMenu={(event) => event.preventDefault()}
-            />
-          </figure>
+          <PortfolioPageFrame key={page} src={page} title={project.title} index={index} />
         ))}
       </div>
       )}
