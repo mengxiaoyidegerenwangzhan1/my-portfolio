@@ -190,51 +190,7 @@ function useNearViewport(ref) {
 }
 
 function HeroBackground() {
-  const [posterReady, setPosterReady] = useState(false);
-  const [loadVideo, setLoadVideo] = useState(false);
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    const connection = navigator.connection;
-    if (!richMotion || !("IntersectionObserver" in window) || !posterReady || connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType || "") ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Let the poster and text paint before downloading decorative motion.
-    const timer = window.setTimeout(() => {
-      if (!document.hidden && window.scrollY < window.innerHeight * 0.75) setLoadVideo(true);
-    }, 2500);
-    return () => window.clearTimeout(timer);
-  }, [posterReady]);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !loadVideo) return;
-    let visible = false;
-    const updatePlayback = () => {
-      if (visible && !document.hidden) video.play().catch(() => {});
-      else video.pause();
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
-      updatePlayback();
-    }, { threshold: [0, 0.2] });
-    observer.observe(video);
-    document.addEventListener("visibilitychange", updatePlayback);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", updatePlayback);
-      video.pause();
-    };
-  }, [loadVideo]);
-
-  return (
-    <>
-      <OptimizedImage className="hero-video" src={assetPath("/assets/hero-poster.png")}
-        loading="eager" fetchPriority="high" alt="" aria-hidden="true"
-        onLoad={() => setPosterReady(true)} onError={() => setPosterReady(true)} />
-      {loadVideo && <video ref={videoRef} className="hero-video" muted loop playsInline
-        preload="none" aria-hidden="true" src={assetPath("/assets/hero-background.mp4")} />}
-    </>
-  );
+  return <OptimizedImage className="hero-video" src={assetPath("/assets/hero-poster.png")} loading="eager" fetchPriority="high" alt="" aria-hidden="true" />;
 }
 
 function portfolioPages(folder, count, padLength = 0) {
@@ -402,9 +358,9 @@ function App() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsExperienceVisible(entry.isIntersecting);
+        if (entry.isIntersecting) { setIsExperienceVisible(true); observer.disconnect(); }
       },
-      { threshold: 0.36 },
+      { threshold: 0.08 },
     );
 
     observer.observe(section);
@@ -427,7 +383,7 @@ function App() {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 },
+      { threshold: 0.08 },
     );
 
     observer.observe(section);
@@ -445,9 +401,9 @@ function App() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsContactVisible(entry.isIntersecting);
+        if (entry.isIntersecting) { setIsContactVisible(true); observer.disconnect(); }
       },
-      { threshold: 0.38 },
+      { threshold: 0.08 },
     );
 
     observer.observe(section);
@@ -494,16 +450,6 @@ function App() {
     };
   }, []);
 
-  const moveHeroLight = (event) => {
-    if (!allowPointerMotion(event)) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 100;
-    const y = ((event.clientY - rect.top) / rect.height) * 100;
-
-    event.currentTarget.style.setProperty("--spot-x", `${x}%`);
-    event.currentTarget.style.setProperty("--spot-y", `${y}%`);
-  };
-
   const moveTitleLight = (event) => {
     if (!allowPointerMotion(event)) return;
     const rect = event.currentTarget.getBoundingClientRect();
@@ -516,7 +462,7 @@ function App() {
 
 
   const moveProjectLight = (event) => {
-    if (!allowPointerMotion(event, true)) return;
+    if (!allowPointerMotion(event)) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
     const y = ((event.clientY - rect.top) / rect.height) * 100;
@@ -550,7 +496,7 @@ function App() {
     window.history.pushState(null, "", href);
     window.scrollTo({
       top: section.offsetTop,
-      behavior: "auto",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   };
 
@@ -652,11 +598,6 @@ function App() {
         className="hero"
         id="top"
         ref={topRef}
-        onPointerMove={moveHeroLight}
-        onPointerLeave={(event) => {
-          event.currentTarget.style.setProperty("--spot-x", "63%");
-          event.currentTarget.style.setProperty("--spot-y", "49%");
-        }}
       >
         <HeroBackground />
         <div className="hero-gradient" />
@@ -695,11 +636,11 @@ function App() {
             </p>
           </div>
           <div className="hero-actions">
-            <a className="primary-action" href="#projects">
+            <a className="primary-action" href="#projects" onClick={(event) => jumpToSection(event, "#projects")}>
               <EditableText copyId="hero.primaryAction">查看精选项目</EditableText>
               <ChevronRight size={18} />
             </a>
-            <a className="ghost-action" href="#experience">
+            <a className="ghost-action" href="#experience" onClick={(event) => jumpToSection(event, "#experience")}>
               <EditableText copyId="hero.secondaryAction">了解经历</EditableText>
             </a>
           </div>
@@ -844,7 +785,7 @@ function App() {
             </button>
 
             <article className="project-peek project-peek-left" aria-label="上一个项目预览">
-              <OptimizedImage src={previousProject.image} alt={`${previousProject.title}作品图片`} />
+              <OptimizedImage src={previousProject.image} sizes="(max-width: 1360px) 30vw, 28vw" alt={`${previousProject.title}作品图片`} />
               <div>
                 <EditableText as="span" copyId={`project.${previousProject.copyKey}.meta`}>
                   {previousProject.meta}
@@ -868,12 +809,15 @@ function App() {
                 className="project-cover-image"
                 key={activeProject.title}
                 src={activeProject.image}
+                sizes="(max-width: 1360px) 72vw, 58vw"
+                onLoad={(event) => { event.currentTarget.dataset.imageReady = "true"; }}
+                onError={(event) => { event.currentTarget.dataset.imageReady = "true"; }}
                 alt={`${activeProject.title}作品封面`}
               />
             </a>
 
             <article className="project-peek project-peek-right" aria-label="下一个项目预览">
-              <OptimizedImage src={nextProject.image} alt={`${nextProject.title}作品图片`} />
+              <OptimizedImage src={nextProject.image} sizes="(max-width: 1360px) 30vw, 28vw" alt={`${nextProject.title}作品图片`} />
               <div>
                 <EditableText as="span" copyId={`project.${nextProject.copyKey}.meta`}>
                   {nextProject.meta}
@@ -902,7 +846,7 @@ function App() {
                 rel="noopener noreferrer"
                 key={project.title}
               >
-                <OptimizedImage src={project.image} alt={`${project.title}作品封面`} />
+                <OptimizedImage src={project.image} sizes="94vw" alt={`${project.title}作品封面`} />
                 <div>
                   <EditableText as="span" copyId={`project.${project.copyKey}.meta`}>
                     {project.meta}

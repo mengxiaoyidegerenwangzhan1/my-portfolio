@@ -4664,3 +4664,77 @@ html[data-portfolio-motion] .contact-starfield span::after {
     animation-duration: 12s;
   }
 }
+
+/* V2.2: quiet, refined motion; no background video or full-screen pointer repaint. */
+:root { --motion-ease: cubic-bezier(.22,.68,.24,1); }
+.hero { cursor: default; }
+.hero-video { filter: none; }
+html[data-portfolio-motion] .global-aurora { animation: none; }
+html[data-portfolio-motion] .experience-section.is-visible::before { animation:none;opacity:.46;transform:none; }
+html[data-portfolio-motion] .experience-section.is-visible::after { animation:none;opacity:.64; }
+html[data-portfolio-motion] .experience-section.is-visible .experience-aurora { animation:none;opacity:.42; }
+html[data-portfolio-motion] .experience-section.is-visible .id-photo-card::before { animation:none;opacity:.13; }
+html[data-portfolio-motion] .projects-section.is-visible::before { animation:none; }
+html[data-portfolio-motion] .projects-section.is-visible::after { animation:none;opacity:.24;transform:none; }
+@keyframes portfolioAmbientBreath { 0%,100% { opacity:.40; } 50% { opacity:.49; } }
+@media (prefers-reduced-motion: no-preference) {
+ .hero[data-motion-visible="true"] .hero-right-glow { animation:portfolioAmbientBreath 18s ease-in-out infinite; }
+}
+@keyframes portfolioGentleEnter { from { opacity:.20;transform:translate3d(0,9px,0); } to { opacity:1;transform:translate3d(0,0,0); } }
+@keyframes portfolioTextEnter { from { opacity:.64;transform:translate3d(0,7px,0); } to { opacity:1;transform:translate3d(0,0,0); } }
+.hero .hero-title { animation:portfolioTextEnter 380ms var(--motion-ease) both; }
+.hero-lead span { filter:none;animation:portfolioGentleEnter 300ms var(--motion-ease) both;animation-delay:calc(65ms + min(210ms, var(--char-index) * 12ms)); }
+.hero-actions { animation:portfolioGentleEnter 420ms var(--motion-ease) 125ms both; }
+.personal-card { filter:none; }
+.experience-section.is-visible .personal-card { animation:portfolioGentleEnter 440ms var(--motion-ease) both; }
+.experience-section.is-visible .intro-card { animation-delay:0ms; }
+.experience-section.is-visible .career-card { animation-delay:75ms; }
+.experience-section.is-visible .facts-card { animation-delay:140ms; }
+.experience-section.is-visible .career-line,.experience-section.is-visible .career-item { animation:portfolioGentleEnter 360ms var(--motion-ease) both; }
+.experience-section.is-visible .career-line { animation-delay:130ms; }
+.experience-section.is-visible .career-item:nth-child(1) { animation-delay:170ms; }
+.experience-section.is-visible .career-item:nth-child(2) { animation-delay:225ms; }
+.experience-section.is-visible .career-item:nth-child(3) { animation-delay:280ms; }
+.experience-section.is-visible .career-line img { animation-duration:520ms;animation-delay:150ms; }
+.projects-section .project-hero-card,.projects-section .project-peek { filter:none; }
+.projects-section .project-hero-card { transition:opacity 380ms var(--motion-ease),transform 320ms var(--motion-ease),border-color 180ms ease; }
+.projects-section.is-visible .project-hero-card { transition-delay:60ms; }
+.projects-section .project-peek { transition:opacity 380ms var(--motion-ease),transform 440ms var(--motion-ease); }
+.projects-section.is-visible .project-peek-left { transition-delay:100ms; }
+.projects-section.is-visible .project-peek-right { transition-delay:145ms; }
+html[data-portfolio-motion] .project-hero-card:hover::after { animation:none;opacity:.85;background-position:50% 50%; }
+.project-hero-card::after { transition:opacity 180ms ease;filter:none; }
+.project-hero-card::before { transition:opacity 240ms ease; }
+.projects-section.is-visible .project-hero-card:hover { transform:translate3d(0,-3px,0) scale(1.003); }
+.project-cover-image { animation:none;transition:transform 320ms var(--motion-ease);background:rgba(12,10,25,.76); }
+.project-cover-image[data-image-ready="true"] { animation:portfolioCoverFade 300ms var(--motion-ease) both; }
+@keyframes portfolioCoverFade { from { opacity:.35; } to { opacity:1; } }
+.project-hero-card:hover .project-cover-image { filter:none;transform:scale(1.008); }
+.project-tabs button { position:relative;transition:color 180ms ease,transform 180ms var(--motion-ease); }
+.project-tabs button::after { content:"";position:absolute;height:2px;width:20px;left:50%;bottom:0;border-radius:3px;background:rgba(221,199,255,.88);opacity:0;transform:translateX(-50%) scaleX(.3);transition:opacity 200ms ease,transform 240ms var(--motion-ease); }
+.project-tabs button.is-active::after { opacity:.8;transform:translateX(-50%) scaleX(1); }
+.nav-links a { position:relative; }
+.nav-links a::after { content:"";position:absolute;bottom:7px;left:25%;width:50%;height:1px;background:rgba(222,199,255,.85);opacity:0;transform:scaleX(.4);transition:opacity 180ms ease,transform 200ms var(--motion-ease); }
+.nav-links a:hover::after,.nav-links a:focus-visible::after { opacity:1;transform:scaleX(1); }
+.primary-action,.ghost-action,.showcase-arrow,.portfolio-detail-contact,.contact-row button,.nav-contact { transition:transform 180ms var(--motion-ease),color 180ms ease,background-color 180ms ease,border-color 180ms ease; }
+.primary-action::before { transition:opacity 220ms ease;background-position:50% 50%; }
+.primary-action:hover::before { background-position:50% 50%;opacity:.62; }
+.primary-action::after { transition:opacity 240ms ease,transform 580ms var(--motion-ease); }
+.primary-action:hover svg { filter:none; }
+.primary-action:active,.ghost-action:active,.portfolio-detail-contact:active { transform:scale(.975); }
+.showcase-arrow:active { transform:translateY(-50%) scale(.94); }
+.project-tabs button:active,.contact-row button:active,.nav-contact:active { transform:scale(.96); }
+.project-mobile-card:active { transform:scale(.985); }
+.project-mobile-card:hover::before { animation:none; }
+.copy-toast { transition:opacity 190ms ease,transform 260ms var(--motion-ease); }
+.contact-section.is-visible .contact-thanks-line { animation-duration:650ms;animation-delay:70ms; }
+.contact-section.is-visible .contact-panel { animation:portfolioGentleEnter 420ms var(--motion-ease) 100ms both; }
+:is(a,button):focus-visible { outline:2px solid rgba(221,196,255,.9);outline-offset:4px; }
+@media (hover: none) {
+ .hero-title:hover { color:#fff;-webkit-text-fill-color:#fff; }
+ .project-hero-card:hover .project-cover-image { transform:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .hero .hero-title,.hero-lead span,.hero-actions,.contact-panel { opacity:1;transform:none;animation:none; }
+ .hero-right-glow { animation:none; }
+}
