@@ -37,6 +37,9 @@
     'component-tabs--一级-tab': '下划线 Tab 主页签',
     'component-tabs--二级-tab-模块标题-tab': '模块内 Tab',
     'component-tabs--特殊-tab-胶囊-tab': '胶囊分段 Tab',
+    'component-select--单选下拉': '普通下拉 内置标题 select',
+    'component-select--级联下拉': '级联选择器 联级下拉 内置标题 cascader',
+    'component-select--多选下拉': '多选框 多选 复选框 multiselect',
     'component-multi-cascade': '级联多选 联级多选 多级下拉 cascader',
     'component-period-condition': '业绩条件 三段选择器 时段筛选',
     'component-rank-multiselect': '分位数 多选排名'
@@ -131,6 +134,8 @@
     if (id === 'component-tabs--下划线-tab-一级-tab') id = 'component-tabs--一级-tab';
     if (id === 'component-tabs--模块内-tab') id = 'component-tabs--二级-tab-模块标题-tab';
     if (id === 'component-tabs--胶囊分段-tab') id = 'component-tabs--特殊-tab-胶囊-tab';
+    if (['component-select--普通下拉', 'component-select--普通下拉-内置标题'].includes(id)) id = 'component-select--单选下拉';
+    if (['component-select--级联选择器-内置标题','component-select--联级下拉'].includes(id)) id = 'component-select--级联下拉';
     const entry = entries.get(id);
     if (!entry) return;
     const {element, group, heading} = entry;

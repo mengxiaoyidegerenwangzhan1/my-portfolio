@@ -48,7 +48,7 @@ function buttonSpecification(name) {
    ['内边距','上下 4 px，左右 20 px'],
    ['外观','1 px 实线描边，圆角 99 px'],
    ['文字','PingFang SC Medium · 14 px / 20 px，字重 500'],
-   ['默认','底色 #FFF4EB / 描边 #ECB78C / 文字 #FE7202'],
+   ['默认','底色 #FFF4EB / 描边 #FFC394 / 文字 #FE7202'],
    ['移入','底色 #FFF8F3 / 描边 #FFC08E（50%） / 文字 #FF8B35'],
    ['禁用','底色 #F9F6F3 / 描边 #EADDD4 / 文字 #D9C4B3']
  ], rules:['主按钮用于当前区域的核心操作。','鼠标移入时底色、描边和文字同时变浅，移出后恢复默认状态。','使用原生 disabled，禁用时不可聚焦或点击，移入时保持禁用样式。']};
@@ -480,7 +480,8 @@ async function svgFor(element) {
   }
   const parts = [];
   const capsule = element.dataset.gsTabs === 'capsule';
-  if (capsule) {
+  const dropdown = element.matches('.gs-dd-strip');
+  if (capsule || dropdown) {
     parts.push('<defs><filter id="gs-tab-shadow" x="-20%" y="-100%" width="140%" height="300%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#000" flood-opacity="0.08"/></filter></defs>');
   }
   const namespace = 'http://www.w3.org/2000/svg';
@@ -657,7 +658,17 @@ async function svgFor(element) {
     const border = modalDivider ? 0 : parseFloat(style.borderTopWidth);
     const background = style.backgroundColor;
     if (background !== 'rgba(0, 0, 0, 0)' || border) {
-      if (capsule && node === element) {
+      if (dropdown && node.matches('.gs-dd-field, .gs-dd-menu')) {
+        const radius = node.classList.contains('gs-dd-field') ? 16 : 12;
+        parts.push('<rect x="'+x+'" y="'+y+'" width="'+rectangle.width+'" height="'+rectangle.height+'" rx="'+radius+'" fill="#fff" filter="url(#gs-tab-shadow)"/>');
+      }
+      if (dropdown && node.matches('.gs-dd-column .gs-dd-row[aria-selected="true"]')) {
+        const left = parseFloat(style.borderTopLeftRadius) || 0;
+        const right = parseFloat(style.borderTopRightRadius) || 0;
+        const end = x + rectangle.width, bottom = y + rectangle.height;
+        const d = 'M'+(x+left)+' '+y+'H'+(end-right)+(right?'a16 16 0 0 1 0 32':'V'+bottom)+'H'+(x+left)+(left?'a16 16 0 0 1 0 -32':'V'+y)+'Z';
+        parts.push('<path d="'+d+'" fill="'+background+'"/>');
+      } else if (capsule && node === element) {
         parts.push('<rect x="'+x+'" y="'+y+'" width="'+rectangle.width+'" height="'+rectangle.height+'" rx="16" fill="#fff" filter="url(#gs-tab-shadow)"/>');
       } else if (node.classList.contains('is-range-start') || node.classList.contains('is-range-end')) {
         const leftRadius = node.classList.contains('is-range-start') ? rectangle.height / 2 : 0;
@@ -710,11 +721,11 @@ async function svgFor(element) {
     }
   }
   await walk(element);
-  return '<svg xmlns="' + namespace + '"' + (capsule ? ' overflow="visible"' : '') + ' width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
+  return '<svg xmlns="' + namespace + '"' + (capsule || dropdown ? ' overflow="visible"' : '') + ' width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
 }
 
 async function primaryButtonStyles() {
-  const response = await fetch('primary-button.css?v=20261218-guoshou-primary');
+  const response = await fetch('primary-button.css?v=20261218-guoshou-dropdown');
   if (!response.ok) throw new Error('主按钮样式读取失败');
   return response.text();
 }

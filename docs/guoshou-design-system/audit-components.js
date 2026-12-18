@@ -1,17 +1,4 @@
 // Components reconciled against the Figma component specification page.
-function auditSelectMarkup(cascade = false, titlePosition = '') {
-  const label = cascade ? '基准' : '分布';
-  const value = cascade ? '上证综指' : '行业分布 - 申万行业分类';
-  const fullPath = cascade ? 'A股指数 / 规模指数 / 上证规模指数 / 上证综指' : value;
-  const tree = cascade ? [
-    {label:'A股指数',children:[
-      {label:'规模指数',children:[{label:'上证规模指数',children:['上证综指','上证180','上证50','上证380','科创50']},{label:'深证规模指数',children:['深证成指','深证100']},{label:'中证规模指数',children:['沪深300','中证500','中证1000']}]},
-      {label:'行业指数',children:['申万行业指数','中证行业指数']},{label:'风格指数',children:['成长指数','价值指数']}]},
-    {label:'债券指数',children:['中债综合指数','中证全债指数']},{label:'基金指数',children:['股票基金指数','混合基金指数']},{label:'商品指数',children:['商品综合指数']},{label:'港股指数',children:['恒生指数','恒生科技指数']}
-  ] : ['行业分布 - 申万行业分类','行业分布 - 中信行业分类','行业分布 - 中证行业分类','行业分布 - 证监会行业分类','板块分布'];
-  return '<div class="audit-select-row">'+(titlePosition==='outside'?'<span class="audit-field-label">'+label+'</span>':'')+'<div class="audit-select" data-tree="'+esc(JSON.stringify(tree))+'" data-selection="'+(cascade?'0,0,0,0':'0')+'"><button type="button" class="audit-select-trigger" aria-haspopup="listbox" aria-expanded="false" title="'+esc(fullPath)+'">'+(titlePosition==='inside'?'<span class="audit-field-label">'+label+'</span>':'')+'<span class="audit-select-value">'+value+'</span><img src="assets/audit/20df2.svg" width="12" height="12" alt=""></button></div></div>';
-}
-
 function auditRangeMarkup() {
   return '<div class="audit-range" data-start="0" data-end="100"><div class="audit-range-track"><img src="assets/audit/eec75.svg" alt="图表缩略趋势" width="640" height="260"><div class="audit-range-selection"><button type="button" class="audit-range-handle start" role="slider" aria-label="区间起点" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></button><button type="button" class="audit-range-handle end" role="slider" aria-label="区间终点" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span></span></button></div></div></div>';
 }
@@ -167,11 +154,7 @@ function installAuditedComponents() {
     const sample=document.createElement('div');sample.className='individual-component-sample';sample.innerHTML=html;container.append(sample);addIndividualActions(sample,name,documentation,undefined,actions);
   }
   const selectStack=document.querySelector('.select-control-demo');selectStack.replaceChildren();
-  const selectSpec=spec([['触发器','高32px / 圆角20px'],['宽度','内容自适应；无内置标题120–220px，内置标题160–240px；超长文字省略'],['内边距','左右12px'],['内置标题','14px / PingFang SC Regular / #999999'],['菜单','圆角8px / 上下内距8px / 左右无外边距 / 行高32px'],['选中','浅橙底 #FFF5EC / #FE7202'],['字体','14px 苹方 Regular']],'普通菜单选择后回填并收起。级联父级仅浏览，末级确认；选择框只显示末级名称，完整路径保留在标题提示和选中数据中，重开恢复路径。宽度随当前内容自适应并受上下限约束；超长内容省略，移入触发器查看完整名称或路径。移入与选中底色铺满菜单列左右，文字保留12px内距。下方空间不足时向上展开，Esc或点击外部关闭且保留原值。','206-9185');
-  for(const cascade of [false,true])for(const position of ['', 'inside']){
-    if(cascade && position==='')continue;
-    add(selectStack,(cascade?'级联选择器':'普通下拉')+(position==='inside'?' · 内置标题':position==='outside'?' · 前置标题':''),auditSelectMarkup(cascade,position),selectSpec);
-  }
+  GuoshouDropdowns.install(selectStack);
   const tables = document.querySelector('.table-spec .audit-table-examples');
   tables.replaceChildren();
   for (const item of auditTableCases()) {
