@@ -25,7 +25,7 @@
   const cleanSearchText = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
   const categoryAliases = {
     'component-business-tags': '标签 badge tag',
-    'component-tabs': '页签 标签页 tabs',
+    'component-tabs': '页签 标签页 tabs 一级 二级 特殊 模块标题 胶囊',
     'component-select': '选择框 选择器 下拉菜单 dropdown select',
     'component-table': '表格 table',
     'component-single-date': '日期选择器 单日期选择器 区间日期选择器 日期区间 日历 calendar date picker date range',
@@ -34,6 +34,9 @@
     'component-pagination': '分页器 pagination'
   };
   const variantAliases = {
+    'component-tabs--一级-tab': '下划线 Tab 主页签',
+    'component-tabs--二级-tab-模块标题-tab': '模块内 Tab',
+    'component-tabs--特殊-tab-胶囊-tab': '胶囊分段 Tab',
     'component-multi-cascade': '级联多选 联级多选 多级下拉 cascader',
     'component-period-condition': '业绩条件 三段选择器 时段筛选',
     'component-rank-multiselect': '分位数 多选排名'
@@ -125,6 +128,9 @@
     }
     if (id === 'component-date' || id === 'component-quick') id = 'component-time-range';
     if (id === 'component-single-date--单日期选择器') id = 'component-single-date--单日期选框';
+    if (id === 'component-tabs--下划线-tab-一级-tab') id = 'component-tabs--一级-tab';
+    if (id === 'component-tabs--模块内-tab') id = 'component-tabs--二级-tab-模块标题-tab';
+    if (id === 'component-tabs--胶囊分段-tab') id = 'component-tabs--特殊-tab-胶囊-tab';
     const entry = entries.get(id);
     if (!entry) return;
     const {element, group, heading} = entry;

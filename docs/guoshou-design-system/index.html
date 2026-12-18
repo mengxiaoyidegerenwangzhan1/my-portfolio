@@ -126,11 +126,6 @@
       .component-rule-list dt { color: #999; font-size: 12px; line-height: 20px; }
       .component-rule-list dd { margin: 0; color: #333; font-size: 12px; line-height: 20px; }
       .component-rule-note { margin: 14px 0 0; color: #666; font-size: 12px; line-height: 20px; }
-      .fund-tabs-demo { display: inline-flex; height: 32px; align-items: stretch; padding: 0 8px; border-radius: 20px; background: #fff; }
-      .fund-tab-demo { position: relative; min-width: 74px; height: 32px; padding: 0 12px; border: 0; background: transparent; color: #333; font: 400 14px/32px "PingFang SC", "Microsoft YaHei", sans-serif; white-space: nowrap; }
-      .fund-tab-demo.is-active { color: #FE7202; font-weight: 600; }
-      .fund-tab-demo.is-active::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 25px; height: 2px; border-radius: 1px; background: #FE7202; transform: translateX(-50%); }
-      .fund-tab-demo:focus-visible { outline: 2px solid #FE7202; outline-offset: 2px; }
       .tab-variant-stack { display: grid; gap: 20px; }
       .tab-variant { display: grid; gap: 8px; }
       .tab-variant > span { color: #999; font-size: 12px; line-height: 20px; }
@@ -234,7 +229,6 @@
         .allocation-legend { flex-wrap: wrap; }
         .component-spec-layout { grid-template-columns: 1fr; gap: 20px; }
         .component-demo-surface { overflow-x: auto; }
-        .fund-tabs-demo { flex: none; }
         .select-control-demo { flex-direction: column; }
         .select-control-rules { grid-template-columns: repeat(2, auto); }
         .industry-distribution { padding: 16px; }
@@ -248,7 +242,7 @@
         .visual-tab-panel[hidden] { display: block; }
       }
     </style>
-  <link rel="stylesheet" href="components.css?v=20261218-guoshou-primary">
+  <link rel="stylesheet" href="components.css?v=20261218-guoshou-tabs">
 <link rel="stylesheet" href="component-discovery.css?v=20261201">
 <link rel="stylesheet" href="component-code-examples.css?v=20261201"><link rel="stylesheet" href="audit-components.css?v=20261124-table-checkbox"><link rel="stylesheet" href="table-cases.css?v=20261202-grouped-header"><link rel="stylesheet" href="linked-time.css?v=20261218-guoshou-date"><link rel="stylesheet" href="single-date.css?v=20261218-guoshou-date"><link rel="stylesheet" href="single-input.css?v=20261204"><link rel="stylesheet" href="messages.css?v=20261118-success-border"><link rel="stylesheet" href="modals.css?v=20261218-guoshou-primary"><link rel="stylesheet" href="module-actions.css?v=20261118-actions-clean"><link rel="stylesheet" href="title-help.css?v=20261118-title-help"><link rel="stylesheet" href="view-switch.css?v=20261118-view-switch"><link rel="stylesheet" href="spacing-guide.css?v=20261118-spacing-clean"><link rel="stylesheet" href="bar-charts.css?v=20261118-bar-variants"><link rel="stylesheet" href="line-charts.css?v=20261118-line-trend"><link rel="stylesheet" href="state-illustrations.css?v=20261119-states"><link rel="stylesheet" href="pagination.css?v=20261123-pagination-r3">
 <style id="multi-choice-style">
@@ -300,6 +294,7 @@
 <link rel="stylesheet" href="rank-multiselect.css?v=20261126-rank-multiselect">
 <link rel="stylesheet" href="period-condition.css?v=20261126-period-range-white">
 <link rel="stylesheet" href="guoshou.css">
+<link rel="stylesheet" href="tabs.css?v=20261218-guoshou-tabs">
 <link rel="stylesheet" href="primary-button.css?v=20261218-guoshou-primary">
 </head>
   <body class="visual-system-page">
@@ -451,12 +446,35 @@
             <div class="component-spec-layout">
               <div class="component-demo-surface">
                 <div class="tab-variant-stack">
-                  <div class="tab-variant"><span>下划线 Tab（一级 Tab）</span><div class="fund-tabs-demo" role="tablist" aria-label="基金比较一级页签"><button class="fund-tab-demo" type="button" role="tab" aria-selected="false" tabindex="-1">产品概览比较</button><button class="fund-tab-demo" type="button" role="tab" aria-selected="false" tabindex="-1">收益与风险比较</button><button class="fund-tab-demo is-active" type="button" role="tab" aria-selected="true" tabindex="0">资产配置比较</button><button class="fund-tab-demo" type="button" role="tab" aria-selected="false" tabindex="-1">收益归因比较</button></div></div>
-                  <div class="tab-variant"><span>胶囊分段 Tab</span><div class="visual-segmented comparison-segmented" role="tablist" aria-label="基金比较二级页签"><button type="button" role="tab" aria-selected="false" aria-pressed="false" tabindex="-1">产品概览比较</button><button type="button" role="tab" aria-selected="false" aria-pressed="false" tabindex="-1">收益与风险比较</button><button type="button" role="tab" aria-selected="false" aria-pressed="false" tabindex="-1">资产配置比较</button><button type="button" class="is-active" role="tab" aria-selected="true" aria-pressed="true" tabindex="0">收益归因比较</button></div></div>
-                  <div class="tab-variant"><span>模块内 Tab</span><div class="visual-segmented module-segmented" role="tablist" aria-label="模块内视图切换"><button type="button" role="tab" class="is-active" data-module-value="compare" aria-selected="true" aria-pressed="true" tabindex="0">比较</button><button type="button" role="tab" data-module-value="metrics" aria-selected="false" aria-pressed="false" tabindex="-1">指标</button></div></div>
+                  <div class="tab-variant"><span>一级 Tab</span>
+                    <div class="gs-tabs" role="tablist" data-gs-tabs="primary" aria-label="一级 Tab">
+                      <button type="button" role="tab" class="is-active" aria-selected="true" tabindex="0">产品概览比较<span class="gs-tab-marker" aria-hidden="true"><img alt="" src="assets/tabs/tab-selected.svg"></span></button>
+                      <button type="button" role="tab" aria-selected="false" tabindex="-1">产品概览<span class="gs-tab-marker" aria-hidden="true"><img alt="" src="assets/tabs/tab-selected.svg"></span></button>
+                      <button type="button" role="tab" aria-selected="false" tabindex="-1">产品<span class="gs-tab-marker" aria-hidden="true"><img alt="" src="assets/tabs/tab-selected.svg"></span></button>
+                      <button type="button" role="tab" aria-selected="false" tabindex="-1">产品概览<span class="gs-tab-marker" aria-hidden="true"><img alt="" src="assets/tabs/tab-selected.svg"></span></button>
+                      <button type="button" role="tab" aria-selected="false" tabindex="-1">产品概览<span class="gs-tab-marker" aria-hidden="true"><img alt="" src="assets/tabs/tab-selected.svg"></span></button>
+                      <button type="button" role="tab" aria-selected="false" tabindex="-1">产品概览<span class="gs-tab-marker" aria-hidden="true"><img alt="" src="assets/tabs/tab-selected.svg"></span></button>
+                    </div>
+                  </div>
+                  <div class="tab-variant"><span>二级 Tab（模块标题 Tab）</span>
+                    <div class="gs-tabs" role="tablist" data-gs-tabs="module" aria-label="二级 Tab（模块标题 Tab）">
+                      <button type="button" role="tab" class="is-active" data-module-value="compare" aria-selected="true" tabindex="0">产品概览比较</button>
+                      <button type="button" role="tab" data-module-value="overview" aria-selected="false" tabindex="-1">产品概览</button>
+                      <button type="button" role="tab" data-module-value="product" aria-selected="false" tabindex="-1">产品</button>
+                      <button type="button" role="tab" data-module-value="overview-2" aria-selected="false" tabindex="-1">产品概览</button>
+                    </div>
+                  </div>
+                  <div class="tab-variant"><span>特殊 Tab（胶囊 Tab）</span>
+                    <div class="gs-tabs" role="tablist" data-gs-tabs="capsule" aria-label="特殊 Tab（胶囊 Tab）">
+                      <button type="button" role="tab" class="is-active" aria-selected="true" tabindex="0">产品概览比较</button>
+                      <button type="button" role="tab" aria-selected="false" tabindex="-1">产品概览</button>
+                      <button type="button" role="tab" aria-selected="false" tabindex="-1">产品概览</button>
+                      <button type="button" role="tab" aria-selected="false" tabindex="-1">产品概览产品概览</button>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div><dl class="component-rule-list"><div><dt>下划线 / 分段高度</dt><dd>54px / 36px</dd></div><div><dt>文字</dt><dd>14px / #333</dd></div><div><dt>下划线选中</dt><dd>600 / #FE7202</dd></div><div><dt>指示条</dt><dd>25 × 2px</dd></div><div><dt>分段外层</dt><dd>450 × 36px</dd></div><div><dt>分段选中块</dt><dd>32px 高 / 内缩 2px / 主色 8% 底色</dd></div><div><dt>容器圆角</dt><dd>99px</dd></div><div><dt>分段阴影</dt><dd>0 0 12px rgba(0,0,0,.08)</dd></div></dl><p class="component-rule-note">下划线 Tab 用于页面主要内容视图切换；胶囊分段 Tab 用于页面二级内容切换；模块内 Tab 采用快捷选择的中性灰选中态。同一个控件内只保留一个选中项。</p></div>
+              <div><dl class="component-rule-list"><div><dt>高度</dt><dd>32 px</dd></div><div><dt>一级 Tab</dt><dd>16 px，选中项底部居中显示 32 × 2 px 橙色指示条</dd></div><div><dt>二级 Tab</dt><dd>14 px，采用字重与灰度区分模块</dd></div><div><dt>特殊 Tab</dt><dd>白色胶囊，选中项浅橙底、橙色文字</dd></div></dl></div>
             </div>
           </div>
           <div class="component-spec select-spec">
@@ -1936,7 +1954,7 @@
       })();
     </script>
 
-<div id="toast" role="status"></div><dialog id="code-dialog"><div class="dialog-head"><div><b id="dialog-title">组件代码</b><p>独立 HTML，包含样式与交互，可直接保存运行</p></div><button id="close-dialog" aria-label="关闭">×</button></div><div class="code-toolbar"><span>HTML / CSS / JavaScript</span><button id="copy-code">复制代码</button><button id="download-code">下载 HTML</button></div><pre><code id="code-text"></code></pre></dialog><button id="floating-top" class="backtop" aria-label="回到顶部"><img src="assets/top.svg" width="27" height="38" alt=""></button><dialog id="spec-dialog" aria-labelledby="spec-dialog-title"><div class="dialog-head"><div><b id="spec-dialog-title">设计规范</b><p>组件尺寸、视觉样式与交互规则</p></div><button id="close-spec-dialog" aria-label="关闭规范">×</button></div><div id="spec-dialog-body"></div></dialog><script src="linked-time.js?v=20261218-guoshou-date"></script><script src="components.js?v=20261218-guoshou-date"></script><script src="component-code-examples.js?v=20261218-guoshou-date"></script><script src="table-cases.js?v=20261202-grouped-header"></script><script src="audit-components.js?v=20261202-grouped-header"></script><script src="messages.js?v=20261118-success-border"></script><script src="modals.js?v=20261218-guoshou-primary"></script><script src="module-actions.js?v=20261118-actions-clean"></script><script src="title-help.js?v=20261118-components-review"></script><script src="view-switch.js?v=20261118-view-single"></script><script src="pagination.js?v=20261123-pagination-r3"></script><script id="multi-choice-module">
+<div id="toast" role="status"></div><dialog id="code-dialog"><div class="dialog-head"><div><b id="dialog-title">组件代码</b><p>独立 HTML，包含样式与交互，可直接保存运行</p></div><button id="close-dialog" aria-label="关闭">×</button></div><div class="code-toolbar"><span>HTML / CSS / JavaScript</span><button id="copy-code">复制代码</button><button id="download-code">下载 HTML</button></div><pre><code id="code-text"></code></pre></dialog><button id="floating-top" class="backtop" aria-label="回到顶部"><img src="assets/top.svg" width="27" height="38" alt=""></button><dialog id="spec-dialog" aria-labelledby="spec-dialog-title"><div class="dialog-head"><div><b id="spec-dialog-title">设计规范</b><p>组件尺寸、视觉样式与交互规则</p></div><button id="close-spec-dialog" aria-label="关闭规范">×</button></div><div id="spec-dialog-body"></div></dialog><script src="linked-time.js?v=20261218-guoshou-date"></script><script src="components.js?v=20261218-guoshou-tabs"></script><script src="component-code-examples.js?v=20261218-guoshou-date"></script><script src="table-cases.js?v=20261202-grouped-header"></script><script src="audit-components.js?v=20261202-grouped-header"></script><script src="messages.js?v=20261118-success-border"></script><script src="modals.js?v=20261218-guoshou-primary"></script><script src="module-actions.js?v=20261118-actions-clean"></script><script src="title-help.js?v=20261118-components-review"></script><script src="view-switch.js?v=20261118-view-single"></script><script src="pagination.js?v=20261123-pagination-r3"></script><script id="multi-choice-module">
 (function installMultiCascade() {
   'use strict';
   const INLINE_CSS = ".zcm-cascader,.zcm-cascader *{box-sizing:border-box}\n.zcm-cascader{width:max-content;color:#333;font:400 14px/20px \"PingFang SC\",\"Microsoft YaHei\",sans-serif}\n.zcm-cascader button,.zcm-cascader input{font:inherit}\n.zcm-cascader button{appearance:none;border:0;margin:0;cursor:pointer}\n.zcm-trigger{position:relative;display:flex;align-items:center;gap:8px;width:max-content;height:32px;padding:0 12px;cursor:pointer;border:1px solid transparent;border-radius:20px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.08)}\n.zcm-trigger:hover,\n.zcm-trigger:has(>.zcm-toggle:focus-visible),\n.zcm-cascader[data-zcm-open=\"true\"] .zcm-trigger{border-color:#FFBF8B}\n.zcm-toggle:focus-visible{outline:none}\n.zcm-toggle{position:absolute;inset:0;width:100%;height:100%;padding:0;background:transparent;border-radius:inherit}\n.zcm-trigger>:not(.zcm-toggle){position:relative}\n.zcm-trigger .zcm-field-label,.zcm-trigger .zcm-placeholder,.zcm-trigger .zcm-collapse{pointer-events:none}\n.zcm-field-label{flex:none;width:56px;color:#999;white-space:nowrap}\n.zcm-values,.zcm-value{display:flex;align-items:center}\n.zcm-values{gap:8px}\n.zcm-value{gap:2px}\n.zcm-value-label,.zcm-count{color:#FE7202;font-weight:500;white-space:nowrap}\n.zcm-remove{display:grid;flex:0 0 12px;place-items:center;width:12px;height:24px;padding:0;background:transparent;border-radius:2px}\n.zcm-remove img{display:block;width:12px;height:12px}\n.zcm-placeholder{width:197px;color:#999;white-space:nowrap}\n.zcm-collapse{display:block;flex:0 0 12px;width:12px;height:12px;color:#999999}\n.zcm-cascader[data-zcm-open=\"false\"] .zcm-collapse{transform:rotate(180deg)}\n.zcm-cascader[data-zcm-open=\"true\"] .zcm-collapse{color:#FE7202}\n.zcm-cascader svg{display:block;flex:none}\n.zcm-cascader button:not(.zcm-toggle):focus-visible,.zcm-check input:focus-visible+svg{outline:1px solid #FE7202;outline-offset:2px}\n.zcm-menu{display:flex;margin-top:8px;width:371px;height:210px;padding:8px 0;border:1px solid #FFBF8B;border-radius:8px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.08);overflow:hidden}\n.zcm-menu[hidden]{display:none}\n.zcm-groups{flex:0 0 160px;width:160px;height:192px;overflow:hidden}\n.zcm-divider{flex:0 0 1px;width:1px;height:192px;background:#eaeaea}\n.zcm-leaves{flex:0 0 208px;width:208px;height:192px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9c9d3 transparent}\n.zcm-row{display:flex;align-items:center;gap:8px;width:100%;height:32px;margin:0;padding:0 12px;background:#fff;color:#333;font:inherit;cursor:pointer;white-space:nowrap}\n.zcm-row:hover{background:#f7f7f9}\n.zcm-row.is-browsing{background:#f7f7f9}\n.zcm-row.is-selected{color:#FE7202}\n.zcm-check{position:relative;display:block;flex:0 0 14px;width:14px;height:14px}\n.zcm-check input{position:absolute;z-index:1;inset:0;appearance:none;width:14px;height:14px;margin:0;padding:0;border:0;opacity:0;cursor:pointer}\n.zcm-check svg{width:14px;height:14px;pointer-events:none}\n.zcm-branch{display:flex;flex:1;align-items:center;justify-content:space-between;gap:8px;min-width:0;height:32px;padding:0;background:transparent;color:inherit;font:inherit!important;text-align:left}\n.zcm-branch-label,.zcm-leaf-label{min-width:0;overflow:hidden;text-overflow:ellipsis}\n.zcm-branch-label{flex:1}\n.zcm-arrow{flex:0 0 12px;width:12px;height:12px}\n#visual-panel-components #component-select{padding-bottom:8px}\n#component-select .zcm-component-preview{max-width:100%;overflow-x:auto;padding:12px}\n@media print{.zcm-trigger,.zcm-menu{box-shadow:none}}\n";
@@ -2136,4 +2154,4 @@
     }catch(error){toast('操作失败，请重试');}
   });
 })();
-</script><script src="rank-multiselect.js?v=20261126-rank-multiselect"></script><script src="period-condition.js?v=20261126-period-default-empty"></script><script src="single-date.js?v=20261218-guoshou-date"></script><script src="single-input.js?v=20261204"></script><script src="usability.js?v=20261218-guoshou-date"></script><script src="color-tokens.js?v=20261201"></script><script src="spacing-guide.js?v=20261118-spacing-clean"></script><script src="bar-charts.js?v=20261118-bar-variants"></script><script src="line-charts.js?v=20261118-line-trend"></script><script src="state-illustrations.js?v=20261119-states"></script></body></html>
+</script><script src="rank-multiselect.js?v=20261126-rank-multiselect"></script><script src="period-condition.js?v=20261126-period-default-empty"></script><script src="single-date.js?v=20261218-guoshou-date"></script><script src="single-input.js?v=20261204"></script><script src="usability.js?v=20261218-guoshou-tabs"></script><script src="color-tokens.js?v=20261201"></script><script src="spacing-guide.js?v=20261118-spacing-clean"></script><script src="bar-charts.js?v=20261118-bar-variants"></script><script src="line-charts.js?v=20261118-line-trend"></script><script src="state-illustrations.js?v=20261119-states"></script></body></html>

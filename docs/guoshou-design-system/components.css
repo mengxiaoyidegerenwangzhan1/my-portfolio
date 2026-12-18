@@ -97,29 +97,6 @@
   width:100%;
 }
 
-.fund-tabs-demo {
-  display:flex; width:100%; height:54px; min-height:54px;
-  align-items:center; gap:20px; padding:12px 20px 0;
-  border:0; border-bottom:1px solid #d9d9d9; border-radius:0;
-  background:#fff; overflow-x:auto; box-sizing:border-box;
-}
-.fund-tab-demo {
-  flex:0 0 auto; position:relative; min-width:0; width:auto;
-  height:38px; padding:0 0 16px; border:0; border-radius:0;
-  background:#fff; color:#555759;
-  font:400 16px/22px "PingFang SC","Microsoft YaHei",sans-serif;
-  white-space:nowrap; cursor:pointer;
-}
-.fund-tab-demo::after {
-  content:""; position:absolute; bottom:0; left:0; width:100%; height:3px;
-  border-radius:4px 4px 0 0; background:#FE7202; transform:none; opacity:0;
-}
-.fund-tab-demo:hover { color:#FE7202; }
-.fund-tab-demo.is-active { height:41px; padding-bottom:19px; color:#333; font-weight:600; }
-.fund-tab-demo.is-active::after { left:0; width:100%; height:3px; transform:none; border-radius:4px 4px 0 0; opacity:1; }
-.fund-tab-demo:disabled { color:#cbcbcb; cursor:not-allowed; }
-.fund-tab-demo:disabled::after { opacity:0; }
-
 /* A consistent catalog rhythm, with no nested presentation cards. */
 #visual-panel-components > .visual-components-section {
   padding:8px 0 48px; border:0; background:transparent; box-shadow:none;
@@ -270,4 +247,15 @@ body.visual-system-page { background:#f2f3f5; }
 }
 @media(max-width:1050px) {
   .component-directory { top:64px; }
+}
+
+/* 日期组件和页签沿用设计稿中的模块标题。 */
+#visual-panel-components #component-tabs .individual-component-heading h4 {
+  color:var(--zc-heading,#333);font-size:16px;line-height:22px;font-weight:600;
+}
+#visual-panel-components #component-tabs .component-demo-surface {overflow:visible;min-width:0}
+#visual-panel-components #component-tabs .tab-variant {display:block;min-width:0}
+#visual-panel-components #component-tabs .individual-component-heading {margin-bottom:20px}
+#visual-panel-components #component-tabs .individual-component + .individual-component {
+  border-top:0;padding-top:0;margin-top:36px;
 }

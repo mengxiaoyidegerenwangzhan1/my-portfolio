@@ -368,23 +368,47 @@ function quickRuntime(root=document){
  root.addEventListener('focusout',e=>{const wrap=e.target.closest('.z-quick');if(wrap&&!wrap.contains(e.relatedTarget))later(wrap)});
  root.addEventListener('keydown',e=>{if(e.key==='Escape'){root.querySelectorAll('.z-quick.open').forEach(w=>{close(w);w.querySelector('.more')?.blur()})}});
 }
-function legacyRuntime(root = document) {
+function tabRuntime(root = document) {
   root.addEventListener('click', event => {
-    const tab = event.target.closest('.fund-tabs-demo button, .tab-variant .visual-segmented button');
+    const tab = event.target.closest('[data-gs-tabs] > [role="tab"]');
     if (tab && !tab.disabled && tab.getAttribute('aria-disabled') !== 'true') {
       const previous = tab.parentElement.querySelector('[aria-selected="true"]');
       tab.parentElement.querySelectorAll('button').forEach(button => {
         const selected = button === tab;
         button.classList.toggle('is-active', selected);
         button.setAttribute('aria-selected', String(selected));
-        if (button.hasAttribute('aria-pressed')) button.setAttribute('aria-pressed', String(selected));
         button.tabIndex = selected ? 0 : -1;
       });
-      if (tab.closest('.module-segmented') && previous !== tab) {
+      const list = tab.parentElement;
+      if (list.scrollWidth > list.clientWidth) {
+        const box = list.getBoundingClientRect(), selected = tab.getBoundingClientRect();
+        if (selected.left < box.left) list.scrollLeft -= box.left - selected.left + 2;
+        else if (selected.right > box.right) list.scrollLeft += selected.right - box.right + 2;
+      }
+      if (list.dataset.gsTabs === 'module' && previous !== tab) {
         tab.parentElement.dispatchEvent(new CustomEvent('moduletabchange', {bubbles:true, detail:{value:tab.dataset.moduleValue}}));
       }
     }
+  });
+  root.addEventListener('keydown', event => {
+    const tab = event.target.closest('[data-gs-tabs] > [role="tab"]');
+    if (tab && !tab.disabled && tab.getAttribute('aria-disabled') !== 'true' && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      event.preventDefault();
+      const tabs = Array.from(tab.parentElement.querySelectorAll('button:not(:disabled)')).filter(button => button.getAttribute('aria-disabled') !== 'true');
+      if (!tabs.length) return;
+      let index = tabs.indexOf(tab) + (event.key === 'ArrowRight' ? 1 : -1);
+      if (event.key === 'Home') index = 0;
+      if (event.key === 'End') index = tabs.length - 1;
+      const next = tabs[(index + tabs.length) % tabs.length];
+      next.click();
+      next.focus();
+    }
+  });
+}
+tabRuntime();
 
+function legacyRuntime(root = document) {
+  root.addEventListener('click', event => {
     const trigger = event.target.closest('.select-control');
     const option = event.target.closest('[data-legacy-value]');
     const parent = event.target.closest('[data-legacy-parent]');
@@ -422,18 +446,6 @@ function legacyRuntime(root = document) {
     }
   });
   root.addEventListener('keydown', event => {
-    const tab = event.target.closest('.fund-tabs-demo button, .tab-variant .visual-segmented button');
-    if (tab && !tab.disabled && tab.getAttribute('aria-disabled') !== 'true' && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
-      event.preventDefault();
-      const tabs = Array.from(tab.parentElement.querySelectorAll('button:not(:disabled)')).filter(button => button.getAttribute('aria-disabled') !== 'true');
-      if (!tabs.length) return;
-      let index = tabs.indexOf(tab) + (event.key === 'ArrowRight' ? 1 : -1);
-      if (event.key === 'Home') index = 0;
-      if (event.key === 'End') index = tabs.length - 1;
-      const next = tabs[(index + tabs.length) % tabs.length];
-      next.click();
-      next.focus();
-    }
     if (event.key === 'Escape') {
       root.querySelectorAll('.legacy-menu').forEach(menu => menu.remove());
       root.querySelectorAll('.select-control').forEach(button => button.setAttribute('aria-expanded', 'false'));
@@ -452,7 +464,7 @@ function runtime(root = document) {
 runtime();
 async function svgFor(element) {
   await document.fonts.ready;
-  if (!element.matches('.zsd-demo')) element = element.querySelector('.lt-controls') || element;
+  if (!element.matches('.zsd-demo')) element = element.querySelector('[data-gs-tabs], .lt-controls') || element;
   let bounds = element.getBoundingClientRect();
   for (const child of element.querySelectorAll('*')) {
     const rectangle = child.getBoundingClientRect();
@@ -467,6 +479,10 @@ async function svgFor(element) {
     };
   }
   const parts = [];
+  const capsule = element.dataset.gsTabs === 'capsule';
+  if (capsule) {
+    parts.push('<defs><filter id="gs-tab-shadow" x="-20%" y="-100%" width="140%" height="300%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#000" flood-opacity="0.08"/></filter></defs>');
+  }
   const namespace = 'http://www.w3.org/2000/svg';
 
   function vectorMarkup(source, x, y, width, height, color, angle = 0) {
@@ -641,7 +657,9 @@ async function svgFor(element) {
     const border = modalDivider ? 0 : parseFloat(style.borderTopWidth);
     const background = style.backgroundColor;
     if (background !== 'rgba(0, 0, 0, 0)' || border) {
-      if (node.classList.contains('is-range-start') || node.classList.contains('is-range-end')) {
+      if (capsule && node === element) {
+        parts.push('<rect x="'+x+'" y="'+y+'" width="'+rectangle.width+'" height="'+rectangle.height+'" rx="16" fill="#fff" filter="url(#gs-tab-shadow)"/>');
+      } else if (node.classList.contains('is-range-start') || node.classList.contains('is-range-end')) {
         const leftRadius = node.classList.contains('is-range-start') ? rectangle.height / 2 : 0;
         const rightRadius = node.classList.contains('is-range-end') ? rectangle.height / 2 : 0;
         const left = x + (leftRadius ? Math.max(0, (rectangle.width - 32) / 2) : 0);
@@ -660,11 +678,8 @@ async function svgFor(element) {
     if (node.classList.contains('lt-week')) {
       parts.push('<rect x="'+x+'" y="'+(y+rectangle.height-1)+'" width="'+rectangle.width+'" height="1" fill="'+style.borderBottomColor+'"/>');
     }
-    if (node.classList.contains('fund-tabs-demo')) {
-      parts.push('<rect x="'+x+'" y="'+(y+rectangle.height-1)+'" width="'+rectangle.width+'" height="1" fill="#d9d9d9"/>');
-    }
-    if (node.classList.contains('fund-tab-demo') && node.classList.contains('is-active')) {
-      parts.push('<path d="M'+x+' '+(y+rectangle.height)+'v-1a2 2 0 0 1 2-2h'+Math.max(0,rectangle.width-4)+'a2 2 0 0 1 2 2v1z" fill="#FE7202"/>');
+    if (node.dataset.gsTabs === 'primary') {
+      parts.push('<rect x="'+x+'" y="'+(y+rectangle.height-1)+'" width="'+rectangle.width+'" height="1" fill="#ebebeb"/>');
     }
     for (const child of node.childNodes) await walk(child);
     if (modalDivider) {
@@ -695,7 +710,7 @@ async function svgFor(element) {
     }
   }
   await walk(element);
-  return '<svg xmlns="' + namespace + '" width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
+  return '<svg xmlns="' + namespace + '"' + (capsule ? ' overflow="visible"' : '') + ' width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
 }
 
 async function primaryButtonStyles() {
@@ -703,6 +718,69 @@ async function primaryButtonStyles() {
   if (!response.ok) throw new Error('主按钮样式读取失败');
   return response.text();
 }
+async function exportTabs(c) {
+  const response = await fetch(document.querySelector('link[href^="tabs.css"]').href);
+  if (!response.ok) throw new Error('页签样式读取失败');
+  const sheet = await response.text();
+  let html = `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${c.name}</title>
+<style>
+body {margin:32px;background:#fff}
+${sheet}</style>
+</head>
+<body>
+${c.html.trim()}
+<script>(${tabRuntime.toString()})();<\/script>
+</body></html>`;
+  for (const path of new Set(html.match(/assets\/tabs\/[\w-]+\.svg/g) || [])) {
+    const icon = await fetch(path);
+    if (!icon.ok) throw new Error('选中指示条读取失败');
+    html = html.replaceAll(path, 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(await icon.text()))));
+  }
+  return html;
+}
+
+function tabSpec(kind) {
+  const rows = {
+    primary: [
+      ['用途','一级页面内容切换'],
+      ['示例尺寸','645 × 32 px，窄屏可横向滚动'],
+      ['水平间距','左右内距 20 px，选项间距 20 px'],
+      ['文字','PingFang SC，16 px，行高 22 px'],
+      ['未选中','Regular 400，#666666'],
+      ['选中','Semibold 600，#292929'],
+      ['指示条','32 × 2 px，#FE7202。距文字下方 8 px，始终在选项下方居中。'],
+      ['底部分割线','1 px，#EBEBEB，与指示条底边对齐']
+    ],
+    module: [
+      ['用途','同一模块内切换标题与内容'],
+      ['示例尺寸','272 × 32 px，宽度随文案变化'],
+      ['水平间距','选项间距 16 px，首项与模块左侧对齐'],
+      ['文字','PingFang SC，14 px，行高 20 px'],
+      ['未选中','Regular 400，#666666'],
+      ['选中','Medium 500，#292929。无指示条、底色或阴影。'],
+      ['切换事件','选项变化时触发 moduletabchange，detail.value 对应所选项的 data-module-value。']
+    ],
+    capsule: [
+      ['用途','以胶囊形式呈现一组互斥选项'],
+      ['示例尺寸','408 × 32 px，宽度随文案变化'],
+      ['容器','白色 #FFFFFF，圆角 32 px，四周内距 2 px'],
+      ['容器阴影','0 0 12px rgba(0,0,0,.08)'],
+      ['选项','高 28 px，左右内距 12 px，圆角 22 px'],
+      ['文字','PingFang SC，14 px，行高 20 px'],
+      ['未选中','Regular 400，#666666，白底'],
+      ['选中','Medium 500，文字 #FE7202，底色 #FFF8F3']
+    ]
+  }[kind];
+  return '<dl class="component-rule-list">' + rows.map(([key,value]) =>
+    '<div><dt>' + key + '</dt><dd>' + value + '</dd></div>'
+  ).join('') + '</dl><p class="component-rule-note">默认选中第一项。单击或按左右方向键切换，Home 和 End 跳至首项和末项，自动跳过禁用项。重复选择当前项保持不变。</p>';
+}
+
 async function makeCode(c){
  if (c.page === 'buttons' && c.html.includes('gs-primary')) {
    const styles = await primaryButtonStyles();
@@ -831,7 +909,9 @@ function installIndividualComponentActions() {
       // Keep the original wrapper so exported controls retain their runtime selectors.
       target.before(sample);
       sample.append(target);
-      addIndividualActions(sample, name, specification.html);
+      const tabs = target.querySelector('[data-gs-tabs]');
+      if (tabs) addIndividualActions(sample, name, tabSpec(tabs.dataset.gsTabs), undefined, {exportCode:exportTabs});
+      else addIndividualActions(sample, name, specification.html);
     });
   });
 
@@ -892,49 +972,11 @@ function addIndividualActions(sample, name, specification, page, {exportCode = m
             $('#spec-dialog-title').textContent = name + ' · 设计规范';
             const content = document.createElement('div');
             content.innerHTML = specification;
-            if (name === '胶囊分段 Tab') {
-              content.innerHTML = '<dl class="component-rule-list">' + [
-                ['示例尺寸','450 × 36px'],['选项高度','32px'],['容器内距','2px'],
-                ['选项内距','上下6px / 左右12px'],['圆角','容器与选中块均99px'],
-                ['文字','14px / 20px；PingFang SC Regular；选中 Medium'],
-                ['默认文字','#666666'],['选中样式','rgba(254,114,2,.08) 背景 / #FE7202 文字'],
-                ['移入 / 禁用','移入 #F2F3F5 底色；禁用 #CBCBCB 文字且不可切换'],
-                ['容器背景','#FFFFFF'],['容器阴影','0 0 12px rgba(0,0,0,.08)'],
-                ['宽度','随选项文字自适应；窄屏横向滚动']
-              ].map(row=>'<div><dt>'+row[0]+'</dt><dd>'+row[1]+'</dd></div>').join('') + '</dl><p class="component-rule-note">同一时间只选中一项；点击切换，移入显示浅灰底。</p>';
-            }
-
-            if (name === '下划线 Tab（一级 Tab）') {
-              content.innerHTML = '<dl class="component-rule-list">' + [
-                ['整组尺寸','默认 1328 × 54px，宽度填充容器'],
-                ['单项高度','默认 / 移入 / 禁用 38px；选中 41px'],['顶部留白 / 文字下留白','12px / 16px'],['底部分割线','1px / #D9D9D9'],
-                ['文字','16px / PingFang SC；默认 400，选中 600'],
-                ['文字颜色','默认 #555759；移入 #FE7202；选中 #333333；禁用 #CBCBCB'],
-                ['左右内边距 / 项间距','20px / 20px'],
-                ['选中指示线','3px / #FE7202；顶部圆角 4px；宽度跟随文字']
-              ].map(row => '<div><dt>'+row[0]+'</dt><dd>'+row[1]+'</dd></div>').join('') + '</dl><p>单击切换，同一时间只选中一项；再次点击当前项保持不变。移入仅强调文字，禁用项不可切换。支持方向键、Home 和 End 切换。</p>';
-            }
-            if (name === '模块内 Tab') {
-              content.innerHTML = '<dl class="component-rule-list">' + [
-                ['用途','模块内平级内容切换，复用快捷选择的中性灰选中态'],
-                ['尺寸','整体高32px，选项高28px，宽度随文字自适应'],
-                ['内边距','容器2px；选项左右12px'],
-                ['圆角','容器32px / 选项22px'],
-                ['文字','14px / 20px；PingFang SC Regular；选中Medium'],
-                ['选中','背景 #F2F3F5；文字 #333333'],
-                ['未选 / 移入','未选透明底、#666666文字；移入 #F2F3F5 底色'],
-                ['容器','白底，无描边；阴影0 0 12px rgba(0,0,0,.08)'],
-                ['位置','模块标题右侧，与下载 / 刷新操作间距16px'],
-                ['禁用','文字 #CBCBCB，不响应切换']
-              ].map(row => '<div><dt>'+row[0]+'</dt><dd>'+row[1]+'</dd></div>').join('') + '</dl><p class="component-rule-note">默认选中比较；同一时间仅选中一项。点击、左右方向键、Home / End切换，重复点击当前项保持不变。切换通过moduletabchange事件通知业务模块，保留当前日期和筛选条件；模块内容高度自适应。</p>';
-            }
-            const excluded = name === '下划线 Tab' ? ['分段', '容器圆角'] : name === '胶囊分段 Tab' ? ['下划线', '指示条'] : name === '普通下拉' ? ['联级宽度'] : name === '分级标签' ? ['单级底色', '同级间距'] : [];
+            const excluded = name === '普通下拉' ? ['联级宽度'] : name === '分级标签' ? ['单级底色', '同级间距'] : [];
             content.querySelectorAll('.component-rule-list > div').forEach(row => {
               if (excluded.some(text => row.querySelector('dt')?.textContent.includes(text))) row.remove();
             });
             const notes = {
-              '下划线 Tab': '用于页面主要内容视图切换。同一个控件内只保留一个选中项。',
-              '胶囊分段 Tab': '用于页面二级内容切换。示例默认选中收益归因比较；点击互斥切换，再点当前项保持不变。支持左右方向键、Home、End，自动跳过禁用项。',
               '普通下拉': '用于周期、基准等单级选择。弹出菜单宽度不小于触发器。',
               '联级下拉': '用于板块与行业等树形分类，触发器中保留层级路径。',
               '分级标签': '按父级到子级从左向右排列，底色逐级变浅。',
