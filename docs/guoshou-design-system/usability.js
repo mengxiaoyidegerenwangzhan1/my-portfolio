@@ -24,6 +24,7 @@
   const usedIds = new Set(Array.from(document.querySelectorAll('[id]'), element => element.id));
   const cleanSearchText = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
   const categoryAliases = {
+    'component-title-help': '说明移入 标题说明 问号 悬浮说明 tooltip',
     'component-business-tags': '标签 badge tag',
     'component-tabs': '页签 标签页 tabs 一级 二级 特殊 模块标题 胶囊',
     'component-single-input': '搜索框 搜索 输入 基金名称 代码 单行输入框 搜索联想 模糊搜索 combobox search input',
@@ -35,6 +36,9 @@
     'component-pagination': '分页器 pagination'
   };
   const variantAliases = {
+    'component-title-help--默认': '股票资产分布',
+    'component-title-help--说明单条移入': '持有收益概率 单条说明',
+    'component-title-help--说明多条移入': '大类资产分布 多条说明',
     'component-business-tags--级联标签': '分级标签 层级标签 级联分类',
     'component-business-tags--单标签': '单级标签 一级主要 一级次要 二级主要 二级次要',
     'component-tabs--一级-tab': '下划线 Tab 主页签',

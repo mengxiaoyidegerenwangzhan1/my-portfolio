@@ -481,14 +481,15 @@ async function svgFor(element) {
       height: Math.max(bounds.y + bounds.height, rectangle.bottom) - top
     };
   }
-  // Align adjacent label edges, including the SVG viewport, to the same pixel grid.
-  const tags = element.hasAttribute('data-gs-tags');
-  const localX = value => tags ? Math.round(value - bounds.x) : value - bounds.x;
-  if (tags) bounds.width = Math.round(bounds.width);
+  // Snap fractional CJK glyph widths to pixel boundaries in tag and tooltip exports.
+  const titleHelp = element.matches('.zc-title-help-demo');
+  const snapX = element.hasAttribute('data-gs-tags') || titleHelp;
+  const localX = value => snapX ? Math.round(value - bounds.x) : value - bounds.x;
+  if (snapX) bounds.width = Math.round(bounds.width);
   const parts = [];
   const capsule = element.dataset.gsTabs === 'capsule';
   const dropdown = element.matches('.gs-dd-strip');
-  if (capsule || dropdown || taskPanel) {
+  if (capsule || dropdown || taskPanel || titleHelp) {
     parts.push('<defs><filter id="gs-tab-shadow" x="-20%" y="-100%" width="140%" height="300%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#000" flood-opacity="0.08"/></filter></defs>');
   }
   if (search) {
@@ -609,7 +610,7 @@ async function svgFor(element) {
     const rectangle = node.getBoundingClientRect();
     if (!rectangle.width || !rectangle.height || style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return;
     const x = localX(rectangle.x);
-    if (tags) rectangle.width = localX(rectangle.right) - x;
+    if (snapX) rectangle.width = localX(rectangle.right) - x;
     const y = rectangle.y - bounds.y;
     if (search && node.matches('.gs-search-name, .gs-search-code, .gs-search-field input')) {
       searchText(node, style, rectangle, x, y);
@@ -719,6 +720,9 @@ async function svgFor(element) {
     const border = modalDivider ? 0 : parseFloat(style.borderTopWidth);
     const background = style.backgroundColor;
     if (background !== 'rgba(0, 0, 0, 0)' || border) {
+      if (titleHelp && node.matches('.zc-title-help-panel')) {
+        parts.push('<rect x="'+x+'" y="'+y+'" width="'+rectangle.width+'" height="'+rectangle.height+'" rx="8" fill="white" filter="url(#gs-tab-shadow)"/>');
+      }
       if (taskPanel && node === element) {
         parts.push('<rect x="'+x+'" y="'+y+'" width="'+rectangle.width+'" height="'+rectangle.height+'" rx="16" fill="#fff" filter="url(#gs-tab-shadow)"/>');
       }
@@ -803,7 +807,7 @@ async function svgFor(element) {
     }
   }
   await walk(element);
-  return '<svg xmlns="' + namespace + '"' + (capsule || dropdown || search || taskPanel ? ' overflow="visible"' : '') + ' width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
+  return '<svg xmlns="' + namespace + '"' + (capsule || dropdown || search || taskPanel || titleHelp ? ' overflow="visible"' : '') + ' width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
 }
 
 async function primaryButtonStyles() {

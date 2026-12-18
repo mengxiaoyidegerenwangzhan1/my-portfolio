@@ -1,28 +1,41 @@
+/* 说明移入 · 31:7145 */
 .zc-title-help-demo, .zc-title-help-demo * { box-sizing:border-box; }
-.zc-title-help-demo { min-width:0; max-width:100%; min-height:22px; font-family:"PingFang SC","Microsoft YaHei",sans-serif; }
-.zc-title-help { display:inline-flex; align-items:center; gap:4px; min-height:22px; max-width:100%; color:#333; }
-.zc-title-help-label { min-width:0; font-size:16px; font-weight:600; line-height:22px; }
+.zc-title-help-demo { display:flex; min-width:0; max-width:100%; font-family:"PingFang SC","Microsoft YaHei",sans-serif; }
+.zc-title-help { display:inline-flex; align-items:flex-start; min-width:0; max-width:100%; color:#333; }
+.zc-title-help-anchor { display:flex; align-items:center; gap:4px; flex:none; }
+.zc-title-help-label { font-size:16px; font-weight:600; line-height:22px; white-space:nowrap; color:#333; }
 .zc-title-help-trigger {
   appearance:none; display:grid; place-items:center; flex:0 0 16px;
   width:16px; height:22px; margin:0; padding:0; border:0;
   background:transparent; color:#999; cursor:help;
 }
-.zc-title-help-trigger svg { display:block; width:16px; height:16px; }
-.zc-title-help-trigger:hover, .zc-title-help-trigger[aria-expanded="true"] { color:#FE7202; }
-.zc-title-help-trigger:focus-visible { outline:2px solid #FE7202; outline-offset:3px; border-radius:50%; }
+.zc-title-help-trigger img { display:block; width:16px; height:16px; }
+.zc-title-help-trigger[aria-expanded="false"] .zc-help-open,
+.zc-title-help-trigger[aria-expanded="true"] .zc-help-closed { display:none; }
+.zc-title-help-trigger[aria-expanded="true"] { color:#FF8B35; }
+.zc-title-help-trigger:focus-visible { outline:2px solid #FF8B35; outline-offset:2px; border-radius:8px; }
 .zc-title-help-panel {
   position:fixed; z-index:80; width:240px; max-width:calc(100vw - 16px);
   max-height:calc(100dvh - 16px); overflow-y:auto; margin:0; padding:8px 12px;
-  border:1px solid #FFBF8B; border-radius:8px;
+  border:1px solid #EBEBEB; border-radius:8px;
   background:rgba(255,255,255,.96); color:#333;
   box-shadow:0 4px 12px rgba(0,0,0,.08);
   font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;
   text-align:left; overflow-wrap:anywhere;
 }
 .zc-title-help-panel[hidden] { display:none; }
-.zc-title-help-panel p { margin:0; }
+.zc-title-help-panel p { font:inherit; color:inherit; margin:0; }
 .zc-title-help-panel ul { display:grid; gap:8px; list-style:none; margin:0; padding:0; font-size:14px; line-height:22px; }
-.zc-title-help-panel li { display:grid; grid-template-columns:8px minmax(0,1fr); gap:4px; align-items:start; }
-.zc-title-help-dot { display:block; width:6px; height:6px; margin-top:8px; border-radius:50%; background:#FE7202; }
-.zc-title-help-examples { display:grid; gap:24px; min-width:0; }
-#component-title-help .zc-title-help-example + .zc-title-help-example { margin:0; padding-top:24px; }
+.zc-title-help-panel li { display:grid; grid-template-columns:8px minmax(0,1fr); gap:4px; align-items:start; margin:0; padding:0; color:inherit; font:inherit; }
+.zc-title-help-dot { display:block; width:8px; height:22px; }
+
+/* 预览的展开示例单独占位，避免滚动时浮层重叠。 */
+.zc-title-help-examples { display:grid; grid-template-columns:minmax(0,1fr); gap:48px; min-width:0; }
+#visual-panel-components #component-title-help .zc-title-help-example { margin:0; border:0; padding:0; min-width:0; }
+#visual-panel-components #component-title-help .individual-component-heading { margin-bottom:20px; }
+#visual-panel-components #component-title-help .zc-title-help-example:first-child .individual-component-heading { margin-bottom:12px; }
+#visual-panel-components #component-title-help .individual-component-heading h4 { color:#292929; font:500 20px/28px "PingFang SC","Microsoft YaHei",sans-serif; }
+.zc-title-help-preview { flex-wrap:wrap; gap:8px 12px; }
+.zc-title-help-preview[data-panel-gap="8"] { column-gap:8px; }
+.zc-title-help-preview .zc-title-help-panel { position:static; max-height:none; max-width:100%; }
+.zc-title-help-preview .zc-title-help-panel[hidden] { display:block; visibility:hidden; }
