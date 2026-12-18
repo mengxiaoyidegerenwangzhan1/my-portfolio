@@ -465,8 +465,10 @@ runtime();
 async function svgFor(element) {
   await document.fonts.ready;
   if (!element.matches('.zsd-demo')) element = element.querySelector('[data-gs-tabs], .lt-controls') || element;
+  const search = element.matches('.gs-search-demo');
   let bounds = element.getBoundingClientRect();
   for (const child of element.querySelectorAll('*')) {
+    if (search && (child.parentElement.closest('.gs-search-results') || child.closest('[hidden]'))) continue;
     const rectangle = child.getBoundingClientRect();
     if (!rectangle.width || !rectangle.height || getComputedStyle(child).visibility === 'hidden') continue;
     const left = Math.min(bounds.x, rectangle.x);
@@ -484,7 +486,52 @@ async function svgFor(element) {
   if (capsule || dropdown) {
     parts.push('<defs><filter id="gs-tab-shadow" x="-20%" y="-100%" width="140%" height="300%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#000" flood-opacity="0.08"/></filter></defs>');
   }
+  if (search) {
+    for (const dy of [0, 4]) {
+      parts.push(`<defs><filter id="gs-search-shadow-${dy}" x="-20%" y="-100%" width="140%" height="300%"><feDropShadow dx="0" dy="${dy}" stdDeviation="6" flood-color="#000" flood-opacity=".08"/></filter></defs>`);
+    }
+  }
   const namespace = 'http://www.w3.org/2000/svg';
+
+  // A search result mixes regular and medium weight runs. Truncate the whole
+  // line once, keeping the matched characters and the separate code column.
+  const measure = search && document.createElement('canvas').getContext('2d');
+  function searchText(node, style, rect, x, y) {
+    const runs = [];
+    if (node.tagName === 'INPUT') runs.push({value:node.value || node.placeholder, weight:style.fontWeight});
+    else {
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+        if (t.parentElement.getClientRects().length) runs.push({value:t.data, weight:getComputedStyle(t.parentElement).fontWeight});
+      }
+    }
+    const width = ({value, weight}) => {
+      measure.font = weight + ' ' + style.fontSize + ' ' + style.fontFamily;
+      return measure.measureText(value).width;
+    };
+    let total = runs.reduce((sum, run) => sum + width(run), 0);
+    if (total > rect.width) {
+      const ellipsis = {value:'…',weight:style.fontWeight};
+      const available = rect.width - width(ellipsis);
+      total = 0;
+      for (const [i, run] of runs.entries()) {
+        if (total + width(run) > available) {
+          let prefix = '';
+          for (const char of run.value) {
+            if (total + width({...run,value:prefix+char}) > available) break;
+            prefix += char;
+          }
+          runs.splice(i, runs.length-i, {...run,value:prefix}, ellipsis);
+          break;
+        }
+        total += width(run);
+      }
+    }
+    const right = node.matches('.gs-search-code');
+    const color = node.tagName === 'INPUT' && !node.value ? '#999999' : style.color;
+    const spans = runs.map(run => `<tspan font-weight="${run.weight}">${esc(run.value)}</tspan>`).join('');
+    parts.push(`<text x="${right ? x + rect.width : x}" y="${y + rect.height/2 + parseFloat(style.fontSize)*.35}" text-anchor="${right?'end':'start'}" fill="${color}" font-family="${esc(style.fontFamily)}" font-size="${style.fontSize}">${spans}</text>`);
+  }
 
   function vectorMarkup(source, x, y, width, height, color, angle = 0) {
     const parsed = new DOMParser().parseFromString(source, 'image/svg+xml');
@@ -558,6 +605,10 @@ async function svgFor(element) {
     if (!rectangle.width || !rectangle.height || style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return;
     const x = rectangle.x - bounds.x;
     const y = rectangle.y - bounds.y;
+    if (search && node.matches('.gs-search-name, .gs-search-code, .gs-search-field input')) {
+      searchText(node, style, rectangle, x, y);
+      return;
+    }
     if (node.tagName.toLowerCase() === 'svg') {
       parts.push(vectorMarkup(node.outerHTML, x, y, rectangle.width, rectangle.height, style.color));
       return;
@@ -658,6 +709,10 @@ async function svgFor(element) {
     const border = modalDivider ? 0 : parseFloat(style.borderTopWidth);
     const background = style.backgroundColor;
     if (background !== 'rgba(0, 0, 0, 0)' || border) {
+      if (search && node.matches('.gs-search-field, .gs-search-results')) {
+        const field = node.matches('.gs-search-field');
+        parts.push(`<rect x="${x}" y="${y}" width="${rectangle.width}" height="${rectangle.height}" rx="${field ? 16 : 12}" fill="#fff" filter="url(#gs-search-shadow-${field ? 0 : 4})"/>`);
+      }
       if (dropdown && node.matches('.gs-dd-field, .gs-dd-menu')) {
         const radius = node.classList.contains('gs-dd-field') ? 16 : 12;
         parts.push('<rect x="'+x+'" y="'+y+'" width="'+rectangle.width+'" height="'+rectangle.height+'" rx="'+radius+'" fill="#fff" filter="url(#gs-tab-shadow)"/>');
@@ -692,7 +747,13 @@ async function svgFor(element) {
     if (node.dataset.gsTabs === 'primary') {
       parts.push('<rect x="'+x+'" y="'+(y+rectangle.height-1)+'" width="'+rectangle.width+'" height="1" fill="#ebebeb"/>');
     }
+    const searchList = search && node.matches('.gs-search-results');
+    if (searchList) {
+      const id = 'gs-search-clip-' + parts.length;
+      parts.push(`<defs><clipPath id="${id}"><rect x="${x+border}" y="${y+border}" width="${rectangle.width-2*border}" height="${rectangle.height-2*border}" rx="11"/></clipPath></defs><g clip-path="url(#${id})">`);
+    }
     for (const child of node.childNodes) await walk(child);
+    if (searchList) parts.push('</g>');
     if (modalDivider) {
       const atTop = node.classList.contains('zc-task-footer');
       const rule = parseFloat(atTop ? style.borderTopWidth : style.borderBottomWidth);
@@ -721,7 +782,7 @@ async function svgFor(element) {
     }
   }
   await walk(element);
-  return '<svg xmlns="' + namespace + '"' + (capsule || dropdown ? ' overflow="visible"' : '') + ' width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
+  return '<svg xmlns="' + namespace + '"' + (capsule || dropdown || search ? ' overflow="visible"' : '') + ' width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
 }
 
 async function primaryButtonStyles() {

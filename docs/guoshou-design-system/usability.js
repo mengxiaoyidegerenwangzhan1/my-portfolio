@@ -26,6 +26,7 @@
   const categoryAliases = {
     'component-business-tags': '标签 badge tag',
     'component-tabs': '页签 标签页 tabs 一级 二级 特殊 模块标题 胶囊',
+    'component-single-input': '搜索框 搜索 输入 基金名称 代码 单行输入框 搜索联想 模糊搜索 combobox search input',
     'component-select': '选择框 选择器 下拉菜单 dropdown select',
     'component-table': '表格 table',
     'component-single-date': '日期选择器 单日期选择器 区间日期选择器 日期区间 日历 calendar date picker date range',
@@ -130,6 +131,7 @@
       return;
     }
     if (id === 'component-date' || id === 'component-quick') id = 'component-time-range';
+    if (id === 'component-single-input--单行输入框') id = 'component-single-input--搜索';
     if (id === 'component-single-date--单日期选择器') id = 'component-single-date--单日期选框';
     if (id === 'component-tabs--下划线-tab-一级-tab') id = 'component-tabs--一级-tab';
     if (id === 'component-tabs--模块内-tab') id = 'component-tabs--二级-tab-模块标题-tab';
