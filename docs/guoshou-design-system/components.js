@@ -481,6 +481,10 @@ async function svgFor(element) {
       height: Math.max(bounds.y + bounds.height, rectangle.bottom) - top
     };
   }
+  // Align adjacent label edges, including the SVG viewport, to the same pixel grid.
+  const tags = element.hasAttribute('data-gs-tags');
+  const localX = value => tags ? Math.round(value - bounds.x) : value - bounds.x;
+  if (tags) bounds.width = Math.round(bounds.width);
   const parts = [];
   const capsule = element.dataset.gsTabs === 'capsule';
   const dropdown = element.matches('.gs-dd-strip');
@@ -560,7 +564,7 @@ async function svgFor(element) {
       const style = getComputedStyle(node.parentElement);
       const addText = (rectangle, value) => {
         if (!rectangle.width || !value.trim()) return;
-        parts.push('<text x="' + (rectangle.x - bounds.x) + '" y="' + (rectangle.y - bounds.y + rectangle.height * 0.8) + '" fill="' + style.color + '" font-family="' + esc(style.fontFamily) + '" font-size="' + style.fontSize + '" font-weight="' + style.fontWeight + '">' + esc(value.trim()) + '</text>');
+        parts.push('<text x="' + localX(rectangle.x) + '" y="' + (rectangle.y - bounds.y + rectangle.height * 0.8) + '" fill="' + style.color + '" font-family="' + esc(style.fontFamily) + '" font-size="' + style.fontSize + '" font-weight="' + style.fontWeight + '">' + esc(value.trim()) + '</text>');
       };
       if (node.parentElement.matches('.audit-shot-name-ellipsis')) {
         const visibleBox = node.parentElement.getBoundingClientRect();
@@ -604,7 +608,8 @@ async function svgFor(element) {
     const style = getComputedStyle(node);
     const rectangle = node.getBoundingClientRect();
     if (!rectangle.width || !rectangle.height || style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return;
-    const x = rectangle.x - bounds.x;
+    const x = localX(rectangle.x);
+    if (tags) rectangle.width = localX(rectangle.right) - x;
     const y = rectangle.y - bounds.y;
     if (search && node.matches('.gs-search-name, .gs-search-code, .gs-search-field input')) {
       searchText(node, style, rectangle, x, y);
@@ -725,7 +730,15 @@ async function svgFor(element) {
         const radius = node.classList.contains('gs-dd-field') ? 16 : 12;
         parts.push('<rect x="'+x+'" y="'+y+'" width="'+rectangle.width+'" height="'+rectangle.height+'" rx="'+radius+'" fill="#fff" filter="url(#gs-tab-shadow)"/>');
       }
-      if (dropdown && node.matches('.gs-dd-column .gs-dd-row[aria-selected="true"]')) {
+      if (node.matches('.gs-tag-chain > span')) {
+        const r = rectangle.height / 2, end = x + rectangle.width, bottom = y + rectangle.height;
+        const left = !node.previousElementSibling, right = !node.nextElementSibling;
+        const path = 'M'+(left?x+r:x)+' '+y+'H'+(right?end-r:end)
+          +(right?'a'+r+' '+r+' 0 0 1 0 '+rectangle.height:'V'+bottom)+'H'+(left?x+r:x)
+          +(left?'a'+r+' '+r+' 0 0 1 0 -'+rectangle.height:'V'+y)+'Z';
+        const alpha = [23,15,8][Array.from(node.parentElement.children).indexOf(node)] || 8;
+        parts.push('<path d="'+path+'" fill="#000000" fill-opacity="'+(alpha/255)+'"/>');
+      } else if (dropdown && node.matches('.gs-dd-column .gs-dd-row[aria-selected="true"]')) {
         const left = parseFloat(style.borderTopLeftRadius) || 0;
         const right = parseFloat(style.borderTopRightRadius) || 0;
         const end = x + rectangle.width, bottom = y + rectangle.height;
@@ -972,6 +985,28 @@ document.addEventListener('click', event => {
   document.getElementById('spec-dialog').showModal();
 });
 
+// 标签导出仅包含对应示例和共用样式。
+async function exportTagCode(tags, name) {
+  const stylesheet = document.querySelector('link[href^="tags.css"]');
+  const response = await fetch(stylesheet.href);
+  if (!response.ok) throw new Error('标签样式读取失败');
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(name)}</title>
+<style>
+body { margin:32px; background:#fff }
+${await response.text()}
+</style>
+</head>
+<body>
+${tags.outerHTML}
+</body>
+</html>`;
+}
+
 // Each preview owns its export and documentation controls.
 function installIndividualComponentActions() {
   const sections = document.querySelectorAll('[data-original-component]');
@@ -990,7 +1025,16 @@ function installIndividualComponentActions() {
       target.before(sample);
       sample.append(target);
       const tabs = target.querySelector('[data-gs-tabs]');
-      if (tabs) addIndividualActions(sample, name, tabSpec(tabs.dataset.gsTabs), undefined, {exportCode:exportTabs});
+      const tags = target.querySelector('[data-gs-tags]');
+      if (tags) {
+        const docs = document.createElement('template');
+        docs.innerHTML = specification.html;
+        const spec = docs.content.querySelector('[data-tag-spec="' + tags.dataset.gsTags + '"]').innerHTML;
+        addIndividualActions(sample, name, spec, undefined, {
+          exportCode: () => exportTagCode(tags, name),
+          exportSvg: () => svgFor(tags)
+        });
+      } else if (tabs) addIndividualActions(sample, name, tabSpec(tabs.dataset.gsTabs), undefined, {exportCode:exportTabs});
       else addIndividualActions(sample, name, specification.html);
     });
   });
@@ -1052,15 +1096,13 @@ function addIndividualActions(sample, name, specification, page, {exportCode = m
             $('#spec-dialog-title').textContent = name + ' · 设计规范';
             const content = document.createElement('div');
             content.innerHTML = specification;
-            const excluded = name === '普通下拉' ? ['联级宽度'] : name === '分级标签' ? ['单级底色', '同级间距'] : [];
+            const excluded = name === '普通下拉' ? ['联级宽度'] : [];
             content.querySelectorAll('.component-rule-list > div').forEach(row => {
               if (excluded.some(text => row.querySelector('dt')?.textContent.includes(text))) row.remove();
             });
             const notes = {
               '普通下拉': '用于周期、基准等单级选择。弹出菜单宽度不小于触发器。',
-              '联级下拉': '用于板块与行业等树形分类，触发器中保留层级路径。',
-              '分级标签': '按父级到子级从左向右排列，底色逐级变浅。',
-              '单级标签': '使用浅橙胶囊表达独立的分类信息。'
+              '联级下拉': '用于板块与行业等树形分类，触发器中保留层级路径。'
             };
             if (notes[name] && content.querySelector('.component-rule-note')) content.querySelector('.component-rule-note').textContent = notes[name];
             $('#spec-dialog-body').replaceChildren(content);

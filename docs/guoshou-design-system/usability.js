@@ -35,6 +35,8 @@
     'component-pagination': '分页器 pagination'
   };
   const variantAliases = {
+    'component-business-tags--级联标签': '分级标签 层级标签 级联分类',
+    'component-business-tags--单标签': '单级标签 一级主要 一级次要 二级主要 二级次要',
     'component-tabs--一级-tab': '下划线 Tab 主页签',
     'component-tabs--二级-tab-模块标题-tab': '模块内 Tab',
     'component-tabs--特殊-tab-胶囊-tab': '胶囊分段 Tab',
@@ -131,6 +133,8 @@
       return;
     }
     if (id === 'component-date' || id === 'component-quick') id = 'component-time-range';
+    if (id === 'component-business-tags--分级标签') id = 'component-business-tags--级联标签';
+    if (id === 'component-business-tags--单级标签') id = 'component-business-tags--单标签';
     if (id === 'component-modal--通用表格') id = 'component-modal--表单弹窗';
     if (id === 'component-single-input--单行输入框') id = 'component-single-input--搜索';
     if (id === 'component-single-date--单日期选择器') id = 'component-single-date--单日期选框';
