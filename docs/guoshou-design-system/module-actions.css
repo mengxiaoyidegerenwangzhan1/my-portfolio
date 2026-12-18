@@ -1,6 +1,5 @@
 .zc-module-demo, .zc-module-demo * { box-sizing:border-box; }
 .zc-module-demo { min-width:0; max-width:100%; color:#333; font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif; letter-spacing:0; }
-.zc-module-states { display:flex; flex-wrap:wrap; align-items:center; gap:20px 40px; }
 .zc-module-state { display:flex; align-items:center; gap:12px; }
 .zc-module-state-label { color:#999; font-size:12px; }
 .zc-module-actions {
@@ -14,7 +13,7 @@
   background:transparent; color:#666; cursor:pointer; line-height:1;
 }
 .zc-module-icon img { display:block; width:28px; height:28px; max-width:none; pointer-events:none; }
-.zc-module-icon:not(:disabled):hover, .zc-module-icon.is-hover { background:#f2f3f5; }
+.zc-module-icon:not(:disabled):hover { background:#f2f3f5; }
 .zc-module-icon:focus-visible { outline:2px solid #FE7202; outline-offset:2px; }
 .zc-module-icon:disabled { opacity:.4; cursor:not-allowed; }
 .zc-module-icon.is-loading { opacity:1; background:#f2f3f5; cursor:wait; }

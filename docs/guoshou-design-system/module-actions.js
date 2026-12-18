@@ -5,14 +5,14 @@
     refresh:'assets/module-actions/refresh.png'
   };
   const iconLabels = {image:'下载图片', table:'下载表格', refresh:'刷新'};
-  function iconMarkup(action, sources = iconSources, hover = false) {
-    return '<button class="zc-module-icon' + (hover ? ' is-hover' : '') + '" type="button" data-module-do="' + action + '" aria-label="' + iconLabels[action] + '" title="' + iconLabels[action] + '"><img src="' + sources[action] + '" width="28" height="28" alt=""></button>';
+  function iconMarkup(action, sources) {
+    return '<button class="zc-module-icon" type="button" data-module-do="' + action + '" aria-label="' + iconLabels[action] + '" title="' + iconLabels[action] + '"><img src="' + sources[action] + '" width="28" height="28" alt=""></button>';
   }
   function groupMarkup(sources = iconSources) {
     return '<div class="zc-module-actions" role="group" aria-label="模块操作">' + ['image','table','refresh'].map(action => iconMarkup(action, sources)).join('') + '</div>';
   }
   function demoMarkup(sources = iconSources) {
-    return '<div class="zc-module-demo"><div class="zc-module-states"><div class="zc-module-state"><span class="zc-module-state-label">默认</span>' + groupMarkup(sources) + '</div><div class="zc-module-state"><span class="zc-module-state-label">移入</span>' + iconMarkup('image', sources, true) + '</div></div><p class="zc-module-feedback" role="status" aria-live="polite"></p></div>';
+    return '<div class="zc-module-demo"><div class="zc-module-state"><span class="zc-module-state-label">默认</span>' + groupMarkup(sources) + '</div><p class="zc-module-feedback" role="status" aria-live="polite"></p></div>';
   }
   function moduleActionsRuntime(root = document) {
     function download(blob, filename) {
@@ -93,7 +93,7 @@
     });
   }
   async function exportCode() {
-    const response = await fetch('module-actions.css?v=20261218-gs-type');
+    const response = await fetch(document.querySelector('link[href^="module-actions.css"]').href);
     if (!response.ok) throw new Error('组件样式读取失败');
     const css = await response.text();
     const embedded = {};

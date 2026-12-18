@@ -9,8 +9,8 @@
           <div class="zc-task-field"><label class="zc-task-label" for="${prefix}-name">任务名称</label><input class="zc-task-control" id="${prefix}-name" name="name" required aria-describedby="${prefix}-name-error" placeholder="例如：每日基金市场晨报" autocomplete="off"><p class="zc-task-error" id="${prefix}-name-error" data-error="name" hidden></p></div>
           <div class="zc-task-field"><label class="zc-task-label" for="${prefix}-frequency">触发时间</label><div class="zc-task-trigger-row">
             <div class="zc-task-select-wrap"><select class="zc-task-control" id="${prefix}-frequency" name="frequency" aria-label="触发频率"><option value="trading-day">每交易日</option><option value="daily">每天</option><option value="monday">每周一</option></select><svg aria-hidden="true" class="zc-task-select-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M3.08567 0.903605L6.78763 4.92026C6.85894 4.99763 6.8581 5.11703 6.78571 5.1934L3.08568 9.09647" stroke-linecap="round" stroke="currentColor"/></g></svg></div>
-            <div class="zc-task-time-wrap"><input class="zc-task-control" id="${prefix}-time" name="time" aria-label="触发时刻" aria-describedby="${prefix}-time-error" inputmode="text" autocomplete="off" value="08:00" placeholder="HH:mm" required><button class="zc-task-clock" type="button" aria-label="选择触发时刻" aria-expanded="false" aria-controls="${prefix}-time-picker"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><g><circle cx="7" cy="7" r="6.5" stroke="currentColor"/><path d="M7.23633 3.89026C7.23633 3.61412 7.01247 3.39026 6.73633 3.39026C6.46019 3.39026 6.23633 3.61412 6.23633 3.89026L6.73633 3.89026L7.23633 3.89026ZM6.73633 3.89026L6.23633 3.89026L6.23633 7.70099L6.73633 7.70099L7.23633 7.70099L7.23633 3.89026L6.73633 3.89026Z" fill="currentColor"/><path d="M10.7038 8C10.9799 8 11.2038 7.77614 11.2038 7.5C11.2038 7.22386 10.9799 7 10.7038 7V7.5V8ZM10.7038 7.5V7L6.23695 7V7.5V8H10.7038V7.5Z" fill="currentColor"/></g></svg></button>
-              <div class="zc-task-time-popover" id="${prefix}-time-picker" role="group" aria-label="选择时间" hidden><div class="zc-task-time-options"><label>小时<select class="zc-task-control" data-task-hour aria-label="小时">${options(24)}</select></label><span>:</span><label>分钟<select class="zc-task-control" data-task-minute aria-label="分钟">${options(60)}</select></label></div><button class="zc-task-button gs-primary" type="button" data-task-time-confirm>确定</button></div>
+            <div class="zc-task-time-wrap"><input class="zc-task-control" id="${prefix}-time" name="time" role="combobox" aria-expanded="false" aria-haspopup="dialog" aria-controls="${prefix}-time-picker" aria-label="触发时刻" aria-describedby="${prefix}-time-error" inputmode="text" autocomplete="off" value="08:00" placeholder="HH:mm" required><button class="zc-task-clock" type="button" aria-label="选择触发时刻" aria-haspopup="dialog" aria-expanded="false" aria-controls="${prefix}-time-picker"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><g><circle cx="7" cy="7" r="6.5" stroke="currentColor"/><path d="M7.23633 3.89026C7.23633 3.61412 7.01247 3.39026 6.73633 3.39026C6.46019 3.39026 6.23633 3.61412 6.23633 3.89026L6.73633 3.89026L7.23633 3.89026ZM6.73633 3.89026L6.23633 3.89026L6.23633 7.70099L6.73633 7.70099L7.23633 7.70099L7.23633 3.89026L6.73633 3.89026Z" fill="currentColor"/><path d="M10.7038 8C10.9799 8 11.2038 7.77614 11.2038 7.5C11.2038 7.22386 10.9799 7 10.7038 7V7.5V8ZM10.7038 7.5V7L6.23695 7V7.5V8H10.7038V7.5Z" fill="currentColor"/></g></svg></button>
+              <div class="zc-task-time-popover" id="${prefix}-time-picker" role="dialog" aria-label="选择时间" hidden><div class="zc-task-time-options"><label>小时<select class="zc-task-control" data-task-hour aria-label="小时">${options(24)}</select></label><span>:</span><label>分钟<select class="zc-task-control" data-task-minute aria-label="分钟">${options(60)}</select></label></div><button class="zc-task-button gs-primary" type="button" data-task-time-confirm>确定</button></div>
             </div></div><p class="zc-task-error" id="${prefix}-time-error" data-error="time" hidden></p></div>
           <div class="zc-task-field"><label class="zc-task-label" for="${prefix}-prompt">你希望投研助手做什么？</label><textarea class="zc-task-control zc-task-textarea" id="${prefix}-prompt" name="prompt" required aria-describedby="${prefix}-prompt-error" placeholder="${promptPlaceholder}"></textarea><p class="zc-task-error" id="${prefix}-prompt-error" data-error="prompt" hidden></p></div>
         </div>
@@ -50,7 +50,12 @@
         const minute = panel.querySelector('[data-task-minute]');
         const timeField = time.closest('.zc-task-time-wrap');
         let timer = null;
-        function closeTime() { popover.hidden = true; clock.setAttribute('aria-expanded', 'false'); }
+        function setTimeOpen(open) {
+          popover.hidden = !open;
+          time.setAttribute('aria-expanded', String(open));
+          clock.setAttribute('aria-expanded', String(open));
+        }
+        function closeTime() { setTimeOpen(false); }
         function errorFor(name) {
           const value = form.elements.namedItem(name).value.trim();
           if (!value) return name === 'name' ? '请输入任务名称' : name === 'prompt' ? '请描述投研任务内容' : '请选择触发时刻';
@@ -70,31 +75,41 @@
         function close(reason) { cancelPending(); closeTime(); onClose(reason); }
         panel.querySelector('.zc-task-close').addEventListener('click', () => close('cancel'));
         panel.querySelector('[data-task-cancel]').addEventListener('click', () => close('cancel'));
-        clock.addEventListener('click', () => {
-          const shouldOpen = popover.hidden;
+        function openTime(focusPicker) {
+          if (popover.hidden) {
+            const match = time.value.trim().match(/^([01]\d|2[0-3]):([0-5]\d)$/);
+            hour.value = match ? match[1] : '08';
+            minute.value = match ? match[2] : '00';
+            setTimeOpen(true);
+          }
+          if (focusPicker) hour.focus();
+        }
+        // 点击文字也能选时间，直接输入时仍保留光标与手动编辑。
+        time.addEventListener('click', () => openTime(false));
+        time.addEventListener('input', closeTime);
+        clock.addEventListener('click', () => popover.hidden ? openTime(true) : closeTime());
+        function confirmTime() {
+          time.value = hour.value + ':' + minute.value;
+          feedback.hidden = true;
+          validate('time');
           closeTime();
-          if (!shouldOpen) return;
-          const match = time.value.match(/^([01]\d|2[0-3]):([0-5]\d)$/);
-          hour.value = match ? match[1] : '08';
-          minute.value = match ? match[2] : '00';
-          popover.hidden = false;
-          clock.setAttribute('aria-expanded', 'true');
-          hour.focus();
-        });
-        panel.querySelector('[data-task-time-confirm]').addEventListener('click', () => { time.value = hour.value + ':' + minute.value; feedback.hidden = true; validate('time'); closeTime(); clock.focus(); });
+          time.focus({preventScroll: true});
+        }
+        panel.querySelector('[data-task-time-confirm]').addEventListener('click', confirmTime);
         document.addEventListener('pointerdown', event => {
-          if (!timeField.contains(event.target) || event.target === time) closeTime();
+          if (!timeField.contains(event.target) && !popover.hidden) closeTime();
         });
         timeField.addEventListener('focusout', event => {
           if (event.relatedTarget && !timeField.contains(event.relatedTarget)) closeTime();
         });
         time.addEventListener('keydown', event => {
-          if (event.key === 'ArrowDown' && popover.hidden) { event.preventDefault(); clock.click(); }
+          if (event.key === 'ArrowDown') { event.preventDefault(); openTime(true); }
+          if (event.key === 'Enter' && !popover.hidden) { event.preventDefault(); confirmTime(); }
         });
         form.addEventListener('keydown', event => {
           if (event.key !== 'Escape') return;
           event.preventDefault(); event.stopPropagation();
-          if (!popover.hidden) { closeTime(); clock.focus(); }
+          if (!popover.hidden) { closeTime(); time.focus({preventScroll: true}); }
           else close('cancel');
         });
         form.addEventListener('input', event => {
@@ -153,7 +168,8 @@
           ['单行文字', 'PingFang SC Regular，14 px，行高自适应，字间距 0，正文 #333333，占位 #999999。'],
           ['辅助提示', '12 px，单行行高自适应，字间距 0。多行行高 22 px，字间距 0.5 px。'],
           ['任务名称', '472 × 38 px，圆角 99 px，1 px #EAEAEA 描边，透明度 85%。'],
-          ['触发时间', '两列各 230 × 38 px，列间距 12 px。左侧频率框描边 #EBEBEB，向右箭头 10 px。右侧时间框描边 #D3D3D3，时钟 14 px。'],
+          ['触发时间', '两列各 230 × 38 px，列间距 12 px。默认描边 #EBEBEB，移入时为 #D3D3D3。左侧箭头 10 px，右侧时钟 14 px。'],
+          ['输入状态', '聚焦或展开时使用 1 px #999999 描边，图标变为 #333333。校验出错时仅保留 1 px #F26173 描边和下方提示。'],
           ['任务描述', '默认 472 × 100 px，窄屏时增高。圆角 12 px，1 px #EBEBEB 描边。左右内距 12 px，上下 8 px。正文及占位文字均为 14 px，行高 24 px，字间距 0.5 px。'],
           ['分割线', '标题区下方和操作区上方均为 1 px #EEEEEE。'],
           ['操作区', '高 63 px，左右 24 px，上 12 px，下 16 px。按钮靠右，间距 12 px，均为 70 × 34 px，圆角 99 px。'],
@@ -162,7 +178,7 @@
         ];
         const behavior = [
           '可直接编辑示例。任务名称和投研任务内容必填。',
-          '选择重复频率，按 24 小时制输入时刻，或点时钟选择小时与分钟，点击确定后回填。',
+          '点击时间文字或时钟均可展开，选择小时和分钟后点击确定回填。也可直接按 24 小时制输入时刻。',
           '点击取消、右上角关闭或按 Esc 可重置表单。时间选择面板展开时，按 Esc 先收起面板。',
           '点击创建时校验字段，错误提示显示在对应字段下方。提交期间禁用创建，防止重复点击。',
           '本示例仅模拟创建流程，成功后重置表单，并通过 taskcreate 事件传出数据。'

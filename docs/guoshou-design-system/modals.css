@@ -40,10 +40,17 @@
 .zc-task-select-wrap, .zc-task-time-wrap { position: relative; min-width: 0; }
 .zc-task-select-wrap .zc-task-control { padding-right: 32px; cursor: pointer; }
 .zc-task-select-arrow { position: absolute; top: 14px; right: 13px; width: 10px; height: 10px; color: #999; }
-.zc-task-time-wrap > input { padding-right: 38px; border-color: #d3d3d3; font-variant-numeric: tabular-nums; }
+.zc-task-time-wrap > input { padding-right: 38px; font-variant-numeric: tabular-nums; }
 .zc-task-clock { position: absolute; right: 4px; top: 3px; width: 32px; height: 32px; }
-.zc-task-control:hover { border-color: #d3d3d3; }
-.zc-task-control:focus, .zc-task-time-wrap:has(.zc-task-clock[aria-expanded="true"]) > input { border-color: #999; }
+.zc-task-panel .zc-task-control:hover, .zc-task-time-wrap:hover > input { border-color: #d3d3d3; }
+/* 控件本身的描边标示焦点，避免全站焦点圈叠在校验红框外面。 */
+.zc-task-panel .zc-task-control:focus,
+.zc-task-time-wrap:focus-within > .zc-task-control,
+.zc-task-time-wrap > .zc-task-control[aria-expanded="true"] {
+  outline: none; border-color: #999;
+}
+.zc-task-time-wrap:focus-within .zc-task-clock { color: #333; }
+.zc-task-panel .zc-task-select-wrap:focus-within .zc-task-select-arrow { color: #333; }
 .zc-task-panel .zc-task-control[aria-invalid="true"] { border-color: #f26173; }
 .zc-task-control:disabled { color: #cbcbcb; background: #f7f8fa; cursor: not-allowed; }
 .zc-task-textarea { height: 100px; padding-block: 8px; border-radius: 12px; line-height: 24px; letter-spacing: .5px; overflow: auto; resize: none; }
@@ -65,6 +72,7 @@
 .zc-task-button-secondary:disabled { color: #d5d5d5; }
 .zc-task-footer .zc-task-button:disabled { cursor: not-allowed; }
 .zc-task-panel button:focus-visible { outline: 2px solid #999; outline-offset: 2px; }
+.zc-task-panel .zc-task-clock:focus-visible { outline: none; background: #f2f3f5; }
 .zc-task-time-popover {
   position: absolute; z-index: 5; right: 0; top: calc(100% + 8px);
   width: 230px; max-width: min(100vw - 32px, 100cqi - 36px);
