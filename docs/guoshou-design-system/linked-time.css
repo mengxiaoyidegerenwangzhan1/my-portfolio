@@ -70,7 +70,6 @@
   background:transparent;text-align:center;color:var(--lt-value);font-size:14px;border-radius:0;box-shadow:none;
 }
 .lt-input::placeholder {color:var(--lt-muted);opacity:1}
-.linked-time-widget .lt-input:focus-visible {box-shadow:inset 0 -1px var(--lt-muted)}
 .lt-to {flex:none;color:var(--lt-muted);width:14px;text-align:center}
 .linked-time-widget .lt-clear {
   width:14px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--lt-muted);flex:none;
