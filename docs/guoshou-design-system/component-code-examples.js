@@ -15,7 +15,7 @@
   const script = path => '<script src="' + asset(path) + '"></script>';
   const sharedStyles = [
     stylesheet('design-tokens.css'),
-    stylesheet('audit-components.css'),
+    stylesheet('audit-components.css?v=20261218-gs-modal-checks'),
     '<style>*{box-sizing:border-box} body{margin:24px;font:14px/1.6 "PingFang SC",sans-serif} button{font:inherit}</style>',
   ].join('\n');
 

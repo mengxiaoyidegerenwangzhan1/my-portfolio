@@ -1,3 +1,7 @@
+/* 国寿基金研究 · 弹窗 增改 · 31:6938 */
+#visual-panel-components #component-modal .individual-component-heading h4 {
+  color: #333; font-size: 16px; font-weight: 600; line-height: 22px;
+}
 .zc-task-panel, .zc-task-panel * { box-sizing: border-box; }
 .zc-task-panel {
   width: 520px; max-width: 100%; border: 0; border-radius: 16px;
@@ -5,69 +9,82 @@
   box-shadow: 0 0 12px rgba(0,0,0,.08);
   font: 400 14px/20px "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.zc-task-panel[hidden], .zc-task-demo [hidden] { display: none; }
+.zc-task-panel[hidden], .zc-task-panel [hidden], .zc-task-demo [hidden] { display: none !important; }
 .zc-task-form { margin: 0; }
 .zc-task-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 16px 24px 12px; border-bottom: 1px solid #eee;
 }
 .zc-task-header h4, #visual-panel-components .zc-task-header h4 {
-  margin: 0; color: #333; font-size: 16px; font-weight: 600; line-height: 22px;
+  flex: 1; min-width: 0; margin: 0; color: #333; font-size: 16px; font-weight: 600; line-height: 22px;
 }
-.zc-task-close {
-  display: grid; place-items: center; flex: 0 0 18px; width: 18px; height: 22px;
-  padding: 0; border: 0; background: transparent; color: #999; cursor: pointer;
+.zc-task-close, .zc-task-clock {
+  display: grid; place-items: center; border: 0; padding: 0; margin: 0;
+  background: transparent; color: #999; cursor: pointer; border-radius: 99px;
 }
-.zc-task-close svg { display: block; width: 18px; height: 18px; }
-.zc-task-close:hover { color: #FE7202; }
+.zc-task-close { position: relative; flex: none; width: 18px; height: 18px; }
+.zc-task-close::after { content: ""; position: absolute; inset: -7px; }
+.zc-task-close svg, .zc-task-clock svg, .zc-task-select-arrow { display: block; pointer-events: none; }
+.zc-task-close:hover, .zc-task-clock:hover, .zc-task-clock[aria-expanded="true"] { color: #333; }
 .zc-task-body { display: grid; gap: 20px; padding: 16px 24px; }
 .zc-task-field { min-width: 0; }
 .zc-task-label { display: block; margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 400; color: #333; }
 .zc-task-control {
-  appearance: none; display: block; width: 100%; height: 32px; margin: 0;
-  padding: 5px 12px; border: 1px solid rgba(234,234,234,.85); border-radius: 99px;
-  background: #fff; color: #333; font: inherit; outline: none; box-shadow: none;
+  appearance: none; display: block; width: 100%; min-width: 0; height: 38px; margin: 0;
+  padding: 8px 12px; border: 1px solid #ebebeb; border-radius: 99px;
+  background: #fff; color: #333; font: inherit; letter-spacing: 0; outline: none; box-shadow: none;
 }
+.zc-task-control[name="name"] { border-color: #eaeaead9; }
 .zc-task-control::placeholder { color: #999; opacity: 1; }
-.zc-task-control:hover, .zc-task-control:focus, .zc-task-control:focus-visible {
-  border-color: #FFBF8B; outline: none; outline-offset: 0; box-shadow: none;
-}
-.zc-task-control[aria-invalid="true"] { border-color: #f26173; }
-.zc-task-control:disabled { color: #cbcbcb; background: #f7f8fa; cursor: not-allowed; }
-.zc-task-trigger-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+.zc-task-trigger-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .zc-task-select-wrap, .zc-task-time-wrap { position: relative; min-width: 0; }
-.zc-task-select-wrap .zc-task-control { padding-right: 34px; cursor: pointer; }
-.zc-task-select-arrow { position: absolute; top: 10px; right: 12px; width: 12px; height: 12px; color: #999; pointer-events: none; }
-.zc-task-time-wrap > input { padding-right: 36px; }
-.zc-task-clock { position: absolute; right: 12px; top: 7px; width: 18px; height: 18px; display: grid; place-items: center; border: 0; padding: 0; background: transparent; color: #999; cursor: pointer; }
-.zc-task-clock svg { width: 14px; height: 14px; }
-.zc-task-clock:hover, .zc-task-clock[aria-expanded="true"] { color: #FE7202; }
-.zc-task-textarea { height: 100px; min-height: 100px; padding: 8px 12px; border-radius: 12px; line-height: 20px; resize: vertical; }
+.zc-task-select-wrap .zc-task-control { padding-right: 32px; cursor: pointer; }
+.zc-task-select-arrow { position: absolute; top: 14px; right: 13px; width: 10px; height: 10px; color: #999; }
+.zc-task-time-wrap > input { padding-right: 38px; border-color: #d3d3d3; font-variant-numeric: tabular-nums; }
+.zc-task-clock { position: absolute; right: 4px; top: 3px; width: 32px; height: 32px; }
+.zc-task-control:hover { border-color: #d3d3d3; }
+.zc-task-control:focus, .zc-task-time-wrap:has(.zc-task-clock[aria-expanded="true"]) > input { border-color: #999; }
+.zc-task-panel .zc-task-control[aria-invalid="true"] { border-color: #f26173; }
+.zc-task-control:disabled { color: #cbcbcb; background: #f7f8fa; cursor: not-allowed; }
+.zc-task-textarea { height: 100px; border-radius: 12px; line-height: 20px; overflow: auto; resize: none; }
 .zc-task-error { margin: 4px 0 0; color: #f26173; font-size: 12px; line-height: 18px; }
-.zc-task-footer { display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 12px 24px 16px; border-top: 1px solid #eee; }
-.zc-task-button-secondary {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: 34px; padding: 0 20px; border-radius: 99px;
-  font: 400 14px/20px "PingFang SC", "Microsoft YaHei", sans-serif; cursor: pointer; white-space: nowrap;
+.zc-task-footer {
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px;
+  padding: 12px 24px 16px; border-top: 1px solid #eee;
 }
-.zc-task-button-secondary { min-width: 70px; border: 1px solid rgba(234,234,234,.85); background: #fff; color: #666; font-weight: 400; }
-.zc-task-button-secondary:hover { background: #f2f3f5; color: #333; }
-.zc-task-button:focus-visible, .zc-task-close:focus-visible, .zc-task-clock:focus-visible { outline: 2px solid #FE7202; outline-offset: 3px; }
-.zc-task-time-popover { position: absolute; z-index: 5; right: 0; top: 40px; width: 210px; max-width: calc(100vw - 32px); padding: 12px; border: 1px solid #FFBF8B; border-radius: 8px; background: #fff; box-shadow: 0 0 12px rgba(0,0,0,.08); }
+.zc-task-footer .zc-task-button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: 70px; height: 34px; padding: 6px 20px; margin: 0; border-radius: 99px;
+  white-space: nowrap; cursor: pointer;
+}
+.zc-task-button-secondary {
+  border: 1px solid #ebebeb; background: #fff; color: #666;
+  font: 400 14px/20px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.zc-task-button-secondary:enabled:hover { background: #f9f9f9; }
+.zc-task-button-secondary:disabled { color: #d5d5d5; }
+.zc-task-footer .zc-task-button:disabled { cursor: not-allowed; }
+.zc-task-panel button:focus-visible { outline: 2px solid #999; outline-offset: 2px; }
+.zc-task-time-popover {
+  position: absolute; z-index: 5; right: 0; top: calc(100% + 8px);
+  width: 230px; max-width: min(100vw - 32px, 100cqi - 36px);
+  padding: 12px; border: 1px solid #ebebeb; border-radius: 12px;
+  background: #fff; box-shadow: 0 0 12px rgba(0,0,0,.08);
+}
 .zc-task-time-options { display: grid; grid-template-columns: 1fr 12px 1fr; gap: 6px; align-items: end; margin-bottom: 12px; }
-.zc-task-time-options label { color: #999; font-size: 12px; }
-.zc-task-time-options select { appearance: auto; padding: 4px 8px; border-radius: 8px; font-size: 14px; }
-.zc-task-time-options span { align-self: end; height: 32px; line-height: 32px; text-align: center; }
+.zc-task-time-options label { color: #666; font-size: 12px; }
+.zc-task-time-options select { appearance: auto; height: 32px; padding: 4px 8px; border-radius: 8px; font-size: 14px; }
+.zc-task-time-options span { height: 32px; line-height: 32px; text-align: center; }
 .zc-task-time-popover > button { width: 100%; }
+.zc-task-demo { min-width: 0; container: task-demo / inline-size; }
 .zc-task-preview { padding: 24px; border-radius: 12px; background: #f7f8fa; }
 .zc-task-preview .zc-task-panel { margin: 0 auto; }
-.zc-task-feedback { margin: 16px 0 0; padding: 8px 12px; border: 1px solid #c9ffe9; border-radius: 12px; background: #f0fff9; color: #333; font-size: 12px; line-height: 18px; }
-@media (max-width: 600px) {
+.zc-task-feedback { margin: 12px 0 0; text-align: center; overflow-wrap: anywhere; color: #666; font-size: 13px; line-height: 20px; }
+@container task-demo (max-width: 567px) {
   .zc-task-preview { padding: 12px; }
-  .zc-task-header { padding-left: 20px; padding-right: 20px; }
-  .zc-task-body { padding-left: 20px; padding-right: 20px; }
-  .zc-task-footer { padding-left: 20px; padding-right: 20px; }
+  .zc-task-header, .zc-task-body, .zc-task-footer { padding-inline: 16px; }
 }
-@media (max-width: 380px) {
+@container task-demo (max-width: 330px) {
   .zc-task-trigger-row { grid-template-columns: minmax(0,1fr); }
+  .zc-task-time-popover { width: 100%; }
 }

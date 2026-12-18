@@ -4,12 +4,12 @@
     const options = count => Array.from({length: count}, (_, i) => '<option value="' + String(i).padStart(2, '0') + '">' + String(i).padStart(2, '0') + '</option>').join('');
     return `<section class="zc-task-panel" aria-label="新建定时任务">
       <form class="zc-task-form" novalidate>
-        <div class="zc-task-header"><h4 id="${prefix}-title">新建定时任务</h4><button class="zc-task-close" type="button" aria-label="关闭新建定时任务"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="currentColor"/><path d="m6 6 6 6m0-6-6 6" stroke="currentColor" stroke-linecap="round"/></svg></button></div>
+        <div class="zc-task-header"><h4 id="${prefix}-title">新建定时任务</h4><button class="zc-task-close" type="button" aria-label="关闭新建定时任务"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><g><rect x="11.8067" y="5.48624" width="1" height="8.93839" rx="0.5" transform="rotate(45 11.8067 5.48624)" fill="currentColor"/><rect x="12.5137" y="11.8066" width="1" height="8.93839" rx="0.5" transform="rotate(135 12.5137 11.8066)" fill="currentColor"/><circle cx="9" cy="9" r="8.5" stroke="currentColor"/></g></svg></button></div>
         <div class="zc-task-body">
           <div class="zc-task-field"><label class="zc-task-label" for="${prefix}-name">任务名称</label><input class="zc-task-control" id="${prefix}-name" name="name" required aria-describedby="${prefix}-name-error" placeholder="例如：每日基金市场晨报" autocomplete="off"><p class="zc-task-error" id="${prefix}-name-error" data-error="name" hidden></p></div>
           <div class="zc-task-field"><label class="zc-task-label" for="${prefix}-frequency">触发时间</label><div class="zc-task-trigger-row">
-            <div class="zc-task-select-wrap"><select class="zc-task-control" id="${prefix}-frequency" name="frequency" aria-label="触发频率"><option value="trading-day">每交易日</option><option value="daily">每天</option><option value="monday">每周一</option></select><svg class="zc-task-select-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="zc-task-time-wrap"><input class="zc-task-control" id="${prefix}-time" name="time" aria-label="触发时刻" aria-describedby="${prefix}-time-error" inputmode="numeric" value="08:00" placeholder="HH:mm" required><button class="zc-task-clock" type="button" aria-label="选择触发时刻" aria-expanded="false" aria-controls="${prefix}-time-picker"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="6" stroke="currentColor"/><path d="M7 3.5V7h3.2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="zc-task-select-wrap"><select class="zc-task-control" id="${prefix}-frequency" name="frequency" aria-label="触发频率"><option value="trading-day">每交易日</option><option value="daily">每天</option><option value="monday">每周一</option></select><svg aria-hidden="true" class="zc-task-select-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M3.08567 0.903605L6.78763 4.92026C6.85894 4.99763 6.8581 5.11703 6.78571 5.1934L3.08568 9.09647" stroke-linecap="round" stroke="currentColor"/></g></svg></div>
+            <div class="zc-task-time-wrap"><input class="zc-task-control" id="${prefix}-time" name="time" aria-label="触发时刻" aria-describedby="${prefix}-time-error" inputmode="text" autocomplete="off" value="08:00" placeholder="HH:mm" required><button class="zc-task-clock" type="button" aria-label="选择触发时刻" aria-expanded="false" aria-controls="${prefix}-time-picker"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><g><circle cx="7" cy="7" r="6.5" stroke="currentColor"/><path d="M7.23633 3.89026C7.23633 3.61412 7.01247 3.39026 6.73633 3.39026C6.46019 3.39026 6.23633 3.61412 6.23633 3.89026L6.73633 3.89026L7.23633 3.89026ZM6.73633 3.89026L6.23633 3.89026L6.23633 7.70099L6.73633 7.70099L7.23633 7.70099L7.23633 3.89026L6.73633 3.89026Z" fill="currentColor"/><path d="M10.7038 8C10.9799 8 11.2038 7.77614 11.2038 7.5C11.2038 7.22386 10.9799 7 10.7038 7V7.5V8ZM10.7038 7.5V7L6.23695 7V7.5V8H10.7038V7.5Z" fill="currentColor"/></g></svg></button>
               <div class="zc-task-time-popover" id="${prefix}-time-picker" role="group" aria-label="选择时间" hidden><div class="zc-task-time-options"><label>小时<select class="zc-task-control" data-task-hour aria-label="小时">${options(24)}</select></label><span>:</span><label>分钟<select class="zc-task-control" data-task-minute aria-label="分钟">${options(60)}</select></label></div><button class="zc-task-button gs-primary" type="button" data-task-time-confirm>确定</button></div>
             </div></div><p class="zc-task-error" id="${prefix}-time-error" data-error="time" hidden></p></div>
           <div class="zc-task-field"><label class="zc-task-label" for="${prefix}-prompt">你希望投研助手做什么？</label><textarea class="zc-task-control zc-task-textarea" id="${prefix}-prompt" name="prompt" required aria-describedby="${prefix}-prompt-error" placeholder="${promptPlaceholder}"></textarea><p class="zc-task-error" id="${prefix}-prompt-error" data-error="prompt" hidden></p></div>
@@ -34,6 +34,7 @@
         const popover = panel.querySelector('.zc-task-time-popover');
         const hour = panel.querySelector('[data-task-hour]');
         const minute = panel.querySelector('[data-task-minute]');
+        const timeField = time.closest('.zc-task-time-wrap');
         let timer = null;
         function closeTime() { popover.hidden = true; clock.setAttribute('aria-expanded', 'false'); }
         function errorFor(name) {
@@ -66,8 +67,16 @@
           clock.setAttribute('aria-expanded', 'true');
           hour.focus();
         });
-        panel.querySelector('[data-task-time-confirm]').addEventListener('click', () => { time.value = hour.value + ':' + minute.value; validate('time'); closeTime(); clock.focus(); });
-        document.addEventListener('pointerdown', event => { if (!panel.querySelector('.zc-task-time-wrap').contains(event.target)) closeTime(); });
+        panel.querySelector('[data-task-time-confirm]').addEventListener('click', () => { time.value = hour.value + ':' + minute.value; feedback.hidden = true; validate('time'); closeTime(); clock.focus(); });
+        document.addEventListener('pointerdown', event => {
+          if (!timeField.contains(event.target) || event.target === time) closeTime();
+        });
+        timeField.addEventListener('focusout', event => {
+          if (event.relatedTarget && !timeField.contains(event.relatedTarget)) closeTime();
+        });
+        time.addEventListener('keydown', event => {
+          if (event.key === 'ArrowDown' && popover.hidden) { event.preventDefault(); clock.click(); }
+        });
         form.addEventListener('keydown', event => {
           if (event.key !== 'Escape') return;
           event.preventDefault(); event.stopPropagation();
@@ -75,12 +84,14 @@
           else close('cancel');
         });
         form.addEventListener('input', event => {
+          feedback.hidden = true;
           const name = event.target.name;
           if (['name', 'time', 'prompt'].includes(name) && event.target.getAttribute('aria-invalid') === 'true') validate(name);
         });
         form.addEventListener('submit', event => {
           event.preventDefault();
           if (submit.disabled) return;
+          feedback.hidden = true;
           closeTime();
           const names = ['name', 'time', 'prompt'];
           const validity = names.map(validate);
@@ -105,14 +116,14 @@
           feedback.hidden = false;
           feedback.textContent = '已取消，示例已恢复默认值';
         }
-        preview.querySelector('[name="name"]').focus();
+        if (preview.contains(document.activeElement)) document.activeElement.blur();
       });
     });
   }
 
   const section = document.createElement('article');
   section.className = 'component-spec'; section.dataset.catalogId = 'modal'; section.id = 'component-modal';
-  section.innerHTML = '<div class="original-spec-heading"><h3>弹窗</h3></div><section class="individual-component"><div class="individual-component-heading"><h4>通用表格</h4><div class="actions"><button type="button" data-modal-action="svg">复制 SVG</button><button type="button" data-modal-action="spec">查看规范</button><button type="button" data-modal-action="code">查看代码</button></div></div>' + demoMarkup() + '</section>';
+  section.innerHTML = '<div class="original-spec-heading"><h3>弹窗</h3></div><section class="individual-component"><div class="individual-component-heading"><h4>表单弹窗</h4><div class="actions"><button type="button" data-modal-action="svg">复制 SVG</button><button type="button" data-modal-action="spec">查看规范</button><button type="button" data-modal-action="code">查看代码</button></div></div>' + demoMarkup() + '</section>';
   document.getElementById('content').append(section);
   taskModalRuntime(section); styleComponentActions();
   section.addEventListener('click', async event => {
@@ -121,11 +132,30 @@
     try {
       if (action === 'spec') {
         document.getElementById('spec-dialog-title').textContent = '表单弹窗 · 设计规范';
-        const rows = [['外框', '宽520px，高度自适应（默认约434px）；圆角16px；白底，无外描边；投影0 0 12px rgba(0,0,0,.08)'], ['标题', '16px Semibold / 22px，#333333'], ['标题区内距', '左右24px，上16px，下12px'], ['正文内距', '左右24px，上下16px；字段间20px，标签与控件间8px'], ['表单控件', '高度32px，14px Regular / 20px；胶囊圆角99px；左右12px内距'], ['文字颜色', '正文 #333333；占位 #999999'], ['控件描边', '默认1px #EAEAEA（85%）；移入、聚焦及键盘焦点均为单层1px #FFBF8B，不叠加outline或外圈阴影'], ['多行输入', '默认高100px，圆角12px；上下8px、左右12px内距'], ['触发时间', '频率与时刻两列等宽，间距12px'], ['操作区', '左右24px，上12px，下16px；按钮间16px'], ['按钮', '创建 70 × 30 px，沿用主按钮三态。取消 70 × 34 px，沿用次按钮样式。'], ['关闭图标', '18px / #999999'], ['分割线', '标题区下方与操作区上方：1px #EEEEEE']];
-        document.getElementById('spec-dialog-body').innerHTML = '<h3>尺寸与样式</h3><table><tbody>' + rows.map(row => '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td></tr>').join('') + '</tbody></table><h3>交互规则</h3><ol><li>页面直接展示一个可编辑示例，不额外提供打开或重新展示工具栏。</li><li>右上角关闭、取消或Esc重置当前表单并显示取消反馈；示例保持可见，方便继续试用。时间选择展开时，Esc先收起时间选择。</li><li>名称与任务内容必填；时刻采用24小时制HH:mm，可直接编辑或点击时钟选择。</li><li>点击创建先校验，错误在对应字段下方显示；提交中禁用创建，防止重复点击。</li><li>演示提交成功后显示反馈并恢复默认值；独立代码通过taskcreate事件传出表单数据，未连接实际定时任务服务。</li><li>窄屏缩小宽度，内容过高时可滚动，操作区和字段不溢出。</li></ol>';
+        const rows = [
+          ['外框', '默认 520 × 446 px，圆角 16 px，白底无描边，投影 0 0 12 px 黑色 8%。校验提示出现时高度自适应。'],
+          ['标题区', '高 51 px，左右 24 px，上 16 px，下 12 px。标题 16 px / 22 px，Semibold，#333333。关闭图标 18 × 18 px。'],
+          ['正文', '左右 24 px，上下 16 px，字段间距 20 px，标签与控件相距 8 px。'],
+          ['文字', 'PingFang SC Regular，14 px / 20 px，正文 #333333，占位 #999999。'],
+          ['任务名称', '472 × 38 px，圆角 99 px，1 px #EAEAEA 描边，透明度 85%。'],
+          ['触发时间', '两列各 230 × 38 px，列间距 12 px。左侧频率框描边 #EBEBEB，向右箭头 10 px。右侧时间框描边 #D3D3D3，时钟 14 px。'],
+          ['任务描述', '472 × 100 px，圆角 12 px，1 px #EBEBEB 描边。输入框左右内距 12 px，上下 8 px。'],
+          ['分割线', '标题区下方和操作区上方均为 1 px #EEEEEE。'],
+          ['操作区', '高 63 px，左右 24 px，上 12 px，下 16 px。按钮靠右，间距 12 px，均为 70 × 34 px，圆角 99 px。'],
+          ['取消', '白底，1 px #EBEBEB 描边，文字 #666666。移入底色 #F9F9F9。'],
+          ['创建', '底色 #FFF4EB，1 px #FFC394 描边，文字 #FE7202，字重 500。']
+        ];
+        const behavior = [
+          '可直接编辑示例。任务名称和投研任务内容必填。',
+          '选择重复频率，按 24 小时制输入时刻，或点时钟选择小时与分钟，点击确定后回填。',
+          '点击取消、右上角关闭或按 Esc 可重置表单。时间选择面板展开时，按 Esc 先收起面板。',
+          '点击创建时校验字段，错误提示显示在对应字段下方。提交期间禁用创建，防止重复点击。',
+          '本示例仅模拟创建流程，成功后重置表单，并通过 taskcreate 事件传出数据。'
+        ];
+        document.getElementById('spec-dialog-body').innerHTML = '<h3>尺寸与样式</h3><table><tbody>' + rows.map(row => '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td></tr>').join('') + '</tbody></table><h3>交互规则</h3><ol>' + behavior.map(item=>'<li>'+item+'</li>').join('') + '</ol>';
         document.getElementById('spec-dialog').showModal();
       } else if (action === 'code') {
-        const response = await fetch('modals.css?v=20261218-guoshou-primary');
+        const response = await fetch(document.querySelector('link[href^="modals.css"]').href);
         if (!response.ok) throw new Error('弹窗样式读取失败');
         codeValue = '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新建定时任务 · 表单弹窗</title><style>' + await response.text() + await primaryButtonStyles() + '\nbody{margin:24px;background:#f2f3f5}.zc-task-demo{max-width:640px;margin:auto}</style></head><body>' + demoMarkup() + '<script>(' + taskModalRuntime.toString() + ')();<\/script></body></html>';
         document.getElementById('dialog-title').textContent = '表单弹窗 · 开发代码'; document.getElementById('code-text').textContent = codeValue; document.getElementById('code-dialog').showModal();

@@ -31,7 +31,7 @@
     'component-table': '表格 table',
     'component-single-date': '日期选择器 单日期选择器 区间日期选择器 日期区间 日历 calendar date picker date range',
     'component-time-range': '日期范围 日期选择 日期范围选择器 快捷时段 快捷时间选择器 日历 calendar date range',
-    'component-modal': '对话框 modal dialog',
+    'component-modal': '对话框 表单弹窗 弹窗增改 新建定时任务 触发时间 modal dialog',
     'component-pagination': '分页器 pagination'
   };
   const variantAliases = {
@@ -131,6 +131,7 @@
       return;
     }
     if (id === 'component-date' || id === 'component-quick') id = 'component-time-range';
+    if (id === 'component-modal--通用表格') id = 'component-modal--表单弹窗';
     if (id === 'component-single-input--单行输入框') id = 'component-single-input--搜索';
     if (id === 'component-single-date--单日期选择器') id = 'component-single-date--单日期选框';
     if (id === 'component-tabs--下划线-tab-一级-tab') id = 'component-tabs--一级-tab';

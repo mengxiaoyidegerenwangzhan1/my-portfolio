@@ -15,7 +15,7 @@ function auditTableCases() {
     ['尺寸', '原稿宽 1286px。普通单行 45px，两行 65px，含 1px 分隔线。普通单元格上下及左右 12px，行标题左右 10px'],
     ['缺失与空白', '缺失值为 PingFang SC Regular（400）的 --，颜色 #333333。示例中的空单元格保留为空']
   ];
-  const selectionRule = ['多选框', '列宽 38px，控件 14 × 14px，圆角 4px。未选为透明底、#DCDCDC 描边。已选为 #FE7202 底、白色对勾，未全选用白色横线。表头支持全选和取消全选'];
+  const selectionRule = ['多选框', '列宽 38px，控件 14 × 14px，圆角 4px。未选为白底、#C4C4C4 描边。已选和未全选均为 #FFF4EB 底、#FFC394 描边，使用 #FE7202 对勾或横线。禁用为 #EBEBEB 底、#C4C4C4 描边。表头支持全选和取消全选'];
 
   function wrapper(key, html) {
     return '<div class="audit-case-example" data-audit-case="' + key + '"><div class="audit-table-scroll">' + html + '</div></div>';

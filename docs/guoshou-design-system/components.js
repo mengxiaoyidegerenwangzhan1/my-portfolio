@@ -466,6 +466,7 @@ async function svgFor(element) {
   await document.fonts.ready;
   if (!element.matches('.zsd-demo')) element = element.querySelector('[data-gs-tabs], .lt-controls') || element;
   const search = element.matches('.gs-search-demo');
+  const taskPanel = element.matches('.zc-task-panel');
   let bounds = element.getBoundingClientRect();
   for (const child of element.querySelectorAll('*')) {
     if (search && (child.parentElement.closest('.gs-search-results') || child.closest('[hidden]'))) continue;
@@ -483,7 +484,7 @@ async function svgFor(element) {
   const parts = [];
   const capsule = element.dataset.gsTabs === 'capsule';
   const dropdown = element.matches('.gs-dd-strip');
-  if (capsule || dropdown) {
+  if (capsule || dropdown || taskPanel) {
     parts.push('<defs><filter id="gs-tab-shadow" x="-20%" y="-100%" width="140%" height="300%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#000" flood-opacity="0.08"/></filter></defs>');
   }
   if (search) {
@@ -618,6 +619,10 @@ async function svgFor(element) {
       if (imageUrl) {
         const response = await fetch(imageUrl);
         if (!response.ok) throw new Error('组件图像资源读取失败');
+        if (node.matches('.audit-checkbox')) {
+          parts.push(vectorMarkup(await response.text(), x, y, rectangle.width, rectangle.height, style.color));
+          return;
+        }
         const bytes = new Uint8Array(await response.arrayBuffer());
         const data = btoa(String.fromCharCode(...bytes));
         parts.push('<image x="' + x + '" y="' + y + '" width="' + rectangle.width + '" height="' + rectangle.height + '" opacity="' + style.opacity + '" href="data:image/png;base64,' + data + '"/>');
@@ -709,6 +714,9 @@ async function svgFor(element) {
     const border = modalDivider ? 0 : parseFloat(style.borderTopWidth);
     const background = style.backgroundColor;
     if (background !== 'rgba(0, 0, 0, 0)' || border) {
+      if (taskPanel && node === element) {
+        parts.push('<rect x="'+x+'" y="'+y+'" width="'+rectangle.width+'" height="'+rectangle.height+'" rx="16" fill="#fff" filter="url(#gs-tab-shadow)"/>');
+      }
       if (search && node.matches('.gs-search-field, .gs-search-results')) {
         const field = node.matches('.gs-search-field');
         parts.push(`<rect x="${x}" y="${y}" width="${rectangle.width}" height="${rectangle.height}" rx="${field ? 16 : 12}" fill="#fff" filter="url(#gs-search-shadow-${field ? 0 : 4})"/>`);
@@ -782,7 +790,7 @@ async function svgFor(element) {
     }
   }
   await walk(element);
-  return '<svg xmlns="' + namespace + '"' + (capsule || dropdown || search ? ' overflow="visible"' : '') + ' width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
+  return '<svg xmlns="' + namespace + '"' + (capsule || dropdown || search || taskPanel ? ' overflow="visible"' : '') + ' width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
 }
 
 async function primaryButtonStyles() {
@@ -867,7 +875,7 @@ ${styles}</style></head>
 ${c.html}
 </body></html>`;
  }
- if(c.page==='time')return window.GuoshouLinkedTime.exportCode(c.html);const css='*{box-sizing:border-box}body{font:14px/1.6 "PingFang SC",sans-serif;color:#333}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed}'+(await(await fetch('design-tokens.css')).text())+(await(await fetch('component-tokens.css?v=20261218-guoshou-primary')).text())+(await(await fetch('legacy-tokens.css?v=20261119-tabs54')).text())+(await(await fetch('audit-components.css?v=20261124-table-checkbox')).text())+(c.html.includes('audit-table') ? await(await fetch('table-cases.css?v=20261202-grouped-header')).text() : '')+'\n/* '+(await(await fetch('assets/audit/Roboto-OFL.txt')).text())+' */';let out='<!doctype html>\n<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+c.name+'</title><style>'+css+'\nbody{margin:32px}#export{display:inline-flex}#export:has(.audit-table){display:block}</style><div id="export">'+c.html+'</div><script>const esc='+esc.toString()+';const fmt='+fmt.toString()+';'+[parseLocalDate,todayDate,dateBounds,monthNumber,setCalendarMonth,calendar,panel,initCalendar,drawCalendar,updateCalendarRange,closeCalendarOptions,showSelect,closeDatePicker,openDatePicker,dateRuntime,quickRuntime,legacyRuntime,runtime,auditRuntime,auditTableCaseRuntime].map(f=>f.toString()).join('\n')+';document.querySelectorAll(".z-calendar").forEach(drawCalendar);runtime();auditRuntime();auditTableCaseRuntime();<\/script></html>';const files=[...new Set([...out.matchAll(/assets\/(?:[\w-]+\/)*[\w-]+\.(?:svg|ttf|png)/g)].map(m=>m[0]))];for (const file of files) {
+ if(c.page==='time')return window.GuoshouLinkedTime.exportCode(c.html);const css='*{box-sizing:border-box}body{font:14px/1.6 "PingFang SC",sans-serif;color:#333}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed}'+(await(await fetch('design-tokens.css')).text())+(await(await fetch('component-tokens.css?v=20261218-guoshou-primary')).text())+(await(await fetch('legacy-tokens.css?v=20261119-tabs54')).text())+(await(await fetch('audit-components.css?v=20261218-gs-modal-checks')).text())+(c.html.includes('audit-table') ? await(await fetch('table-cases.css?v=20261202-grouped-header')).text() : '')+'\n/* '+(await(await fetch('assets/audit/Roboto-OFL.txt')).text())+' */';let out='<!doctype html>\n<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+c.name+'</title><style>'+css+'\nbody{margin:32px}#export{display:inline-flex}#export:has(.audit-table){display:block}</style><div id="export">'+c.html+'</div><script>const esc='+esc.toString()+';const fmt='+fmt.toString()+';'+[parseLocalDate,todayDate,dateBounds,monthNumber,setCalendarMonth,calendar,panel,initCalendar,drawCalendar,updateCalendarRange,closeCalendarOptions,showSelect,closeDatePicker,openDatePicker,dateRuntime,quickRuntime,legacyRuntime,runtime,auditRuntime,auditTableCaseRuntime].map(f=>f.toString()).join('\n')+';document.querySelectorAll(".z-calendar").forEach(drawCalendar);runtime();auditRuntime();auditTableCaseRuntime();<\/script></html>';const files=[...new Set([...out.matchAll(/assets\/(?:[\w-]+\/)*[\w-]+\.(?:svg|ttf|png)/g)].map(m=>m[0]))];for (const file of files) {
   const response = await fetch(file);
   if (!response.ok) throw new Error('Missing export asset');
   if (file.endsWith('.ttf') || file.endsWith('.png')) {

@@ -194,13 +194,13 @@
 .audit-checkbox {
   appearance:none; display:block; width:14px; height:14px;
   margin:0; padding:0; border:0; border-radius:4px;
-  background:transparent url("assets/table-reference/checkbox-unchecked.png") center / 14px 14px no-repeat;
+  background:transparent url("assets/table-reference/gs-unchecked.svg") center / 14px 14px no-repeat;
   cursor:pointer; flex:none; box-sizing:border-box;
 }
-.audit-checkbox:checked { background-image:url("assets/table-reference/checkbox-checked.png"); }
-.audit-checkbox:indeterminate { background-image:url("assets/table-reference/checkbox-indeterminate.png"); }
+.audit-checkbox:checked { background-image:url("assets/table-reference/gs-checked.svg"); }
+.audit-checkbox:indeterminate { background-image:url("assets/table-reference/gs-indeterminate.svg"); }
 .audit-checkbox:focus-visible { outline:2px solid #FE7202; outline-offset:2px; }
-.audit-checkbox:disabled { opacity:.4; cursor:not-allowed; }
+.audit-checkbox:disabled { background-image:url("assets/table-reference/gs-disabled.svg"); opacity:1; cursor:not-allowed; }
 .audit-table .audit-level-detail .audit-row-heading { margin-left:54px; }
 .audit-table-combination, .audit-titled-examples { min-width:0; max-width:100%; }
 .audit-titled-examples { display:grid; gap:16px; margin-top:12px; }
