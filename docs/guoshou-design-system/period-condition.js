@@ -3,7 +3,7 @@
   if (!host) return;
 
   const name = '时段条件';
-  const stylesheet = 'period-condition.css?v=20261126-period-range-white';
+  const stylesheet = 'period-condition.css?v=20261218-gs-type';
   const sample = document.createElement('div');
   sample.className = 'individual-component-sample';
   const widget = document.createElement('div');
@@ -95,8 +95,22 @@
       </div>`;
     }
 
+    const wrapObserver = new ResizeObserver(entries => requestAnimationFrame(() => {
+      for (const {target} of entries) {
+        if (!target.clientWidth) continue;
+        target.classList.remove('is-wrapped');
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        const rects = range.getClientRects();
+        if (rects.length > 1 && rects[rects.length - 1].top >= rects[0].bottom - 1) {
+          target.classList.add('is-wrapped');
+        }
+      }
+    }));
+
     function render() {
       resize?.disconnect();
+      wrapObserver.disconnect();
       rows.innerHTML = pairs.map(pair => {
         const choices = Object.entries(periods).filter(([period]) => !pairs.some(other => other !== pair && other.period === period));
         const config = valueConfig(pair.period);
@@ -110,6 +124,7 @@
         </div>`;
       }).join('') + (pairs.length < Object.keys(periods).length ?
         `<button type="button" class="ml-add-pair" data-period-add data-period-dropdown>${addIcon}添加时段条件</button>` : '');
+      rows.querySelectorAll('.ml-threshold-error').forEach(error => wrapObserver.observe(error));
       if (!resize) return;
       const menu = activeMenu();
       if (menu) {
@@ -273,6 +288,7 @@
   const performanceValueConfig = createPerformanceValueConfig();
   const getState = mountPeriodCondition(widget, {catalog: true});
   const spec = `<dl class="component-rule-list">
+    <div><dt>文字</dt><dd>选项 14 px，校验提示 12 px。单行行高自适应，字间距 0。提示换行后行高 22 px，字间距 0.5 px。</dd></div>
     <div><dt>选框</dt><dd>336 × 32px，圆角 20px。按可用宽度收缩或换行</dd></div>
     <div><dt>下拉菜单</dt><dd>距整组选框底边 8px，圆角 8px，选项行高 32px。时段贴左（92px），排名居中、指标值贴右（均为 220px）</dd></div>
     <div><dt>选择时段</dt><dd>可选近3个月、近6个月、近1年、近3年、近5年。同一指标下每个时段只能添加一次</dd></div>

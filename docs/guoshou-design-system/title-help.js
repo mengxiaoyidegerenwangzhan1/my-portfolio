@@ -80,7 +80,7 @@
   }
 
   async function exportCode(example) {
-    const response = await fetch('title-help.css?v=20261218-gs-palette');
+    const response = await fetch('title-help.css?v=20261218-gs-type');
     if (!response.ok) throw new Error('标题说明样式读取失败');
     const demo = document.createElement('div');
     demo.innerHTML = markup(example, 'title-help-export');
@@ -104,7 +104,7 @@
       if (!action) return;
       try {
         if (action === 'spec') {
-          const rows = [['标题', '16px Semibold / 22px，#333333'], ['当前示例', example.title + (example.items ? '，浮层 240 × 180 px' : example.initialOpen ? '，浮层 240 × 78 px' : '，默认收起')], ['问号', '16 × 16 px，距标题 4 px，默认 #999999，展开 #FF8B35'], ['浮层', '宽 240 px，高度自适应，8 px 圆角，无箭头'], ['面板内边距', '上下8px，左右12px'], ['面板颜色', '96%白色背景 / 1px #EBEBEB描边'], ['阴影', '0 4px 12px rgba(0,0,0,.08)'], ['单条正文', '14px Regular / 20px，#333333'], ['多条正文', '14px Regular / 22px，#333333，条目间距 8 px'], ['列表圆点', '6px / #FF8B35，槽宽8px，距文字4px'], ['位置', '优先标题右侧并顶部对齐；单条间距 12 px，多条 8 px，空间不足时自动换边或移至下方']];
+          const rows = [['标题', '16 px Semibold，行高自适应，字间距 0，#333333'], ['当前示例', example.title + (example.initialOpen ? '，默认展开' : '，默认收起')], ['问号', '16 × 16 px，距标题 4 px，默认 #999999，展开 #FF8B35'], ['浮层', '宽 240 px，高度自适应，8 px 圆角，无箭头'], ['面板内边距', '上下8px，左右12px'], ['面板颜色', '96%白色背景 / 1px #EBEBEB描边'], ['阴影', '0 4px 12px rgba(0,0,0,.08)'], ['说明正文', '14 px Regular，行高 24 px，字间距 0.5 px，#333333'], ['多条说明', '每条首行与圆点居中对齐，条目间距 8 px'], ['列表圆点', '6px / #FF8B35，槽宽8px，距文字4px'], ['位置', '优先标题右侧并顶部对齐；单条间距 12 px，多条 8 px，空间不足时自动换边或移至下方']];
           document.getElementById('spec-dialog-title').textContent = example.name + ' · 标题说明规范';
           document.getElementById('spec-dialog-body').innerHTML = '<h3>尺寸与样式</h3><table><tbody>' + rows.map(row => '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td></tr>').join('') + '</tbody></table><h3>交互规则</h3><ol><li>移入问号、键盘聚焦或点击问号展开说明，标题保持原颜色。</li><li>移入说明面板继续显示，移出问号与面板后短暂延迟收起。</li><li>点击外部、焦点移出或按Esc收起。说明面板跟随标题定位，不撑宽页面。</li><li>单条使用段落，多条使用浅橙圆点；保持文字左对齐。</li><li>默认示例收起。单条和多条示例初始展开，方便对比。页面中实际使用时，浮层不改变标题占位。</li></ol>';
           document.getElementById('spec-dialog').showModal();

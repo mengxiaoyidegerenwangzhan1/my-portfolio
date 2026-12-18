@@ -13,6 +13,20 @@
   }
 
   function messageRuntime(root = document) {
+    // 按零字距下的实际换行情况切换排版，容器恢复足够宽度时用回单行。
+    const wrapObserver = new ResizeObserver(entries => requestAnimationFrame(() => {
+      for (const {target} of entries) {
+        if (!target.clientWidth) continue;
+        target.classList.remove('is-wrapped');
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        const rects = range.getClientRects();
+        if (rects.length > 1 && rects[rects.length - 1].top >= rects[0].bottom - 1) {
+          target.classList.add('is-wrapped');
+        }
+      }
+    }));
+    root.querySelectorAll('.guoshou-message-text').forEach(text => wrapObserver.observe(text));
     root.querySelectorAll('.guoshou-message-close').forEach(button => {
       button.addEventListener('click', () => {
         const message = button.closest('.guoshou-message');
@@ -23,17 +37,17 @@
   }
 
   const sharedRules = [
-    ['标准尺寸', '600 × 35px；窄屏随容器缩小，长文本自动换行'],
+    ['标准尺寸', '宽 600 px，最小高度 35 px。窄屏随容器缩小，长文本自动换行'],
     ['圆角 / 描边', '99px / 1px'],
     ['内边距', '上下8px，左右12px'],
-    ['正文', 'PingFang SC Regular · 12px / 17px · #333333'],
+    ['正文', 'PingFang SC Regular，12 px，#333333。单行行高自适应，字间距 0。多行行高 22 px，字间距 0.5 px。'],
     ['状态图标', '使用提供的24 × 24px透明PNG切图，以12 × 12px显示；与正文间距6px'],
     ['关闭图标', '14 × 14px · #999999，右侧内边距12px'],
     ['阴影', '0 0 12px rgba(0,0,0,.08)']
   ];
 
   async function exportCode(item) {
-    const response = await fetch('messages.css?v=20261118-success-border');
+    const response = await fetch('messages.css?v=20261218-gs-type');
     if (!response.ok) throw new Error('气泡样式读取失败');
     const css = await response.text();
     const iconResponse = await fetch('assets/messages/' + item.type + '.png');

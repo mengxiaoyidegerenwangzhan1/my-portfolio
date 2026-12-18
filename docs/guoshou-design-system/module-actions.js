@@ -41,6 +41,19 @@
     root.querySelectorAll('.zc-module-demo').forEach(host => {
       let value = '6.63%';
       const feedback = host.querySelector('.zc-module-feedback');
+      const wrapObserver = new ResizeObserver(entries => requestAnimationFrame(() => {
+        for (const {target} of entries) {
+          if (!target.clientWidth) continue;
+          target.classList.remove('is-wrapped');
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const rects = range.getClientRects();
+          if (rects.length > 1 && rects[rects.length - 1].top >= rects[0].bottom - 1) {
+            target.classList.add('is-wrapped');
+          }
+        }
+      }));
+      wrapObserver.observe(feedback);
       let revision = 0;
       host.addEventListener('click', async event => {
         const button = event.target.closest('[data-module-do]');
@@ -80,7 +93,7 @@
     });
   }
   async function exportCode() {
-    const response = await fetch('module-actions.css?v=20261118-actions-clean');
+    const response = await fetch('module-actions.css?v=20261218-gs-type');
     if (!response.ok) throw new Error('组件样式读取失败');
     const css = await response.text();
     const embedded = {};
@@ -103,7 +116,7 @@
     if (!action) return;
     try {
       if (action === 'spec') {
-        const rules = [['组合尺寸', '92 × 32px；图片下载 → 表格下载 → 刷新'], ['外壳', '白底；圆角99px；内边距2px；选项间距2px'], ['单个按钮', '28 × 28px，圆角99px'], ['原始切图', '使用提供的56 × 56px透明PNG，以28 × 28px原比例显示；有效图形约18 × 18px'], ['移入', '当前按钮显示圆形 #F2F3F5 背景'], ['阴影', '0 0 12px rgba(0,0,0,.08)'], ['键盘', 'Tab聚焦按钮；Enter / 空格触发，聚焦显示主色轮廓'], ['刷新中', '旋转刷新图标并禁用当前刷新按钮，完成后恢复'], ['下载示例', '图片导出当前演示数据为PNG；表格导出当前演示数据为CSV']];
+        const rules = [['组合尺寸', '92 × 32px；图片下载 → 表格下载 → 刷新'], ['外壳', '白底；圆角99px；内边距2px；选项间距2px'], ['单个按钮', '28 × 28px，圆角99px'], ['原始切图', '使用提供的56 × 56px透明PNG，以28 × 28px原比例显示；有效图形约18 × 18px'], ['移入', '当前按钮显示圆形 #F2F3F5 背景'], ['阴影', '0 0 12px rgba(0,0,0,.08)'], ['键盘', 'Tab聚焦按钮；Enter / 空格触发，聚焦显示主色轮廓'], ['刷新中', '旋转刷新图标并禁用当前刷新按钮，完成后恢复'], ['操作反馈', '12 px，单行行高自适应，字间距 0。多行行高 22 px，字间距 0.5 px。'], ['下载示例', '图片导出当前演示数据为PNG；表格导出当前演示数据为CSV']];
         document.getElementById('spec-dialog-title').textContent = '图片/表格下载、刷新 · 设计规范';
         document.getElementById('spec-dialog-body').innerHTML = '<h3>尺寸与样式</h3><table><tbody>' + rules.map(row => '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td></tr>').join('') + '</tbody></table><h3>交互规则</h3><ol><li>三个按钮分别作用于当前模块，不改变其他模块。</li><li>下载图片或表格时使用当前已生效数据；刷新期间保留原结果，完成后更新对应模块。</li><li>刷新中不可重复触发；完成和下载后给出轻量反馈。</li><li>此处仅展示操作按钮；PNG和CSV下载固定示例数据，刷新完成后显示反馈。独立HTML已内嵌PNG和交互，不需要外部依赖。</li></ol>';
         document.getElementById('spec-dialog').showModal();

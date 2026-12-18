@@ -11,8 +11,9 @@ function auditTableCases() {
     ['表面', '白底。横向分隔线为 1px、#EAEAEA，包含表格底线。三级明细组内无横线，组末用同样的分隔线'],
     ['行移入', '表体行移入时填充极浅灰 #FAFAFA，移出恢复白底。跨行合并标题保持白底'],
     ['顶部表头', 'PingFang SC Regular（400），14px，#999999'],
-    ['表体', '正文使用 PingFang SC Regular（400），数字使用 Roboto Regular（400）。字号 14px，行高 20px，颜色 #333333'],
-    ['尺寸', '原稿宽 1286px。普通单行 45px，两行 65px，含 1px 分隔线。普通单元格上下及左右 12px，行标题左右 10px'],
+    ['行高与字距', '单行文字及数字行高 Auto，字间距 0。14px 的名称和标题换行时，行高 24px，字间距 0.5px'],
+    ['表体', '正文使用 PingFang SC Regular（400），数字使用 Roboto Regular（400），启用等宽数字。字号 14px，颜色 #333333'],
+    ['尺寸', '原稿宽 1286px。普通单行 45px，两行 65px，含 1px 分隔线。普通单元格左右 12px，行标题左右 10px。两行文字上下各留 8px'],
     ['缺失与空白', '缺失值为 PingFang SC Regular（400）的 --，颜色 #333333。示例中的空单元格保留为空']
   ];
   const selectionRule = ['多选框', '列宽 38px，控件 14 × 14px，圆角 4px。未选为白底、#C4C4C4 描边。已选和未全选均为 #FFF4EB 底、#FFC394 描边，使用 #FE7202 对勾或横线。禁用为 #EBEBEB 底、#C4C4C4 描边。表头支持全选和取消全选'];
@@ -40,7 +41,7 @@ function auditTableCases() {
     return funds.map((name, index) => {
       const span = doubleTitle ? ' colspan="3"' : '';
       const title = doubleTitle && index === 1 ? name + '基金名称2' : name;
-      return '<th scope="col" class="audit-number-heading"' + span + '>' + escape(title) + '</th>';
+      return '<th scope="col" class="audit-number-heading"' + span + '><span class="audit-fund-heading" data-units="' + (title.length / 5) + '"><span>' + escape(title) + '</span></span></th>';
     }).join('');
   }
   function valueCell(value, color, attributes = '') {
@@ -114,7 +115,7 @@ function auditTableCases() {
   const foldedRows = [
     foldedRow('reference-fold-total-row', '汇总行 (一级)', ['160.00%', '32.00%', '', '-160.00%'], {total: true, node: 'reference-fold-total', expanded: true}),
     foldedRow('reference-fold-static', '二级正常1', ['100.00%', '--', '', '-100.00%'], {parent: 'reference-fold-total'}),
-    foldedRow('reference-fold-second-row', '二级带折叠', ['40.00%', '--', '', '-40.00%'], {node: 'reference-fold-second', parent: 'reference-fold-total', expanded: true}),
+    foldedRow('reference-fold-second-row', '二级带折叠', ['40.00%', '--', '', '-40.00%'], {node: 'reference-fold-second', parent: 'reference-fold-total', expanded: true, wrap: true}),
     foldedRow('reference-fold-detail-1', '三级标题', ['10.00%', '--', '', '-10.00%'], {third: true, parent: 'reference-fold-second'}),
     foldedRow('reference-fold-detail-2', '三级标题三级标题', ['10.00%', '--', '', '-10.00%'], {third: true, parent: 'reference-fold-second', wrap: true}),
     foldedRow('reference-fold-detail-3', '三级标题', ['10.00%', '--', '', '-10.00%'], {third: true, parent: 'reference-fold-second'}),
@@ -129,7 +130,7 @@ function auditTableCases() {
       ['列宽与汇总', '行标题列宽 124px。汇总标题用 PingFang SC Medium（500），汇总数字用 Roboto Medium（500）'],
       ['初始展开', '汇总行和首个二级折叠组默认展开。末组默认收起，展开后显示两个 10.00% 子项'],
       ['行头左内距', '一级 10px，二级 28px，三级 46px。有折叠箭头时从箭头外框起算，无箭头时从文字起算。箭头尺寸 14px'],
-      ['三级', '字号 12px，行高 17px，标题 #666666。单行 41px，两行 58px，组末另加 1px 分隔线'],
+      ['三级', '字号 12px，标题 #666666。单行行高 Auto，字间距 0，整行高 41px。换行时行高 22px，字间距 0.5px，两行共 58px。组末另加 1px 分隔线'],
       ['涨跌色', '正值 #BF3A61，负值 #36B397']
     ], '父子行通过层级关联，收起父级后保留内部展开状态。');
 
@@ -183,10 +184,11 @@ function auditTableCases() {
       ['尺寸', 'Figma 原稿 1286 × 107px。表头 62px，表体单行 45px，均含 1px 底线。示例窄于原稿时支持横向滚动。'],
       ['表头结构', '基金名称、基金代码跨两层表头，垂直居中。右侧四组等分，每组标题横跨三个子列，组内三列等宽。表头和表体内容均左对齐。'],
       ['列宽', '基金名称 172px，基金代码 92px。原稿的每个指标列约 84.92px，前三个分组各另含 1px 竖线。'],
-      ['一级表头', '高 32px，上下内距 6px，左右 12px。分组标题为 PingFang SC Regular，14px / 20px，#666666。基金名称和基金代码为同字体、字号和行高，#999999。'],
-      ['二级表头', '内容高 29px，上下内距 6px，左右 12px。PingFang SC Regular，12px / 17px，#999999。'],
-      ['表体文字', '基金名称和代码用 PingFang SC Regular，14px / 20px。名称链接 #6078D9，代码 #333333。指标用 Roboto Regular，14px / 16px，#333333。'],
-      ['单元格内距', '基金名称左右 10px。基金代码表头左右 12px，表体左右 10px。指标左右 12px。表体上下 12px。'],
+      ['行高与字距', '两层表头分别为独立单行。表头、表体文字及数字行高均为 Auto，字间距 0。'],
+      ['一级表头', '高 32px，左右内距 12px。分组标题为 PingFang SC Regular，14px，#666666。基金名称和基金代码表头为同字体、字号，#999999。'],
+      ['二级表头', '高 30px，含底线，左右内距 12px。PingFang SC Regular，12px，#999999。'],
+      ['表体文字', '基金名称使用 PingFang SC Regular，14px，链接 #6078D9。基金代码和指标使用 Roboto Regular，14px，#333333，启用等宽数字。'],
+      ['单元格内距', '基金名称左右 10px。基金代码表头左右 12px，表体左右 10px。指标左右 12px。表体内容垂直居中。'],
       ['表面与分隔线', '表面 #FFFFFF。分组间为 1px #EBEBEB 竖线，贯穿两层表头和表体。表头下方和表体底部为 1px #EAEAEA 通栏横线。'],
       commonRules[1],
     ],

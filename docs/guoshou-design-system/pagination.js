@@ -144,9 +144,20 @@
     return {page:Number(widget.dataset.pgCurrent),size:Number(widget.dataset.pgSize),pages:Number(widget.dataset.pgPageCount)};
   }
   async function exportCode(example, widget) {
-    const response = await fetch('pagination.css?v=20261123-pagination-r3');
-    if (!response.ok) throw new Error('分页样式读取失败');
-    return '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分页 · ' + example.name + '</title><style>' + await response.text() + '\nbody{margin:32px;background:#fff}.zc-pagination-export{overflow:auto;padding:12px 0 160px}</style></head><body><div class="zc-pagination-export">' + markup(example.kind,snapshot(widget)) + '</div><script>(' + paginationRuntime.toString() + ')();<\/script></body></html>';
+    const [response, license, ...fonts] = await Promise.all([
+      fetch('pagination.css?v=20261218-gs-type'),
+      fetch('assets/audit/Roboto-OFL.txt'),
+      ...[400, 500].map(async weight => {
+        const file = await fetch('assets/audit/roboto-' + weight + '.ttf');
+        if (!file.ok) throw new Error('分页字体读取失败');
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        let binary = '';
+        for (const byte of bytes) binary += String.fromCharCode(byte);
+        return '@font-face{font-family:Roboto;font-weight:' + weight + ';src:url(data:font/ttf;base64,' + btoa(binary) + ') format("truetype")}';
+      })
+    ]);
+    if (!response.ok || !license.ok) throw new Error('分页样式读取失败');
+    return '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分页 · ' + example.name + '</title><style>' + await response.text() + '\n/* ' + await license.text() + ' */\n' + fonts.join('\n') + '\nbody{margin:32px;background:#fff}.zc-pagination-export{overflow:auto;padding:12px 0 160px}</style></head><body><div class="zc-pagination-export">' + markup(example.kind,snapshot(widget)) + '</div><script>(' + paginationRuntime.toString() + ')();<\/script></body></html>';
   }
 
   async function exportCurrentSvg(example, widget) {
@@ -157,6 +168,7 @@
       const source = await svgFor(widget);
       const xml = new DOMParser().parseFromString(source,'image/svg+xml');
       const svg = xml.documentElement;
+      svg.setAttribute('style', 'font-variant-numeric:tabular-nums;letter-spacing:0');
       const ns = 'http://www.w3.org/2000/svg';
       const box = widget.getBoundingClientRect();
       const current = widget.querySelector('[aria-current="page"]');
@@ -215,8 +227,9 @@
             
             ['组件尺寸', module ? '742 × 40px；上下8px，左右0' : '742 × 52px；上下12px，左右0'],
             ['布局', '左侧总条数，右侧操作组；两端对齐'],
-            ['总条数', (module ? '12px / 17px' : '14px / 20px') + '；共/条 #999999 Regular；283 #333333 Medium'],
-            ['页码', (module ? '20 × 20px；12px / 17px' : '28 × 28px；14px / 20px') + '；页码槽间距4px；PingFang SC'],
+            ['字体', '中文使用 PingFang SC，数字使用 Roboto 并启用等宽数字。单行行高 Auto，字间距 0。'],
+            ['总条数', (module ? '12px' : '14px') + '；共/条 #999999 Regular；283 #333333 Medium'],
+            ['页码', (module ? '20 × 20px，12px' : '28 × 28px，14px') + '。数字水平、垂直居中，页码槽间距 4px。'],
             ['当前页', module ? '#FE7202 Medium；无投影' : '白底圆形；#FE7202 Medium；投影 0 0 12px rgba(0,0,0,.08)'],
             ['普通页码 / 箭头', '#333333 Regular / #666666；禁用箭头 #D2D2D2；箭头描边1px'],
             ['条数选择', (module ? '70 × 24px；文字12px；左右8px' : '84 × 28px；文字14px；左右12px') + '；文字 #333333；圆角99px；内描边1px #EBEBEB；图文间距6px'],
@@ -229,14 +242,8 @@
           document.getElementById('spec-dialog-body').innerHTML = '<h3>尺寸与样式</h3><table><tbody>' + rows.map(row => '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td></tr>').join('') + '</tbody></table><h3>交互规则</h3><ol><li>两款示例各自维护当前页与每页条数，互不影响。</li><li>点击页码、上一页或下一页切换；首尾页禁用对应方向。省略号每次向对应方向跳过5页。</li><li>每页条数支持5、10、20、50；切换后回到第一页并重新计算总页数。</li><li>点击每页条数向下展开；下方空间不足时向上展开，不改变分页行高度。</li><li>点击外部或按Esc收起条数菜单；方向键与Home/End移动选项，Enter或空格选择。</li><li>整页跳页输入仅保留数字；Enter或焦点离开分页组件确认，超范围取首尾边界，留空恢复上次确认值。点击同组件内的页码或翻页按钮优先响应翻页。</li><li>业务接入监听paginationchange事件，获取page、pageSize、total、pageCount。</li></ol>';
           document.getElementById('spec-dialog').showModal();
         } else {
-          const state = snapshot(widget);
-          if (state.page === 1 && state.size === 5 && state.pages === 10 && !widget.querySelector('.zc-pg-jump input')?.value && widget.querySelector('.zc-pg-menu').hidden) {
-            const response = await fetch('assets/pagination/' + example.kind + '-reference.svg?v=20261123-pagination-r2');
-            if (!response.ok) throw new Error('分页SVG读取失败');
-            const xml = new DOMParser().parseFromString(await response.text(),'image/svg+xml');
-            xml.querySelectorAll('script').forEach(node => node.remove());
-            await copy(new XMLSerializer().serializeToString(xml.documentElement));
-          } else await copy(await exportCurrentSvg(example,widget));
+          // Include the live Roboto text even on the default page.
+          await copy(await exportCurrentSvg(example,widget));
         }
       } catch (error) { toast('操作失败，请重试'); }
     });

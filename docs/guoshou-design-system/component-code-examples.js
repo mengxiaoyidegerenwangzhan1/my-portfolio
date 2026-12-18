@@ -14,9 +14,9 @@
   const stylesheet = path => '<link rel="stylesheet" href="' + asset(path) + '">';
   const script = path => '<script src="' + asset(path) + '"></script>';
   const sharedStyles = [
-    stylesheet('design-tokens.css?v=20261218-gs-palette'),
+    stylesheet('design-tokens.css?v=20261218-gs-type'),
     stylesheet('audit-components.css?v=20261218-gs-modal-checks'),
-    '<style>*{box-sizing:border-box} body{margin:24px;font:14px/1.6 "PingFang SC",sans-serif} button{font:inherit}</style>',
+    '<style>*{box-sizing:border-box} body{margin:24px;font:14px/normal "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;letter-spacing:0} button{font:inherit}</style>',
   ].join('\n');
 
   function standalone(title, content) {
@@ -66,10 +66,10 @@
         ['事件', 'timerangechange 返回已生效的 start、end 和 source。'],
       ],
       code: standalone(dateOnly ? '日期区间' : '时段快捷选择与日期区间', [
-        stylesheet('linked-time.css?v=20261218-gs-palette'),
+        stylesheet('linked-time.css?v=20261218-gs-type'),
         '<div id="date-range" class="linked-time-widget" data-linked-time',
         '  data-inception="2001-12-18" ' + options + '></div>',
-        script('linked-time.js?v=20261218-gs-palette'),
+        script('linked-time.js?v=20261218-gs-type'),
         '<script>',
         '  const range = document.querySelector("#date-range");',
         '  range.addEventListener("timerangechange", ({ detail }) => {',
@@ -147,7 +147,7 @@
       notes,
       code: standalone(name, [
         sharedStyles,
-        stylesheet('table-cases.css'),
+        stylesheet('table-cases.css?v=20261218-gs-type'),
         '<div class="audit-case-example">',
         '<div class="audit-table-scroll">',
         '  <table id="fund-table" class="audit-table audit-screenshot-table audit-table-case-' + variant + ' ' + tableClasses + '" aria-label="' + name + '">',
@@ -198,7 +198,7 @@
         notes: [['结构', '基金名称和基金代码用 rowspan="2" 跨两行，指标组用 colspan="3" 跨三列。表头和数据均左对齐。']],
         code: standalone(name, [
           sharedStyles,
-          stylesheet('table-cases.css?v=20261202-grouped-header'),
+          stylesheet('table-cases.css?v=20261218-gs-type'),
           formatMarkup(template.content.firstElementChild),
         ].join('\n')),
       };

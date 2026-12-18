@@ -1,5 +1,5 @@
 (function installTaskModal() {
-  const promptPlaceholder = '描述这个定时任务要做的投研分析，例如:汇总隔夜市场要闻、北向资金与主要指数表现，结合估值水位，输出今日基金市场晨报与关注方向。';
+  const promptPlaceholder = '描述这个定时任务要做的投研分析，\n例如:汇总隔夜市场要闻、北向资金与主要指数表现，结合估值水位，输出今日基金市场晨报与关注方向。';
   function panelMarkup(prefix) {
     const options = count => Array.from({length: count}, (_, i) => '<option value="' + String(i).padStart(2, '0') + '">' + String(i).padStart(2, '0') + '</option>').join('');
     return `<section class="zc-task-panel" aria-label="新建定时任务">
@@ -23,6 +23,20 @@
   }
 
   function taskModalRuntime(root = document) {
+    // 按零字距下的实际换行情况切换排版，容器恢复足够宽度时用回单行。
+    const wrapObserver = new ResizeObserver(entries => requestAnimationFrame(() => {
+      for (const {target} of entries) {
+        if (!target.clientWidth) continue;
+        target.classList.remove('is-wrapped');
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        const rects = range.getClientRects();
+        if (rects.length > 1 && rects[rects.length - 1].top >= rects[0].bottom - 1) {
+          target.classList.add('is-wrapped');
+        }
+      }
+    }));
+    root.querySelectorAll('.zc-task-header h4, .zc-task-error, .zc-task-feedback').forEach(text => wrapObserver.observe(text));
     root.querySelectorAll('.zc-task-demo').forEach(host => {
       const preview = host.querySelector('.zc-task-preview .zc-task-panel');
       const feedback = host.querySelector('.zc-task-feedback');
@@ -134,12 +148,13 @@
         document.getElementById('spec-dialog-title').textContent = '表单弹窗 · 设计规范';
         const rows = [
           ['外框', '默认 520 × 446 px，圆角 16 px，白底无描边，投影 0 0 12 px 黑色 8%。校验提示出现时高度自适应。'],
-          ['标题区', '高 51 px，左右 24 px，上 16 px，下 12 px。标题 16 px / 22 px，Semibold，#333333。关闭图标 18 × 18 px。'],
+          ['标题区', '高 51 px，左右 24 px，上 16 px，下 12 px。标题 16 px Semibold，字间距 0，单行行高自适应，换行后行高 26 px，#333333。关闭图标 18 × 18 px。'],
           ['正文', '左右 24 px，上下 16 px，字段间距 20 px，标签与控件相距 8 px。'],
-          ['文字', 'PingFang SC Regular，14 px / 20 px，正文 #333333，占位 #999999。'],
+          ['单行文字', 'PingFang SC Regular，14 px，行高自适应，字间距 0，正文 #333333，占位 #999999。'],
+          ['辅助提示', '12 px，单行行高自适应，字间距 0。多行行高 22 px，字间距 0.5 px。'],
           ['任务名称', '472 × 38 px，圆角 99 px，1 px #EAEAEA 描边，透明度 85%。'],
           ['触发时间', '两列各 230 × 38 px，列间距 12 px。左侧频率框描边 #EBEBEB，向右箭头 10 px。右侧时间框描边 #D3D3D3，时钟 14 px。'],
-          ['任务描述', '472 × 100 px，圆角 12 px，1 px #EBEBEB 描边。输入框左右内距 12 px，上下 8 px。'],
+          ['任务描述', '默认 472 × 100 px，窄屏时增高。圆角 12 px，1 px #EBEBEB 描边。左右内距 12 px，上下 8 px。正文及占位文字均为 14 px，行高 24 px，字间距 0.5 px。'],
           ['分割线', '标题区下方和操作区上方均为 1 px #EEEEEE。'],
           ['操作区', '高 63 px，左右 24 px，上 12 px，下 16 px。按钮靠右，间距 12 px，均为 70 × 34 px，圆角 99 px。'],
           ['取消', '白底，1 px #EBEBEB 描边，文字 #666666。移入底色 #F9F9F9。'],

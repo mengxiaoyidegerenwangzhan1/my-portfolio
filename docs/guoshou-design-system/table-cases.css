@@ -12,7 +12,8 @@
   min-width:0;
   max-width:100%;
   color:#333;
-  font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;
+  font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0;
 }
 #component-table .audit-case-example,
 #component-table .audit-case-example + .audit-case-example {
@@ -35,7 +36,8 @@
 #component-table .audit-table-examples :is(.individual-component-heading, .individual-component-heading > .component-entry-title) > :is(h3,h4) {
   margin:0;
   color:#333;
-  font:500 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;
+  font:500 14px/normal "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0;
 }
 #component-table #table-case-comprehensive .individual-component-heading { margin-bottom:20px; }
 #component-table #table-case-comprehensive :is(.individual-component-heading, .individual-component-heading > .component-entry-title) > :is(h3,h4),
@@ -70,7 +72,8 @@
   table-layout:fixed;
   background:#fff;
   color:#333;
-  font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;
+  font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0;
 }
 .audit-case-example .audit-table-case-comprehensive { min-width:980px; }
 .audit-case-example .audit-screenshot-table tr { border:0; }
@@ -79,6 +82,8 @@
   position:static;
   height:45px;
   padding:12px 12px 13px;
+  /* Allow taller system fonts without enlarging a single-line row. */
+  padding-block:min(12px, 22px - .5lh) min(13px, 23px - .5lh);
   border:0;
   border-radius:0;
   background:#fff;
@@ -95,7 +100,8 @@
 .audit-case-example .audit-screenshot-table thead th {
   color:#999;
   background:#fff;
-  font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;
+  font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0;
 }
 @media (hover:hover) {
   .audit-case-example .audit-screenshot-table tbody tr:hover:not(:has(> [rowspan]:hover)) > :is(th,td):not([rowspan]) {
@@ -121,17 +127,20 @@
 .audit-case-example .audit-screenshot-table .audit-shot-second,
 .audit-case-example .audit-screenshot-table .audit-level-1 {
   color:#333;
-  font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;
+  font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0;
 }
 .audit-case-example .audit-screenshot-table .audit-shot-third,
 .audit-case-example .audit-screenshot-table .audit-level-2 {
   color:#666;
-  font:400 12px/17px "PingFang SC","Microsoft YaHei",sans-serif;
+  font:400 12px/normal "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0;
 }
 .audit-case-example .audit-screenshot-table .audit-shot-third > th,
 .audit-case-example .audit-screenshot-table .audit-shot-third > td {
   height:41px;
-  padding-block-end:12px;
+  padding-block:12px;
+  padding-block:min(12px, 20.5px - .5lh);
   box-shadow:none;
 }
 .audit-case-example .audit-screenshot-table .audit-shot-wrap-row > :is(th,td) { height:65px; }
@@ -139,9 +148,19 @@
 .audit-case-example .audit-screenshot-table .audit-third-group-end > :is(th,td) {
   height:42px;
   padding-block-end:13px;
+  padding-block-end:min(13px, 21.5px - .5lh);
   box-shadow:inset 0 -1px 0 #eaeaea;
 }
 .audit-case-example .audit-screenshot-table .audit-third-group-end.audit-shot-wrap-row > :is(th,td) { height:59px; }
+/* Reserve the same 65 / 58 / 59px for a two-line cell and its divider. */
+.audit-case-example .audit-screenshot-table .audit-shot-wrap-row > :is(th[scope="row"],.audit-fund-name) { padding-block:8px 9px; }
+.audit-case-example .audit-screenshot-table .audit-shot-wrap-row :is(.audit-row-label,.audit-shot-name-wrap) {
+  line-height:24px;
+  letter-spacing:.5px;
+}
+.audit-case-example .audit-screenshot-table .audit-shot-third.audit-shot-wrap-row > th[scope="row"] { padding-block:7px; }
+.audit-case-example .audit-screenshot-table .audit-third-group-end.audit-shot-wrap-row > th[scope="row"] { padding-block-end:8px; }
+.audit-case-example .audit-screenshot-table .audit-shot-third.audit-shot-wrap-row .audit-row-label { line-height:22px; }
 .audit-case-example .audit-table-case-folded .audit-shot-second > th[scope="row"] { padding-inline-start:28px; }
 .audit-case-example .audit-table-case-folded .audit-shot-third > th[scope="row"] { padding-inline-start:46px; }
 .audit-case-example .audit-screenshot-table .audit-shot-name-wrap {
@@ -158,18 +177,37 @@
   white-space:nowrap;
   text-overflow:ellipsis;
 }
+.audit-case-example .audit-screenshot-table .audit-fund-code,
 .audit-case-example .audit-screenshot-table .audit-number {
   color:#333;
-  font-family:Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-family:Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
   font-variant-numeric:tabular-nums;
-  text-align:right;
+  line-height:normal;
+  letter-spacing:0;
   white-space:nowrap;
+}
+.audit-case-example .audit-screenshot-table .audit-number {
+  text-align:right;
 }
 .audit-case-example .audit-screenshot-table thead .audit-number,
 .audit-case-example .audit-screenshot-table thead .audit-number-heading {
   color:#999;
-  font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;
+  font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0;
   text-align:right;
+}
+/* These specimen headings repeat four Han characters and a digit per unit.
+   Apply multiline type only when the label exceeds its own column. */
+.audit-case-example .audit-screenshot-table thead .audit-number-heading { padding-block:8px 9px; }
+.audit-case-example .audit-fund-heading { display:block; container-type:inline-size; }
+@container (width < calc(12em + 3ch)) {
+  .audit-fund-heading[data-units="3"] > span { line-height:24px; letter-spacing:.5px; }
+}
+@container (width < calc(16em + 4ch)) {
+  .audit-fund-heading[data-units="4"] > span { line-height:24px; letter-spacing:.5px; }
+}
+@container (width < calc(20em + 5ch)) {
+  .audit-fund-heading[data-units="5"] > span { line-height:24px; letter-spacing:.5px; }
 }
 .audit-case-example .audit-table-case-comprehensive .audit-number,
 .audit-case-example .audit-table-case-comprehensive thead th { text-align:left; }
@@ -269,14 +307,16 @@
 .audit-case-example .audit-table-case-grouped-header thead .audit-group-heading {
   height:32px;
   padding-block:6px;
+  padding-block:min(6px, 16px - .5lh);
   color:#666;
   box-shadow:none;
 }
 .audit-case-example .audit-table-case-grouped-header .audit-table-subheader th {
   height:30px;
   padding-block:6px 7px;
+  padding-block:min(6px, 14.5px - .5lh) min(7px, 15.5px - .5lh);
   font-size:12px;
-  line-height:17px;
+  line-height:normal;
 }
 .audit-case-example .audit-table-case-grouped-header :is(th,td).audit-group-divider {
   border-right:1px solid #ebebeb;
@@ -284,8 +324,6 @@
 .audit-case-example .audit-table-case-grouped-header .audit-fund-code { padding-inline:10px; }
 .audit-case-example .audit-table-case-grouped-header .audit-number {
   text-align:left;
-  line-height:16px;
-  font-variant-numeric:normal;
 }
 .audit-case-example .audit-screenshot-table tr[hidden] { display:none; }
 

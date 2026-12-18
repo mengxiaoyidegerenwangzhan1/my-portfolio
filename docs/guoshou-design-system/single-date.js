@@ -208,7 +208,7 @@
   const common = [
     ['日历面板', '297 × 324 px，距选框 8 px，圆角 12 px。白底，1 px #EBEBEB 描边，阴影 0 4px 12px rgba(0,0,0,.08)。'],
     ['年月导航', '年月标题 16 px Medium。双箭头切换年份，单箭头切换月份。超出可选范围的方向置灰。'],
-    ['星期与日期', '周日为首列，固定六周，七列等宽。每行高 32 px，间隔 6 px。'],
+    ['星期与日期', '周日为首列，固定六周，七列等宽。日期格高 32 px，行间距 6 px。'],
     ...GuoshouLinkedTime.dayRules,
   ];
   const spec = rows => '<dl class="component-rule-list">' + rows.map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>').join('') + '</dl>';

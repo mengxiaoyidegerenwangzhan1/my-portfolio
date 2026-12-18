@@ -12,7 +12,7 @@
   scrollbar-width:none;
   white-space:nowrap;
   overscroll-behavior-x:contain;
-  font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;
+  font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif;
   letter-spacing:0;
 }
 .gs-tabs::-webkit-scrollbar {display:none}
@@ -43,11 +43,12 @@
   padding:0 20px;
   box-shadow:inset 0 -1px var(--zc-line,#ebebeb);
   font-size:16px;
-  line-height:22px;
 }
 .gs-tabs[data-gs-tabs="primary"] > [role="tab"] {
-  flex-direction:column;
-  gap:8px;
+  display:grid;
+  grid-template-rows:minmax(0,1fr) 2px;
+  justify-items:center;
+  row-gap:8px;
   min-width:32px;
 }
 .gs-tabs[data-gs-tabs="primary"] > [aria-selected="true"] {font-weight:600}

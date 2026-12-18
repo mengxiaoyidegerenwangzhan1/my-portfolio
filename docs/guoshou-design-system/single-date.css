@@ -14,7 +14,7 @@
 
 /* 规范站对照示例。下拉示例占据实际版面，普通实例仍为浮层。 */
 #visual-panel-components #component-single-date .individual-component-heading h4 {
-  color:var(--zc-heading,#333);font-size:16px;line-height:22px;font-weight:600;
+  color:var(--zc-heading,#333);font-size:16px;line-height:normal;letter-spacing:0;font-weight:600;
 }
 #visual-panel-components #component-single-date .individual-component-heading {margin-bottom:6px}
 .zsd-demo {
@@ -34,7 +34,7 @@
   display:block;
   margin-bottom:8px;
   color:var(--zc-muted,#999);
-  font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;
+  font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif; letter-spacing:0;
 }
 .zsd-example .lt-calendar {left:0;right:auto}
 .zsd-example:last-child .lt-calendar {position:relative;top:auto;margin-top:8px;z-index:auto}

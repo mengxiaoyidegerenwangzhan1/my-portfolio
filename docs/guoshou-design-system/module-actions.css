@@ -1,5 +1,5 @@
 .zc-module-demo, .zc-module-demo * { box-sizing:border-box; }
-.zc-module-demo { min-width:0; max-width:100%; color:#333; font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif; }
+.zc-module-demo { min-width:0; max-width:100%; color:#333; font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif; letter-spacing:0; }
 .zc-module-states { display:flex; flex-wrap:wrap; align-items:center; gap:20px 40px; }
 .zc-module-state { display:flex; align-items:center; gap:12px; }
 .zc-module-state-label { color:#999; font-size:12px; }
@@ -19,7 +19,8 @@
 .zc-module-icon:disabled { opacity:.4; cursor:not-allowed; }
 .zc-module-icon.is-loading { opacity:1; background:#f2f3f5; cursor:wait; }
 .zc-module-icon.is-loading img { animation:zc-module-spin .8s linear infinite; }
-.zc-module-feedback { min-height:18px; margin:8px 0 0; color:#666; font-size:12px; line-height:18px; overflow-wrap:anywhere; }
+.zc-module-feedback { min-height:18px; margin:8px 0 0; color:#666; font-size:12px; line-height:normal; overflow-wrap:anywhere; }
+.zc-module-feedback.is-wrapped { line-height: 22px; letter-spacing: .5px; }
 .zc-module-feedback:empty { display:none; }
 @keyframes zc-module-spin { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion:reduce) { .zc-module-icon.is-loading img { animation:none; } }

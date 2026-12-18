@@ -42,3 +42,43 @@ body.visual-system-page {background:var(--zc-canvas)}
   .gs-palette-details summary span {display:block;margin:3px 0 0 15px}
   .gs-palette .color-token-card em {display:inline-block}
 }
+
+#typography {
+  scroll-margin-top:84px;
+  --gs-chinese:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  font-family:var(--gs-chinese);
+  color:var(--zc-heading);
+}
+.gs-type-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.gs-type-grid > div {border-top:1px solid var(--zc-line);padding:16px 0 0}
+.gs-type-grid h3 {display:flex;align-items:baseline;gap:12px;margin:0;font:600 14px/normal var(--gs-chinese)}
+.gs-type-grid h3 span,.gs-type-grid dt,.gs-metrics {color:var(--zc-secondary);font:400 12px/normal Roboto,var(--gs-chinese)}
+.gs-type-grid dl {margin:10px 0 0}
+.gs-type-grid dl div {display:grid;grid-template-columns:minmax(128px,45%) 1fr;gap:12px;align-items:center;min-height:34px}
+.gs-type-grid dt {display:flex;justify-content:space-between;gap:10px;max-width:114px}
+.gs-type-grid dt span {color:#888;font-variant-numeric:tabular-nums}
+.gs-type-grid dd,.gs-multiline p {margin:0;font:400 14px/normal var(--gs-chinese);letter-spacing:0}
+.gs-type-grid .gs-numbers dd {font-family:Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.gs-type-grid .gs-12 {font-size:12px}
+.gs-type-grid .gs-16 {font-size:16px}
+.gs-type-grid .gs-medium {font-weight:500}
+.gs-type-grid .gs-semibold {font-weight:600}
+.gs-multiline {margin-top:20px}
+.gs-metrics {display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 14px;font-variant-numeric:tabular-nums}
+.gs-multiline .gs-12,.gs-type-foot {line-height:22px;letter-spacing:.5px}
+.gs-multiline .gs-12,.gs-type-foot {color:var(--zc-secondary)}
+.gs-multiline .gs-14 {line-height:24px;letter-spacing:.5px}
+.gs-multiline .gs-16 {line-height:26px}
+.gs-type-foot {margin-top:22px;padding-top:14px;border-top:1px solid var(--zc-line);font-size:12px}
+#typography .visual-section-heading p {font-size:14px;line-height:24px;letter-spacing:.5px}
+@media(max-width:1060px) {
+  .gs-type-grid {gap:18px}
+  .gs-type-grid dl div {grid-template-columns:minmax(100px,44%) 1fr;gap:10px}
+  .gs-type-grid dt {gap:4px}
+  .gs-metrics {column-gap:10px}
+}
+@media(max-width:850px) {
+  .gs-type-grid {grid-template-columns:minmax(0,1fr)}
+  .gs-type-grid dl div {grid-template-columns:minmax(120px,40%) 1fr}
+}
+@media print {.gs-type-grid {break-inside:avoid}}

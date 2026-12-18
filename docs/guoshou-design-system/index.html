@@ -227,12 +227,12 @@
         .visual-tab-panel[hidden] { display: block; }
       }
     </style>
-  <link rel="stylesheet" href="components.css?v=20261218-guoshou-tabs">
+  <link rel="stylesheet" href="components.css?v=20261218-gs-type">
 <link rel="stylesheet" href="component-discovery.css?v=20261201">
-<link rel="stylesheet" href="component-code-examples.css?v=20261201"><link rel="stylesheet" href="audit-components.css?v=20261218-gs-modal-checks"><link rel="stylesheet" href="table-cases.css?v=20261202-grouped-header"><link rel="stylesheet" href="linked-time.css?v=20261218-gs-palette"><link rel="stylesheet" href="single-date.css?v=20261218-gs-day-state"><link rel="stylesheet" href="single-input.css?v=20261218-gs-palette"><link rel="stylesheet" href="messages.css?v=20261118-success-border"><link rel="stylesheet" href="modals.css?v=20261218-gs-modal-checks"><link rel="stylesheet" href="module-actions.css?v=20261118-actions-clean"><link rel="stylesheet" href="title-help.css?v=20261218-gs-palette"><link rel="stylesheet" href="view-switch.css?v=20261118-view-switch"><link rel="stylesheet" href="bar-charts.css?v=20261118-bar-variants"><link rel="stylesheet" href="line-charts.css?v=20261118-line-trend"><link rel="stylesheet" href="state-illustrations.css?v=20261218-gs-art36"><link rel="stylesheet" href="pagination.css?v=20261123-pagination-r3">
+<link rel="stylesheet" href="component-code-examples.css?v=20261201"><link rel="stylesheet" href="audit-components.css?v=20261218-gs-modal-checks"><link rel="stylesheet" href="table-cases.css?v=20261218-gs-type"><link rel="stylesheet" href="linked-time.css?v=20261218-gs-type"><link rel="stylesheet" href="single-date.css?v=20261218-gs-type"><link rel="stylesheet" href="single-input.css?v=20261218-gs-type"><link rel="stylesheet" href="messages.css?v=20261218-gs-type"><link rel="stylesheet" href="modals.css?v=20261218-gs-type"><link rel="stylesheet" href="module-actions.css?v=20261218-gs-type"><link rel="stylesheet" href="title-help.css?v=20261218-gs-type"><link rel="stylesheet" href="view-switch.css?v=20261118-view-switch"><link rel="stylesheet" href="bar-charts.css?v=20261118-bar-variants"><link rel="stylesheet" href="line-charts.css?v=20261118-line-trend"><link rel="stylesheet" href="state-illustrations.css?v=20261218-gs-art36"><link rel="stylesheet" href="pagination.css?v=20261218-gs-type">
 <style id="multi-choice-style">
 .zcm-cascader,.zcm-cascader *{box-sizing:border-box}
-.zcm-cascader{width:max-content;color:#333;font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif}
+.zcm-cascader{width:max-content;color:#333;letter-spacing:0;font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif}
 .zcm-cascader button,.zcm-cascader input{font:inherit}
 .zcm-cascader button{appearance:none;border:0;margin:0;cursor:pointer}
 .zcm-trigger{position:relative;display:flex;align-items:center;gap:8px;width:max-content;height:32px;padding:0 12px;cursor:pointer;border:1px solid transparent;border-radius:20px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.08)}
@@ -273,19 +273,19 @@
 #component-select .zcm-component-preview{max-width:100%;overflow-x:auto;padding:12px}
 @media print{.zcm-trigger,.zcm-menu{box-shadow:none}}
 </style>
-<link rel="stylesheet" href="rank-multiselect.css?v=20261218-gs-check4">
-<link rel="stylesheet" href="period-condition.css?v=20261126-period-range-white">
-<link rel="stylesheet" href="guoshou.css?v=20261218-gs-palette">
-<link rel="stylesheet" href="tags.css?v=20261218-gs-tags">
+<link rel="stylesheet" href="rank-multiselect.css?v=20261218-gs-type">
+<link rel="stylesheet" href="period-condition.css?v=20261218-gs-type">
+<link rel="stylesheet" href="guoshou.css?v=20261218-gs-type">
+<link rel="stylesheet" href="tags.css?v=20261218-gs-type">
 <style>
-#visual-panel-components .business-tag-spec .individual-component-heading h4 { font-size:16px; line-height:22px; font-weight:600; color:#333 }
+#visual-panel-components .business-tag-spec .individual-component-heading h4 { font-size:16px; line-height:normal; letter-spacing:0; font-weight:600; color:#333 }
 #visual-panel-components .business-tag-spec .individual-component-heading { margin-bottom:10px }
 #visual-panel-components .business-tag-spec .individual-component + .individual-component { border:0; padding-top:0; margin-top:42px }
 #visual-panel-components .business-tag-spec .business-tag-example { max-width:100%; overflow-x:auto; scrollbar-width:thin }
 </style>
-<link rel="stylesheet" href="tabs.css?v=20261218-gs-palette">
-<link rel="stylesheet" href="dropdowns.css?v=20261218-gs-palette">
-<link rel="stylesheet" href="primary-button.css?v=20261218-gs-palette">
+<link rel="stylesheet" href="tabs.css?v=20261218-gs-type">
+<link rel="stylesheet" href="dropdowns.css?v=20261218-gs-type">
+<link rel="stylesheet" href="primary-button.css?v=20261218-gs-type">
 </head>
   <body class="visual-system-page">
     <a class="skip-link" href="#visual-main">跳到主要内容</a>
@@ -312,24 +312,56 @@
 
 
       <div class="visual-tab-panel" id="visual-panel-general" role="tabpanel" aria-labelledby="visual-tab-general">
-      <section class="visual-section">
+      <section class="visual-section" id="typography">
         <div class="visual-section-heading">
           <span>01</span>
-          <div><h2>字体层级</h2><p>中文优先使用苹方与微软雅黑，数字使用 Roboto 或 Helvetica Neue，并启用等宽数字。</p></div>
+          <div><h2>字体层级</h2><p>单行文字和数字使用自动行高（Auto），字间距为 0。控件高度由容器控制，文字垂直居中。</p></div>
         </div>
-        <div class="type-specimen-grid">
-          <div class="type-specimen hero-type"><span>24 / 32 · 600</span><strong>华夏成长混合</strong><p>基金名称、页面主标题与关键对象名称。</p></div>
-          <div class="type-specimen section-type"><span>16 / 24 · 600</span><strong>风险与基准</strong><p>一级章节标题与核心模块标题。</p></div>
-          <div class="type-specimen component-type"><span>14 / 22 · 500-600</span><strong>相对基准表现</strong><p>组件标题和关键标签。</p></div>
-          <div class="type-specimen body-type"><span>14 / 22 · 400</span><strong>中证科技传媒通信150全收益指数</strong><p>正文、名称、字段值和主要说明。</p></div>
-          <div class="type-specimen meta-type"><span>12 / 20 · 400</span><strong>数据日期 2026-09-03</strong><p>日期、口径、图例、坐标轴和辅助信息。</p></div>
+        <div class="gs-type-grid gs-single">
+          <div>
+            <h3>文字 <span>PingFang SC</span></h3>
+            <dl>
+              <div><dt>14 常规 <span>400</span></dt><dd class="gs-14">基金名称</dd></div>
+              <div><dt>14 中等 <span>500</span></dt><dd class="gs-14 gs-medium">基金筛选</dd></div>
+              <div><dt>12 常规 <span>400</span></dt><dd class="gs-12">数据日期</dd></div>
+              <div><dt>12 中等 <span>500</span></dt><dd class="gs-12 gs-medium">同类排名</dd></div>
+            </dl>
+          </div>
+          <div class="gs-numbers">
+            <h3>数字 <span>Roboto</span></h3>
+            <dl>
+              <div><dt>14 常规 <span>400</span></dt><dd class="gs-14">1,260.48</dd></div>
+              <div><dt>14 中等 <span>500</span></dt><dd class="gs-14 gs-medium">1,260.48</dd></div>
+              <div><dt>12 常规 <span>400</span></dt><dd class="gs-12">2026-12-18</dd></div>
+              <div><dt>12 中等 <span>500</span></dt><dd class="gs-12 gs-medium">2026-12-18</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>标题 <span>PingFang SC</span></h3>
+            <dl>
+              <div><dt>16 常规标题 <span>400</span></dt><dd class="gs-16">资产配置</dd></div>
+              <div><dt>16 模块标题 <span>600</span></dt><dd class="gs-16 gs-semibold">风险与基准</dd></div>
+            </dl>
+          </div>
         </div>
-        <div class="typography-rules">
-          <div><b>字体栈</b><span>PingFang SC、Microsoft YaHei、Helvetica Neue、Roboto。</span></div>
-          <div><b>字重</b><span>正文 400、标签 500、章节标题及关键值 600。普通表格列标题为 14px、400、#999999。双层表头和表体行标题沿用各层级规范。</span></div>
-          <div><b>数字</b><span>数值列默认右对齐，启用 tabular-nums。表头双层标题示例中的数据与子标题左对齐。</span></div>
-          <div><b>层级</b><span>12px 辅助、14px 主体、16px 章节、24px 主标题。</span></div>
+        <div class="gs-type-grid gs-multiline">
+          <div>
+            <h3>多行辅助文字</h3>
+            <div class="gs-metrics">12px <span>行高 22px</span><span>字间距 0.5px</span></div>
+            <p class="gs-12">数据来自基金定期报告。<br>不同报告期的持仓明细可能存在差异。</p>
+          </div>
+          <div>
+            <h3>多行正文</h3>
+            <div class="gs-metrics">14px <span>行高 24px</span><span>字间距 0.5px</span></div>
+            <p class="gs-14">以历史区间内不同日期为买入日，<br>统计持有指定时长后，各收益区间出现的比例。</p>
+          </div>
+          <div>
+            <h3>多行标题</h3>
+            <div class="gs-metrics">16px <span>行高 26px</span><span>字间距 0</span></div>
+            <p class="gs-16 gs-semibold">基金经理任职期间<br>代表产品的收益与风险比较</p>
+          </div>
         </div>
+        <div class="gs-type-foot">中文优先使用苹方，缺少时回退至微软雅黑或 Noto Sans SC。数字使用 Roboto，开启等宽数字（tabular-nums）。数值列默认右对齐，双层表头下的数据与子标题左对齐。</div>
       </section>
 
       <section class="visual-section gs-palette" id="interface-colors">
@@ -409,15 +441,15 @@
                     <div><dt>尺寸</dt><dd>高 22 px，宽度随文字变化。三段示例共 192 × 22 px，每段 64 px。</dd></div>
                     <div><dt>间距</dt><dd>每段左右内边距 8 px，文字垂直居中，段与段之间无间隙。</dd></div>
                     <div><dt>圆角</dt><dd>首段左侧和末段右侧为 99 px 圆角，内部连接处为直角。</dd></div>
-                    <div><dt>文字</dt><dd>PingFang SC Regular，12 px / 17 px，#5E5E5E。</dd></div>
+                    <div><dt>文字</dt><dd>PingFang SC Regular，12 px / Auto，字间距 0，#5E5E5E。</dd></div>
                     <div><dt>底色</dt><dd>从左到右使用黑色 9%、6%、3% 透明叠色，对应 #00000017、#0000000F、#00000008。</dd></div>
                   </dl>
                   <p class="component-rule-note">从左到右依次展示父级、子级与末级分类。</p>
                 </div>
                 <div data-tag-spec="single">
                   <dl class="component-rule-list">
-                    <div><dt>一级</dt><dd>示例 80 × 28 px，文字 14 px / 20 px，左右内边距 12 px。</dd></div>
-                    <div><dt>二级</dt><dd>示例 64 × 22 px，文字 12 px / 17 px，左右内边距 8 px。</dd></div>
+                    <div><dt>一级</dt><dd>示例 80 × 28 px，文字 14 px / Auto，字间距 0，左右内边距 12 px。</dd></div>
+                    <div><dt>二级</dt><dd>示例 64 × 22 px，文字 12 px / Auto，字间距 0，左右内边距 8 px。</dd></div>
                     <div><dt>主要</dt><dd>底色 #FFF4EB，文字 #FE7202。</dd></div>
                     <div><dt>次要</dt><dd>底色 #F7F7F7，文字 #5E5E5E。</dd></div>
                     <div><dt>通用样式</dt><dd>PingFang SC Regular，文字垂直居中，圆角 99 px，无描边，宽度随文字变化。</dd></div>
@@ -1939,4 +1971,4 @@
       })();
     </script>
 
-<div id="toast" role="status"></div><dialog id="code-dialog"><div class="dialog-head"><div><b id="dialog-title">组件代码</b><p>独立 HTML，包含样式与交互，可直接保存运行</p></div><button id="close-dialog" aria-label="关闭">×</button></div><div class="code-toolbar"><span>HTML / CSS / JavaScript</span><button id="copy-code">复制代码</button><button id="download-code">下载 HTML</button></div><pre><code id="code-text"></code></pre></dialog><button id="floating-top" class="backtop" aria-label="回到顶部"><img src="assets/top.svg" width="27" height="38" alt=""></button><dialog id="spec-dialog" aria-labelledby="spec-dialog-title"><div class="dialog-head"><div><b id="spec-dialog-title">设计规范</b><p>组件尺寸、视觉样式与交互规则</p></div><button id="close-spec-dialog" aria-label="关闭规范">×</button></div><div id="spec-dialog-body"></div></dialog><script src="linked-time.js?v=20261218-gs-palette"></script><script src="components.js?v=20261218-gs-palette"></script><script src="component-code-examples.js?v=20261218-gs-palette"></script><script src="table-cases.js?v=20261218-gs-modal-checks"></script><script src="dropdowns.js?v=20261218-gs-palette"></script><script src="audit-components.js?v=20261218-guoshou-dropdown"></script><script src="messages.js?v=20261118-success-border"></script><script src="modals.js?v=20261218-gs-modal-checks"></script><script src="module-actions.js?v=20261118-actions-clean"></script><script src="title-help.js?v=20261218-gs-palette"></script><script src="view-switch.js?v=20261118-view-single"></script><script src="pagination.js?v=20261123-pagination-r3"></script><script id="multi-choice-module" src="multi-cascade.js?v=20261218-gs-check4"></script><script src="rank-multiselect.js?v=20261218-gs-check4"></script><script src="period-condition.js?v=20261126-period-default-empty"></script><script src="single-date.js?v=20261218-gs-palette"></script><script src="single-input.js?v=20261218-gs-palette"></script><script src="usability.js?v=20261218-gs-help"></script><script src="color-tokens.js?v=20261218-gs-palette"></script><script src="bar-charts.js?v=20261118-bar-variants"></script><script src="line-charts.js?v=20261118-line-trend"></script><script src="state-illustrations.js?v=20261218-gs-art36"></script></body></html>
+<div id="toast" role="status"></div><dialog id="code-dialog"><div class="dialog-head"><div><b id="dialog-title">组件代码</b><p>独立 HTML，包含样式与交互，可直接保存运行</p></div><button id="close-dialog" aria-label="关闭">×</button></div><div class="code-toolbar"><span>HTML / CSS / JavaScript</span><button id="copy-code">复制代码</button><button id="download-code">下载 HTML</button></div><pre><code id="code-text"></code></pre></dialog><button id="floating-top" class="backtop" aria-label="回到顶部"><img src="assets/top.svg" width="27" height="38" alt=""></button><dialog id="spec-dialog" aria-labelledby="spec-dialog-title"><div class="dialog-head"><div><b id="spec-dialog-title">设计规范</b><p>组件尺寸、视觉样式与交互规则</p></div><button id="close-spec-dialog" aria-label="关闭规范">×</button></div><div id="spec-dialog-body"></div></dialog><script src="linked-time.js?v=20261218-gs-type"></script><script src="components.js?v=20261218-gs-type"></script><script src="component-code-examples.js?v=20261218-gs-type"></script><script src="table-cases.js?v=20261218-gs-type"></script><script src="dropdowns.js?v=20261218-gs-type"></script><script src="audit-components.js?v=20261218-guoshou-dropdown"></script><script src="messages.js?v=20261218-gs-type"></script><script src="modals.js?v=20261218-gs-type"></script><script src="module-actions.js?v=20261218-gs-type"></script><script src="title-help.js?v=20261218-gs-type"></script><script src="view-switch.js?v=20261118-view-single"></script><script src="pagination.js?v=20261218-gs-type"></script><script id="multi-choice-module" src="multi-cascade.js?v=20261218-gs-type"></script><script src="rank-multiselect.js?v=20261218-gs-type"></script><script src="period-condition.js?v=20261218-gs-type"></script><script src="single-date.js?v=20261218-gs-type"></script><script src="single-input.js?v=20261218-gs-type"></script><script src="usability.js?v=20261218-gs-help"></script><script src="color-tokens.js?v=20261218-gs-type"></script><script src="bar-charts.js?v=20261118-bar-variants"></script><script src="line-charts.js?v=20261118-line-trend"></script><script src="state-illustrations.js?v=20261218-gs-art36"></script></body></html>

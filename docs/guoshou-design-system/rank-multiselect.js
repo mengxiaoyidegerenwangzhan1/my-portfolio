@@ -1,7 +1,7 @@
 (function installRankMultiselect() {
   const host = document.querySelector('#visual-panel-components .select-control-demo');
   const name = '多选下拉 · 排名';
-  const stylesheet = 'rank-multiselect.css?v=20261218-gs-check4';
+  const stylesheet = 'rank-multiselect.css?v=20261218-gs-type';
   const presets = ['1–10名', '11–20名', '21–50名', '51–100名', '101名以上'];
   const bound = (name, label) => `<label class="zr-bound">
     <input type="number" name="${name}" min="1" step="1" placeholder="第" aria-label="${label}" aria-describedby="zr-range-error">
@@ -133,6 +133,19 @@
         setOpen(false);
       }
     });
+    const wrapObserver = new ResizeObserver(entries => requestAnimationFrame(() => {
+      for (const {target} of entries) {
+        if (!target.clientWidth) continue;
+        target.classList.remove('is-wrapped');
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        const rects = range.getClientRects();
+        if (rects.length > 1 && rects[rects.length - 1].top >= rects[0].bottom - 1) {
+          target.classList.add('is-wrapped');
+        }
+      }
+    }));
+    wrapObserver.observe(error);
     new ResizeObserver(fitValues).observe(widget);
     document.fonts.ready.then(fitValues);
     render();
@@ -170,6 +183,7 @@
   const currentRange = mount(widget);
   // Keep the example visible while opening its code or specification.
   const spec = `<dl class="component-rule-list">
+    <div><dt>文字</dt><dd>选项 14 px，校验提示 12 px。单行行高自适应，字间距 0。提示换行后行高 22 px，字间距 0.5 px。</dd></div>
     <div><dt>触发器</dt><dd>292 × 32px，圆角 20px，左右内距 12px</dd></div>
     <div><dt>菜单</dt><dd>与触发器同宽，间距 6px，圆角 8px，选项行高 32px</dd></div>
     <div><dt>多选框</dt><dd>14 × 14px，圆角 4px。未选为白底，禁用为 #EBEBEB 灰底，描边均为 #C4C4C4。选中和半选用 #FFF4EB 底、#FFC394 描边，勾和横线用 #FE7202。</dd></div>
@@ -202,6 +216,7 @@
       input.setAttribute('value', range?.[index] ?? '');
     });
     snapshot.querySelector('.zr-error').textContent = '';
+    snapshot.querySelector('.zr-error').classList.remove('is-wrapped');
     return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title>
 <style>body{margin:24px;background:#fff}${css}</style></head><body>

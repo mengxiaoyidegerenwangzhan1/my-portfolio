@@ -2,7 +2,7 @@
 .gs-dd-demo {
   container: dropdown / inline-size;
   width:100%; min-width:0;
-  color:var(--zc-heading,#333333); font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--zc-heading,#333333); font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif; letter-spacing:0;
   --dd-shadow:0 0 12px rgba(0,0,0,.08);
   --dd-width:200px; --dd-menu:200px; --dd-height:178px;
 }
@@ -42,7 +42,7 @@
 .gs-dd-chip:last-child { flex:none; max-width:100% }
 .gs-dd-chip button {
   flex:none; position:relative; z-index:1; height:16px; width:12px;
-  font:300 17px/16px Arial,sans-serif; text-align:center; color:#c8c8c8;
+  display:grid; place-items:center; grid-template-rows:100%; font:300 17px/normal Arial,sans-serif; text-align:center; color:#c8c8c8;
 }
 .gs-dd-chip button:hover { color:#666 }
 .gs-dd-menu {
@@ -79,15 +79,15 @@
   color:#999;
 }
 .gs-dd-amount:focus-within { border-color:#aaa }
-.gs-dd-amount input { flex:1; width:0; min-width:0; outline:0; color:var(--zc-heading,#333333); font-variant-numeric:tabular-nums; -moz-appearance:textfield }
-.gs-dd-amount input::placeholder { color:#999; opacity:1 }
+.gs-dd-amount input { flex:1; width:0; min-width:0; outline:0; color:var(--zc-heading,#333333); font-family:Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums; -moz-appearance:textfield }
+.gs-dd-amount input::placeholder { font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:#999; opacity:1 }
 .gs-dd-amount input::-webkit-inner-spin-button, .gs-dd-amount input::-webkit-outer-spin-button { appearance:none }
 .gs-dd-range[aria-invalid=true] .gs-dd-amount { border-color:#f26173 }
 .gs-dd-range-error { padding:0 12px 6px; font-size:12px; color:#ba3243 }
 .gs-dd-rule { height:1px; background:var(--zc-line,#ebebeb) }
 .gs-dd-menu .gs-dd-clear {
   height:25px; display:flex; gap:4px; padding:8px 12px 0; align-items:center; margin-left:auto;
-  color:#666; font-size:12px; font-weight:500; line-height:17px;
+  color:#666; font-size:12px; font-weight:500;
 }
 .gs-dd-clear:hover { color:var(--zc-heading,#333333) }
 .gs-dd-clear span:first-child { width:14px; height:14px; display:grid; place-items:center }
@@ -100,7 +100,7 @@
 }
 
 #visual-panel-components #component-select .individual-component:has(.gs-dd-demo) .individual-component-heading h4 {
-  font-size:16px; font-weight:600; line-height:22px; color:#333;
+  font-size:16px; font-weight:600; line-height:normal; letter-spacing:0; color:#333;
 }
 #visual-panel-components #component-select .component-demo-surface { min-width:0; overflow:visible }
 .gs-dd-right:has(.gs-dd-range[aria-invalid="true"]) { min-height:calc(66px + var(--dd-height)) }

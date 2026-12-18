@@ -7,7 +7,7 @@
   --cl-line: #eaeaea;
   --cl-shadow: 0 0 12px #00000014;
   color: var(--cl-ink);
-  font: 14px/1.45 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font: 400 14px/normal "PingFang SC", "Microsoft YaHei", sans-serif;
   letter-spacing: 0;
 }
 
@@ -73,7 +73,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  line-height: 20px;
+  line-height: normal;
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
@@ -251,6 +251,7 @@
 .period-condition .ml-threshold-dash { color: var(--cl-muted); }
 .period-condition [data-ml-custom-selected] :is(.ml-threshold-bound input, .ml-threshold-dash) { color: var(--cl-accent); }
 .period-condition .ml-threshold-error { margin: 6px 12px 0; color: #b63c58; font-size: 12px; }
+.period-condition .ml-threshold-error.is-wrapped { line-height: 22px; letter-spacing: .5px; }
 .period-condition .ml-threshold-error:empty { display: none; }
 
 .period-condition .ml-threshold-actions {

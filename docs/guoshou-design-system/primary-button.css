@@ -13,7 +13,7 @@ button.gs-primary {
   border-radius: 99px;
   background: var(--zc-primary-bg,#FFF4EB);
   color: var(--zc-primary, #FE7202);
-  font: 500 14px/20px "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: 500 14px/normal "PingFang SC", "Microsoft YaHei", sans-serif;
   letter-spacing: 0;
   white-space: nowrap;
   cursor: pointer;

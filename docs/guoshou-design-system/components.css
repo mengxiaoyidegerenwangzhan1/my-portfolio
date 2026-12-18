@@ -251,7 +251,7 @@ body.visual-system-page { background:#f2f3f5; }
 
 /* 日期组件和页签沿用设计稿中的模块标题。 */
 #visual-panel-components #component-tabs .individual-component-heading h4 {
-  color:var(--zc-heading,#333);font-size:16px;line-height:22px;font-weight:600;
+  color:var(--zc-heading,#333);font-size:16px;line-height:normal;letter-spacing:0;font-weight:600;
 }
 #visual-panel-components #component-tabs .component-demo-surface {overflow:visible;min-width:0}
 #visual-panel-components #component-tabs .tab-variant {display:block;min-width:0}

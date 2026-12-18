@@ -2,7 +2,7 @@
 .gs-tag-chain, .gs-tag-grid {
   width:max-content;
   max-width:100%;
-  font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;
+  font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif;
   letter-spacing:0;
   color:#333;
 }
@@ -23,7 +23,6 @@
   background:#F7F7F7;
   color:#5E5E5E;
   font:inherit;
-  line-height:20px;
   height:28px;
   padding:4px 12px;
   border:0;
@@ -33,7 +32,6 @@
   height:22px;
   padding:3px 8px;
   font-size:12px;
-  line-height:17px;
 }
 .gs-tag-chain > span { border-radius:0; background:#00000008 }
 .gs-tag-chain > span:first-child { background:#00000017; border-radius:99px 0 0 99px }
@@ -48,7 +46,7 @@
 }
 .gs-tag-example { display:grid; justify-items:start; gap:16px }
 .gs-tag-example > b {
-  font:500 14px/16px Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  font:500 14px/normal "PingFang SC","Microsoft YaHei",sans-serif;
   color:#333;
   white-space:nowrap;
 }

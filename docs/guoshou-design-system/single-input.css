@@ -1,11 +1,11 @@
 /* 国寿基金研究 31:6509 · 输入 搜索 */
 #visual-panel-components #component-single-input .individual-component-heading h4 {
-  font-size:16px; line-height:22px; color:#333; font-weight:600;
+  font-size:16px; line-height:normal; letter-spacing:0; color:#333; font-weight:600;
 }
 .gs-search-demo {
   display:flex; flex-wrap:wrap; align-items:flex-start; gap:27px 72px;
   width:552px; max-width:100%; padding:0; margin:5px 0;
-  font:400 14px/20px "PingFang SC",system-ui,"Microsoft YaHei",sans-serif; color:var(--zc-heading,#333333);
+  font:400 14px/normal "PingFang SC","Microsoft YaHei",system-ui,sans-serif; letter-spacing:0; color:var(--zc-heading,#333333);
 }
 .gs-search-demo, .gs-search-demo * { box-sizing:border-box }
 .gs-search-demo [hidden] { display:none !important }
@@ -24,10 +24,10 @@
 .gs-search-field input, .gs-search-field button {
   appearance:none; min-width:0; margin:0; padding:0; height:20px;
   background:transparent; border:0; border-radius:0; box-shadow:none;
-  font:inherit; color:inherit; line-height:20px; letter-spacing:0;
+  font:inherit; color:inherit; letter-spacing:0;
 }
 .gs-search-field input {
-  flex:1 1 0; width:0; outline:none; white-space:nowrap;
+  flex:1 1 0; width:0; height:100%; outline:none; white-space:nowrap;
   overflow:hidden; text-overflow:ellipsis;
 }
 .gs-search-field input::placeholder { color:#999; opacity:1 }
@@ -49,4 +49,4 @@
 .gs-search-name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis }
 .gs-search-code { flex:none; width:54px; text-align:right; color:#666; font-variant-numeric:tabular-nums }
 .gs-search-row strong { font:inherit; font-weight:500; color:var(--zc-heading,#333333) }
-.gs-search-results .gs-search-empty { height:40px; padding:10px 12px; text-align:center; color:#999 }
+.gs-search-results .gs-search-empty { display:grid; place-items:center; height:40px; padding:0 12px; text-align:center; color:#999 }

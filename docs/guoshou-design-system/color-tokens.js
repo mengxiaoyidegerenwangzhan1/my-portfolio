@@ -82,7 +82,7 @@
   }
   function showPalette() {
     const id = location.hash.slice(1);
-    if (!['interface-colors', 'brand-colors', 'component-colors'].includes(id)) return;
+    if (!['typography', 'interface-colors', 'brand-colors', 'component-colors'].includes(id)) return;
     const section = document.getElementById(id);
     if (root.hidden) document.getElementById('visual-tab-general').click();
     if (id === 'component-colors') section.open = true;
