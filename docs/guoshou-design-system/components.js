@@ -516,6 +516,10 @@ async function svgFor(element) {
   const parts = [];
   const capsule = element.dataset.gsTabs === 'capsule';
   const dropdown = element.matches('.gs-dd-strip');
+  const selectedDay = '.lt-days > button:enabled[aria-pressed="true"] > span';
+  if (element.querySelector(selectedDay)) {
+    parts.push('<defs><filter id="gs-selected-day" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1" stdDeviation="2.5" flood-color="#000" flood-opacity=".09"/></filter></defs>');
+  }
   if (capsule || dropdown || taskPanel || titleHelp) {
     parts.push('<defs><filter id="gs-tab-shadow" x="-20%" y="-100%" width="140%" height="300%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#000" flood-opacity="0.08"/></filter></defs>');
   }
@@ -768,6 +772,9 @@ async function svgFor(element) {
         parts.push('<path d="'+d+'" fill="'+background+'"/>');
       } else if (capsule && node === element) {
         parts.push('<rect x="'+x+'" y="'+y+'" width="'+rectangle.width+'" height="'+rectangle.height+'" rx="16" fill="#fff" filter="url(#gs-tab-shadow)"/>');
+      } else if (node.matches(selectedDay)) {
+        const r = rectangle.height / 2;
+        parts.push(`<circle cx="${x + r}" cy="${y + r}" r="${r}" fill="${background}" filter="url(#gs-selected-day)"/>`);
       } else if (node.classList.contains('is-range-start') || node.classList.contains('is-range-end')) {
         const leftRadius = node.classList.contains('is-range-start') ? rectangle.height / 2 : 0;
         const rightRadius = node.classList.contains('is-range-end') ? rectangle.height / 2 : 0;

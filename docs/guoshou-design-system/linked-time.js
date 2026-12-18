@@ -2,6 +2,12 @@
   'use strict';
 
   const title = '时段快捷选择与日期区间';
+  const dayRules = [
+    ['日期文字', '字号 14 px。普通日期用 #666666，当天用 #FE7202。相邻月份和不可选日期用 #CCCCCC。'],
+    ['移入日期', '未选中的日期显示直径 28 px 的 #F2F2F2 浅灰圆底。普通日期文字变为 #333333，当天保留橙色。'],
+    ['选中日期', '单日和区间起止日统一使用直径 24 px 的白色圆底，阴影 0 1px 5px rgba(0,0,0,.09)。文字为 #333333，字重 600。当天选中后样式相同，移入时保持不变。']
+  ];
+  const rangeRule = ['选中区间', '区间底色为 #F8F8F8，两端圆角半径为 16 px。'];
   const rules = [
     ['默认进入', '有时段快捷选择时，选中配置的默认项并同步日期范围；单独使用日期框时保持为空。'],
     ['点击快捷项', '选项高亮，日期框同步显示起止日期，结果立即更新。'],
@@ -27,8 +33,8 @@
     ['日期边界', '结束日历禁用开始日期之前的日期；开始日历禁用结束日期之后的日期，允许起止同一天；月份和年份导航遵循相同边界'],
     ['日历导航', '双箭头位于外侧，切换年份；单箭头位于内侧，切换月份；不可切换时禁用并使用#CBCBCB'],
     ['年份快切', '目标年份仍有可选日期时允许切换；原月份超出范围时定位至该年的边界月份，整年无可选日期时禁用'],
-    ['选中区间', '区间浅灰底 #F9F9F9，两端圆弧半径 16 px。起止日使用 24 px 白色圆底、#292929 中等字重'],
-    ['日单元格', '七列等宽，数字区域 24 × 24 px，字号 14 px。平日 #666666，移入数字 #FE7202，今天使用中等字重，禁用 #CBCBCB'],
+    ...dayRules,
+    rangeRule,
     ['日状态', '起止日期可以相同。切换到其他月份时，区间底色按实际日期延续，相邻月份的补位日期不可选'],
     ['字体与配色', '苹方 14 px，年月 16 px Medium，经理任期明细 12 px。快捷项选中底色 #F2F3F5'],
     ['演示数据', '成立日2001-12-18；孙悦萌2025-08-25至今；姜华2024-06-07至2025-08-25。共同任期使用演示重叠范围。']
@@ -428,6 +434,9 @@
       document.linkedTimeOutsideListening = true;
       const closeOutside = event => {
         document.querySelectorAll('[data-linked-time]').forEach(host => {
+          // Preserve the visible panel when inspecting or exporting the date examples.
+          if (host.closest('#component-single-date, #component-time-range') &&
+              event.target.closest('.individual-component-heading .actions, #spec-dialog, #code-dialog')) return;
           if (!host.contains(event.target) && !host.hasAttribute('data-date-preview')) host.linkedTimeApi?.close();
         });
       };
@@ -471,5 +480,5 @@
     }
     return '<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+exportTitle+'</title><style>body{margin:32px;background:#fff}'+css+'</style>'+example+'<script>('+runtime.toString()+')();<\/script></html>';
   }
-  window.GuoshouLinkedTime={markup,mount:runtime,runtime,exportCode,dateStyles,specHtml,title,rules};
+  window.GuoshouLinkedTime={markup,mount:runtime,runtime,exportCode,dateStyles,specHtml,title,rules,dayRules,rangeRule};
 })();

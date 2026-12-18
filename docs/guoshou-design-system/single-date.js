@@ -65,7 +65,7 @@
           const key = isoDate(date);
           const unavailable = date.getMonth() !== month || date < min || date > max;
           return '<button type="button" class="zsd-day' + (today === key ? ' is-today' : '') + '" data-day="' + key + '" aria-label="' + key
-            + '" aria-pressed="' + (key === input.value) + '" tabindex="' + (key === tabStop ? 0 : -1) + '"'
+            + '" aria-pressed="' + (!unavailable && key === input.value) + '" tabindex="' + (key === tabStop ? 0 : -1) + '"'
             + (unavailable ? ' disabled' : '') + '><span>' + date.getDate() + '</span></button>';
         }).join('');
         if (focusDate) days.querySelector('[tabindex="0"]')?.focus({preventScroll:true});
@@ -122,11 +122,12 @@
         render(next);
       });
 
-      const actions = picker.closest('.individual-component')?.querySelector('.individual-component-heading .actions');
+      const demo = picker.closest('#component-single-date');
       picker.ownerDocument.addEventListener('pointerdown', event => {
         const target = event.target;
         if (picker.hasAttribute('data-date-preview') || !picker.getClientRects().length || target.closest('#spec-dialog, #code-dialog')) return;
-        if (!picker.contains(target) && !actions?.contains(target)) close();
+        if (demo && target.closest('.individual-component-heading .actions')) return;
+        if (!picker.contains(target)) close();
       });
       updateValue();
       render();
@@ -207,15 +208,15 @@
   const common = [
     ['日历面板', '297 × 324 px，距选框 8 px，圆角 12 px。白底，1 px #EBEBEB 描边，阴影 0 4px 12px rgba(0,0,0,.08)。'],
     ['年月导航', '年月标题 16 px Medium。双箭头切换年份，单箭头切换月份。超出可选范围的方向置灰。'],
-    ['星期与日期', '周日为首列，固定六周，七列等宽。每行高 32 px，间隔 6 px。相邻月份及范围外日期为 #CBCBCB。'],
-    ['数字状态', '普通日期为 #666666。移入时仅数字变为 #FE7202，今天使用中等字重。'],
+    ['星期与日期', '周日为首列，固定六周，七列等宽。每行高 32 px，间隔 6 px。'],
+    ...GuoshouLinkedTime.dayRules,
   ];
   const spec = rows => '<dl class="component-rule-list">' + rows.map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>').join('') + '</dl>';
   const rangeSpec = spec([
     ['选框', '294 × 32 px，圆角 20 px。白底，1 px #EBEBEB 描边，左右内距 12 px。日期文字 14 px，颜色 #292929。'],
     ['图标', '左侧日历为 16 px，默认 #999999，展开 #333333。有值时右侧显示 14 px 清空图标。'],
     ...common,
-    ['选中区间', '区间使用 #F9F9F9 浅灰底。起止日期使用 24 px 白色圆底，文字为 #292929 Medium。'],
+    GuoshouLinkedTime.rangeRule,
     ['选择', '点击起始或结束日期可分别修改。首次选择起始日后自动切换至结束日。允许同日，结束日期不能早于开始日期。'],
     ['清空', '独立使用时清空两端日期。搭配快捷时段使用时恢复默认时段。点击外部或按 Esc 放弃未完成的选择。'],
     ['接入', '设置 data-shortcuts="false" 单独使用区间框。timerangechange 返回 start、end 和 source。']
@@ -224,7 +225,6 @@
     ['选框', '160 × 32 px，圆角 20 px。日期文字 14 px，颜色 #292929。左右内距 12 px，右侧日历图标 16 px。'],
     ['展开', '默认白底无描边，图标 #999999。展开后显示 1 px #EBEBEB 描边，图标变为 #333333。'],
     ...common,
-    ['选中日期', '24 px 浅灰色圆底 #F9F9F9，文字为 #292929 Medium。'],
     ['选择', '选中后按 YYYY-MM-DD 回填并收起。再次打开时定位到选中月份。支持方向键切换日期，点击外部或按 Esc 收起。'],
     ['接入', 'data-min 和 data-max 限定可选日期。选中值写入 name="date" 的隐藏输入框，改变时触发 change。']
   ]);

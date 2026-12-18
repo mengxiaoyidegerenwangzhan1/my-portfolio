@@ -1,4 +1,4 @@
-.linked-time-widget{--lt-primary:#FE7202;--lt-text:#666;--lt-heading:#333;--lt-muted:#999;--lt-line:#FFBF8B;--lt-canvas:#f2f3f5;--lt-range:#f9f9f9;--lt-value:#292929;--lt-border:#ebebeb;--lt-day-disabled:#cbcbcb;position:relative;width:100%;min-width:0;color:var(--lt-text);font:400 14px/20px "PingFang SC","Microsoft YaHei",Arial,sans-serif}
+.linked-time-widget{--lt-primary:#FE7202;--lt-text:#666;--lt-heading:#333;--lt-muted:#999;--lt-line:#FFBF8B;--lt-canvas:#f2f3f5;--lt-range:#f8f8f8;--lt-day-hover:#f2f2f2;--lt-value:#292929;--lt-border:#ebebeb;--lt-day-disabled:#ccc;position:relative;width:100%;min-width:0;color:var(--lt-text);font:400 14px/20px "PingFang SC","Microsoft YaHei",Arial,sans-serif}
 .linked-time-widget *{box-sizing:border-box}
 .linked-time-widget button,.linked-time-widget input{font:inherit;color:inherit}
 .linked-time-widget button{cursor:pointer;border:0;background:transparent;padding:0}
@@ -96,7 +96,7 @@
 .linked-time-widget .lt-nav {width:16px;height:16px;display:grid;place-items:center;color:var(--lt-text)}
 .lt-month-head .lt-nav:nth-child(2) {justify-self:end}
 .lt-year-month {justify-self:center;width:min(184px,100%)}
-.linked-time-widget .lt-nav:disabled {color:var(--lt-day-disabled);opacity:1}
+.linked-time-widget .lt-nav:disabled {color:#cbcbcb;opacity:1}
 .lt-nav:disabled :is(.lt-icon-prev-month,.lt-icon-next-month) {--lt-icon:url("assets/time/prev-month-disabled.svg")}
 .lt-nav:disabled :is(.lt-icon-prev-year,.lt-icon-next-year) {--lt-icon:url("assets/time/prev-year-disabled.svg")}
 .lt-year-month {
@@ -122,16 +122,20 @@
 .lt-days>button.is-range.is-range-start {clip-path:inset(0 0 0 max(0px,calc(50% - 16px)) round 16px 0 0 16px)}
 .lt-days>button.is-range.is-range-end {clip-path:inset(0 max(0px,calc(50% - 16px)) 0 0 round 0 16px 16px 0)}
 .lt-days>button.is-range.is-range-start.is-range-end {clip-path:inset(0 max(0px,calc(50% - 16px)) 0 max(0px,calc(50% - 16px)) round 16px)}
-.lt-days>button.is-endpoint>span {background:#fff;color:var(--lt-value);font-weight:500}
-.lt-days>button.is-endpoint:not(.is-range)>span {background:var(--lt-range)}
-.lt-days>button.is-today:enabled>span {font-weight:500}
-.lt-days>button:enabled:is(:hover,.is-demo-hover)>span {color:var(--lt-primary)}
+/* Single dates and range endpoints share one selected state, including today. */
+.lt-days>button:enabled[aria-pressed="false"]:is(:hover,.is-demo-hover)>span {
+  width:28px;height:28px;background:var(--lt-day-hover);color:var(--lt-heading);
+}
+.lt-days>button.is-today:enabled[aria-pressed="false"]>span {color:var(--lt-primary)}
+.lt-days>button:enabled[aria-pressed="true"]>span {
+  background:#fff;color:var(--lt-heading);font-weight:600;box-shadow:0 1px 5px rgba(0,0,0,.09);
+}
 .linked-time-widget .lt-days>button:disabled {color:var(--lt-day-disabled);opacity:1}
 .linked-time-widget .lt-days>button:focus-visible {outline:none}
 .lt-days>button:focus-visible>span {outline:1px solid var(--lt-text);outline-offset:1px}
 .lt-month-options {display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:56px;gap:20px 8px;align-items:center;justify-items:center;padding-top:12px}
 .lt-month-options>button {width:100%;height:40px;border-radius:8px}
-.lt-month-options>button:enabled:is(:hover,.is-selected) {background:var(--lt-range);color:var(--lt-value);font-weight:500}
+.lt-month-options>button:enabled:is(:hover,.is-selected) {background:#f9f9f9;color:var(--lt-value);font-weight:500}
 .lt-error {font-size:12px;line-height:20px;color:#c64659;margin:8px 0 0}
 @media(max-width:1080px){.lt-calendar{left:auto;right:0}}
 @media(max-width:700px){

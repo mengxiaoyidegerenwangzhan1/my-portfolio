@@ -11,12 +11,6 @@
 .zsd-value {min-width:0;overflow:hidden;text-overflow:ellipsis}
 .zsd-value[data-empty] {color:var(--lt-muted)}
 .zc-single-date .zsd-calendar {left:0;right:auto}
-.zc-single-date .zsd-day[aria-pressed="true"]>span {
-  background:var(--lt-range);
-  color:var(--lt-value);
-  font-weight:500;
-}
-.zc-single-date .zsd-day[aria-pressed="true"]:enabled:hover>span {color:var(--lt-primary)}
 
 /* 规范站对照示例。下拉示例占据实际版面，普通实例仍为浮层。 */
 #visual-panel-components #component-single-date .individual-component-heading h4 {
