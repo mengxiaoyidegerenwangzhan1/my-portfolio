@@ -1,13 +1,15 @@
 (function installMessages() {
   const types = [
     {type: 'error', title: '错误', text: '什么什么操作失败', accent: '#F26173', background: '#FFF0F2', border: '#FFD8DC', node: '610-83961'},
-    {type: 'warning', title: '警告', text: '您选择了不同类型的基金，建议同类型基金对比更具有参考意义。', accent: '#FFC069', background: '#FFFAF2', border: '#FFECD2', node: '610-83973'},
+    {type: 'warning', title: '警告', text: '您选择了不同类型的基金，建议同类型基金对比更具有参考意义。', accent: getComputedStyle(document.documentElement).getPropertyValue('--zc-warning').trim() || '#FFB44B', background: '#FFFAF2', border: '#FFECD2', node: '610-83973'},
     {type: 'success', title: '正确', text: '什么什么操作已经成功', accent: '#48CB95', background: '#F0FFF9', border: '#DBF2E9', node: '610-83985'}
   ];
 
-  function markup(item) {
+  const messageIcon = item => 'assets/messages/' + item.type + '.png' + (item.type === 'warning' ? '?v=ffb44b' : '');
+
+  function markup(item, icon = messageIcon(item)) {
     return '<div class="guoshou-message" data-type="' + item.type + '" role="' + (item.type === 'success' ? 'status' : 'alert') + '">' +
-      '<img class="guoshou-message-icon" width="12" height="12" src="assets/messages/' + item.type + '.png" alt="">' +
+      '<img class="guoshou-message-icon" width="12" height="12" src="' + icon + '" alt="">' +
       '<span class="guoshou-message-text">' + item.text + '</span>' +
       '<button class="guoshou-message-close" type="button" aria-label="关闭' + item.title + '提示"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.1"/><path d="m4.7 4.7 4.6 4.6m0-4.6L4.7 9.3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button></div>';
   }
@@ -47,14 +49,14 @@
   ];
 
   async function exportCode(item) {
-    const response = await fetch('messages.css?v=20261218-gs-type');
+    const response = await fetch(document.querySelector('link[href^="messages.css"]').href);
     if (!response.ok) throw new Error('气泡样式读取失败');
     const css = await response.text();
-    const iconResponse = await fetch('assets/messages/' + item.type + '.png');
+    const iconResponse = await fetch(messageIcon(item));
     if (!iconResponse.ok) throw new Error('气泡图标读取失败');
     const bytes = new Uint8Array(await iconResponse.arrayBuffer());
     const iconData = 'data:image/png;base64,' + btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
-    const component = markup(item).replace('assets/messages/' + item.type + '.png', iconData);
+    const component = markup(item, iconData);
     return '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + item.title + '气泡</title><style>' + css + '\nbody{margin:24px}</style></head><body>' + component + '<script>(' + messageRuntime.toString() + ')();<\/script></body></html>';
   }
 

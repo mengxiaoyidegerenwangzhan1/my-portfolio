@@ -14,7 +14,7 @@
   const stylesheet = path => '<link rel="stylesheet" href="' + asset(path) + '">';
   const script = path => '<script src="' + asset(path) + '"></script>';
   const sharedStyles = [
-    stylesheet('design-tokens.css?v=20261218-gs-type'),
+    stylesheet(document.querySelector('link[href^="design-tokens.css"]').getAttribute('href')),
     stylesheet('audit-components.css?v=20261218-gs-modal-checks'),
     '<style>*{box-sizing:border-box} body{margin:24px;font:14px/normal "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;letter-spacing:0} button{font:inherit}</style>',
   ].join('\n');

@@ -23,7 +23,7 @@
   --message-border: #ffd8dc;
 }
 .guoshou-message[data-type="warning"] {
-  --message-accent: #ffc069;
+  --message-accent: var(--zc-warning, #FFB44B);
   --message-background: #fffaf2;
   --message-border: #ffecd2;
 }

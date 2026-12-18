@@ -47,7 +47,9 @@
     'component-select--单选级联': '级联下拉 级联选择器 联级下拉 内置标题 cascader',
     'component-select--多选下拉': '多选框 多选 复选框 multiselect',
     'component-multi-cascade': '多选级联选择器 级联多选 联级多选 多级下拉 cascader',
-    'component-rank-multiselect': '分位数 多选排名'
+    'component-rank-multiselect': '分位数 多选排名',
+    'component-modal--警告二次确认弹窗': '申购交易 撤销申购 撤销交易 危险操作 二次确认 警告弹窗',
+    'component-modal--提示二次确认弹窗': '复制配置 复制版本 复制该版本配置 覆盖 提示弹窗 二次确认'
   };
 
   function anchorFor(group, title) {
