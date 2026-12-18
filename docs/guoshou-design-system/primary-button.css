@@ -1,0 +1,36 @@
+/* 国寿主按钮，示例和弹窗共用。 */
+button.gs-primary {
+  box-sizing: border-box;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 70px;
+  height: 30px;
+  padding: 4px 20px;
+  border: 1px solid #ECB78C;
+  border-radius: 99px;
+  background: #FFF4EB;
+  color: var(--zc-primary, #FE7202);
+  font: 500 14px/20px "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button.gs-primary:enabled:is(:hover, .hover) {
+  background: #FFF8F3;
+  border-color: #FFC08E80;
+  color: var(--zc-primary-hover, #FF8B35);
+}
+button.gs-primary:disabled {
+  background: #F9F6F3;
+  border-color: #EADDD4;
+  color: #D9C4B3;
+  opacity: 1;
+  cursor: not-allowed;
+}
+button.gs-primary:focus-visible {
+  outline: 2px solid var(--zc-primary, #FE7202);
+  outline-offset: 3px;
+}

@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const base='';
 const pages={
-buttons:{title:'按钮',en:'Button',node:'110-5339',desc:'明确操作层级，让每一次行动都有清晰的引导。',rules:['主要按钮用于核心操作，次要按钮用于辅助操作，三级按钮用于轻量文字或图文操作。','主按钮展示默认、移入、禁用三种状态；禁用时沿用浅橙底与主色文字，不响应点击。','三级按钮无底色、无描边；下载仅作为图文操作示例。图文组合为16px图标、4px间距与14px文字。'],spec:[['按钮高度','34 px'],['主 / 次按钮示例','96 × 34 / 70 × 34 px'],['左右内边距','20 px'],['圆角','99 px'],['文字','14 px · 主按钮 Medium / 次按钮 Regular'],['操作组间距','16 px']]},
+buttons:{title:'按钮',en:'Button',node:'110-5339',desc:'明确操作层级，让每一次行动都有清晰的引导。',rules:['主要按钮用于核心操作，次要按钮用于辅助操作，三级按钮用于轻量文字或图文操作。','主按钮展示默认、移入、禁用三种状态；禁用时使用灰米色底和浅色文字，不响应点击。','三级按钮无底色、无描边；下载仅作为图文操作示例。图文组合为16px图标、4px间距与14px文字。'],spec:[['主按钮示例','确定 · 70 × 30 px'],['次按钮示例','清空 · 70 × 34 px'],['左右内边距','20 px'],['圆角','99 px'],['文字','14 px · 主按钮 Medium / 次按钮 Regular'],['操作组间距','16 px']]},
 date:{title:'日期范围选择器',en:'Date Range Picker',node:'93-4904',desc:'从起点到终点，清晰展示日期选择的每一个状态。',rules:['初始显示灰色占位文字，默认图标 #666666；悬停或展开使用主题色。选完起止日期后回显并收起。','左右展示连续月份，仅在各自本月绘制选区。','年、月可独立切换，导航按月或年浏览并保留已选区间。','默认范围为 2020-01-01 至今天，可通过容器 data-min / data-max 配置。边界日期外禁用，年份与月份选项按范围生成。','点击外部或按 Esc 收起，未完成的选择恢复到上次确认结果。'],spec:[['选择框','260 × 32 px · 圆角 20 px'],['日历面板','526 × 310 px · 圆角 8 px'],['日期单元格','26 × 26 px · 间距 8 px'],['面板内边距','16 px'],['面板描边','#FFBF8B'],['日历图标','默认 #666666 / 展开 #FE7202'],['文字','14 px · PingFang SC Regular']]},
 quick:{title:'快捷时间选择器',en:'Quick Time Select',node:'117-5215',desc:'常用区间一步直达，更多选项保持轻巧、有序。',rules:['默认选择共同时段，常用区间互斥。','移入更多展开，移出触发项和面板后收起；点击更多也可展开，点击外部或按 Esc 收起。','展开时保留当前选择；点选后收起并回显所选项；再次展开保留面板内高亮；点击常用项恢复“更多”。'],spec:[['整体 / 选项高度','32 / 28 px'],['选项左右内边距','12 px'],['外壳 / 选项圆角','32 / 22 px'],['更多面板','270px 宽 / 高度自适应'],['面板间距','8 px'],['面板布局','区间三列；年度两列，分组纵向排列'],['选中样式','#F2F3F5 背景 / #333333 Medium']]},
 top:{title:'回到顶部',en:'Back to Top',node:'117-5943',desc:'在长页面中提供轻量、稳定的返回入口。',rules:['页面滚动超过一屏显示，一屏以内隐藏。','固定在可视区域右下角，不随内容滚动。','点击平滑回到顶部，返回一屏以内时隐藏。'],spec:[['组件外框','80 × 80 px'],['按钮容器','68 × 68 px'],['圆角','8 px'],['图标槽','40 × 40 px'],['图形','26.92 × 38.263 px'],['描边 / 阴影','1 px #E2E2E2 / 0 0 12 px rgba(0,0,0,.08)'],['固定位置示例','右 24 px / 下 24 px']]}}
@@ -11,7 +11,7 @@ delete pages.date;delete pages.quick;
 let current='buttons',tab='components',filter='',cards=[],codeValue='';
 function toast(t){$('#toast').textContent=t;$('#toast').style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>$('#toast').style.display='none',2300)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('已复制到剪贴板')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?'已复制到剪贴板':'复制失败，请下载代码')}}
-function btn(k='primary',s='默认'){return '<button class="z-btn '+(k==='secondary'?'secondary ':'')+(s==='移入'?'hover':'')+'" '+(s==='禁用'?'disabled':'')+'>'+(k==='primary'?'开始比较':'清空')+'</button>'}
+function btn(k='primary',s='默认'){return '<button class="z-btn '+(k==='secondary'?'secondary ':'gs-primary ')+(s==='移入'?'hover':'')+'" '+(s==='禁用'?'disabled':'')+'>'+(k==='primary'?'确定':'清空')+'</button>'}
 function dl(s='默认'){return '<button class="z-download '+(s==='移入'?'hover':'')+'" '+(s==='禁用'?'disabled':'')+'>'+"<svg aria-hidden=\"true\" preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g id=\"Frame\">\n<path id=\"Vector\" d=\"M2.5 13H13.5C13.646 13 13.766 13.047 13.86 13.141C13.953 13.234 14 13.354 14 13.5C14 13.646 13.953 13.766 13.86 13.86C13.766 13.953 13.646 14 13.5 14H2.5C2.354 14 2.234 13.953 2.14 13.86C2.047 13.766 2 13.646 2 13.5C2 13.354 2.047 13.234 2.14 13.141C2.234 13.047 2.354 13 2.5 13ZM8.5 9.032L12.188 5.344L12.907 6.047L7.954 11L3 6.047L3.703 5.344L7.5 9.141V2.001H8.5V9.032Z\" fill=\"currentColor\"/>\n</g>\n</svg>\n"+'下载</button>'}
 function topComponent(s='默认',icon=false){const img='<img alt="" src="assets/top'+(s==='移入'?'-hover':'')+'.svg" width="27" height="38">';return icon?'<div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center">'+img+'</div>':'<div class="top-wrap"><button class="backtop" aria-label="回到顶部">'+img+'</button></div>'}
 function field(s='默认'){return '<button aria-label="选择日期范围" class="z-date is-empty '+(s==='移入'?'hover':s==='展开'?'open':'')+'" '+(s==='禁用'?'disabled':'')+'><span class="start-value">选择日期</span><span class="to">至</span><span class="end-value">选择日期</span><img alt="" width="13" height="13" src="assets/'+(s==='展开'?'calendar-active':'a435c')+'.svg"></button>'}
@@ -21,7 +21,7 @@ function quick(s=0){const open=[3,4,7].includes(s),selected=s===1?1:s===2?2:[5,6
 function getCards(){
  const items={
  time:{name:'时段快捷选择与日期区间',html:window.GuoshouLinkedTime.markup(),dim:'32 高 · 联动交互'},
- buttons:{name:'操作按钮组',html:'<div class="z-group">'+btn()+btn('secondary')+dl()+'</div>',dim:'34 高 / 16 间距'},
+ buttons:{name:'操作按钮组',html:'<div class="z-group">'+btn()+btn('secondary')+dl()+'</div>',dim:'主按钮高 30 / 次按钮高 34 / 间距 16'},
  date:{name:'日期范围选择器',html:date(false),dim:'260 × 32'},
  quick:{name:'快捷时间选择器',html:quick(),dim:'270 × 32'},
  top:{name:'回到顶部',html:topComponent(),dim:'80 × 80'}
@@ -43,7 +43,15 @@ function viewSpec(c){
 }
 function buttonSpecification(name) {
  const common = pages.buttons;
- if (name === '主要按钮') return {...common, spec:[...common.spec, ['默认','背景 #FE7202 / 白色文字'], ['移入','背景 #FF8B35 / 白色文字'], ['禁用','背景 #FFF4EB / 文字 #FE7202；原生 disabled']], rules:['用于页面核心操作；同一操作区域优先保留一个主按钮。','示例同时展示默认、移入、禁用态。禁用按钮不可聚焦或触发点击，鼠标为不可操作样式。']};
+ if (name === '主要按钮') return {...common, spec:[
+   ['示例尺寸','确定 · 70 × 30 px，文字变长时宽度自适应'],
+   ['内边距','上下 4 px，左右 20 px'],
+   ['外观','1 px 实线描边，圆角 99 px'],
+   ['文字','PingFang SC Medium · 14 px / 20 px，字重 500'],
+   ['默认','底色 #FFF4EB / 描边 #ECB78C / 文字 #FE7202'],
+   ['移入','底色 #FFF8F3 / 描边 #FFC08E（50%） / 文字 #FF8B35'],
+   ['禁用','底色 #F9F6F3 / 描边 #EADDD4 / 文字 #D9C4B3']
+ ], rules:['主按钮用于当前区域的核心操作。','鼠标移入时底色、描边和文字同时变浅，移出后恢复默认状态。','使用原生 disabled，禁用时不可聚焦或点击，移入时保持禁用样式。']};
  if (name === '三级按钮') return {...common, spec:[['形态','文字或图文操作，无底色、无描边'], ['文字','14px Regular / #555759'], ['图标','16 × 16px，与文字间距4px'], ['移入','文字与图标使用主色 #FE7202'], ['禁用','文字与图标 #CBCBCB，不可触发']], rules:['用于轻量或辅助操作，下载仅为三级按钮的图文示例。','鼠标移入强调文字和图标；禁用时不响应点击。']};
  if (name === '次要按钮') return {...common, spec:[...common.spec, ['默认','白底、浅灰描边，文字 #333333'], ['移入','浅灰底，文字 #333333'], ['禁用','沿用默认白底与描边，文字 #999999']], rules:['用于取消、清空等辅助操作。','使用原生 disabled，禁用时不可聚焦或触发点击。']};
  return common;
@@ -685,7 +693,26 @@ async function svgFor(element) {
   return '<svg xmlns="' + namespace + '" width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
 }
 
-async function makeCode(c){if(c.page==='time')return window.GuoshouLinkedTime.exportCode(c.html);const css='*{box-sizing:border-box}body{font:14px/1.6 "PingFang SC",sans-serif;color:#333}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed}'+(await(await fetch('design-tokens.css')).text())+(await(await fetch('component-tokens.css?v=20261203-secondary-disabled')).text())+(await(await fetch('legacy-tokens.css?v=20261119-tabs54')).text())+(await(await fetch('audit-components.css?v=20261124-table-checkbox')).text())+(c.html.includes('audit-table') ? await(await fetch('table-cases.css?v=20261202-grouped-header')).text() : '')+'\n/* '+(await(await fetch('assets/audit/Roboto-OFL.txt')).text())+' */';let out='<!doctype html>\n<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+c.name+'</title><style>'+css+'\nbody{margin:32px}#export{display:inline-flex}#export:has(.audit-table){display:block}</style><div id="export">'+c.html+'</div><script>const esc='+esc.toString()+';const fmt='+fmt.toString()+';'+[parseLocalDate,todayDate,dateBounds,monthNumber,setCalendarMonth,calendar,panel,initCalendar,drawCalendar,updateCalendarRange,closeCalendarOptions,showSelect,closeDatePicker,openDatePicker,dateRuntime,quickRuntime,legacyRuntime,runtime,auditRuntime,auditTableCaseRuntime].map(f=>f.toString()).join('\n')+';document.querySelectorAll(".z-calendar").forEach(drawCalendar);runtime();auditRuntime();auditTableCaseRuntime();<\/script></html>';const files=[...new Set([...out.matchAll(/assets\/(?:[\w-]+\/)*[\w-]+\.(?:svg|ttf|png)/g)].map(m=>m[0]))];for (const file of files) {
+async function primaryButtonStyles() {
+  const response = await fetch('primary-button.css?v=20261218-guoshou-primary');
+  if (!response.ok) throw new Error('主按钮样式读取失败');
+  return response.text();
+}
+async function makeCode(c){
+ if (c.page === 'buttons' && c.html.includes('gs-primary')) {
+   const styles = await primaryButtonStyles();
+   return `<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国寿主按钮</title>
+<style>
+body { margin: 32px; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+${styles}</style></head>
+<body>
+${c.html}
+</body></html>`;
+ }
+ if(c.page==='time')return window.GuoshouLinkedTime.exportCode(c.html);const css='*{box-sizing:border-box}body{font:14px/1.6 "PingFang SC",sans-serif;color:#333}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed}'+(await(await fetch('design-tokens.css')).text())+(await(await fetch('component-tokens.css?v=20261218-guoshou-primary')).text())+(await(await fetch('legacy-tokens.css?v=20261119-tabs54')).text())+(await(await fetch('audit-components.css?v=20261124-table-checkbox')).text())+(c.html.includes('audit-table') ? await(await fetch('table-cases.css?v=20261202-grouped-header')).text() : '')+'\n/* '+(await(await fetch('assets/audit/Roboto-OFL.txt')).text())+' */';let out='<!doctype html>\n<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+c.name+'</title><style>'+css+'\nbody{margin:32px}#export{display:inline-flex}#export:has(.audit-table){display:block}</style><div id="export">'+c.html+'</div><script>const esc='+esc.toString()+';const fmt='+fmt.toString()+';'+[parseLocalDate,todayDate,dateBounds,monthNumber,setCalendarMonth,calendar,panel,initCalendar,drawCalendar,updateCalendarRange,closeCalendarOptions,showSelect,closeDatePicker,openDatePicker,dateRuntime,quickRuntime,legacyRuntime,runtime,auditRuntime,auditTableCaseRuntime].map(f=>f.toString()).join('\n')+';document.querySelectorAll(".z-calendar").forEach(drawCalendar);runtime();auditRuntime();auditTableCaseRuntime();<\/script></html>';const files=[...new Set([...out.matchAll(/assets\/(?:[\w-]+\/)*[\w-]+\.(?:svg|ttf|png)/g)].map(m=>m[0]))];for (const file of files) {
   const response = await fetch(file);
   if (!response.ok) throw new Error('Missing export asset');
   if (file.endsWith('.ttf') || file.endsWith('.png')) {
@@ -722,7 +749,7 @@ document.addEventListener('click', e=>{
  if(!action||action.disabled)return;
  if(action.classList.contains('secondary'))toast('已清空示例选择');
  else if(action.classList.contains('z-download'))toast('下载操作已触发');
- else toast('开始比较操作已触发');
+ else toast('已确认示例操作');
 });
 
 $('#close-spec-dialog').onclick=()=>$('#spec-dialog').close();
