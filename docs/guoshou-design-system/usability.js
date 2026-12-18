@@ -32,6 +32,7 @@
     'component-table': '表格 table',
     'component-single-date': '日期选择器 单日期选择器 区间日期选择器 日期区间 日历 calendar date picker date range',
     'component-quick-pill': '快捷时间选择器 快捷选择胶囊 共同时段 时段快捷选择与日期区间 快捷时段 近1年 近3年 更多 自定义区间 自定义日期 日期范围 年度 日历 calendar date range quick select',
+    'component-loading': '加载中 转圈 小号 等待 loading t-loading spinner',
     'component-modal': '对话框 表单弹窗 弹窗增改 新建定时任务 触发时间 modal dialog',
     'component-pagination': '分页器 pagination'
   };

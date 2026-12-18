@@ -1,0 +1,24 @@
+.zc-loading {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 4px;
+  color: var(--zc-secondary, #666666);
+  font: 400 14px/22px "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.zc-loading__ring {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: conic-gradient(from 90deg, #FFFFFF, #999999 50%, #000000);
+  -webkit-mask: radial-gradient(transparent 46%, #000 50%);
+  mask: radial-gradient(transparent 46%, #000 50%);
+  animation: zc-loading-spin 1s linear infinite;
+}
+@keyframes zc-loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .zc-loading__ring { animation: none; }
+}

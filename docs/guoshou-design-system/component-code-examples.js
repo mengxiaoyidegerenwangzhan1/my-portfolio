@@ -178,6 +178,29 @@
   }
 
   function exampleFor({name, page, html}) {
+    if (name === '加载态') return {
+      format: 'Vue / TDesign',
+      description: '在已注册 TDesign 加载组件的 Vue 项目中使用。可切换到「完整 HTML」独立运行。',
+      notes: [
+        ['尺寸', 'small，16 px 加载环，14 px 文案。'],
+        ['颜色', '加载环使用黑白灰渐变，文字使用 #666666。']
+      ],
+      code: `<template>
+  <t-loading class="zc-loading" text="加载中..." size="small" role="status" />
+</template>
+
+<style scoped>
+.zc-loading {
+  color: var(--zc-secondary, #666666);
+}
+.zc-loading :deep(.t-loading__gradient-conic) {
+  background: conic-gradient(from 90deg, #FFFFFF, #999999 50%, #000000) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zc-loading :deep(.t-icon-loading) { animation: none; }
+}
+</style>`
+    };
     if (html.includes('data-quick-select')) return {
       notes: [
         ['默认项', '默认选中「共同时段」。也可用 data-selection="year" 或 "three-years" 指定近 1 年或近 3 年。'],
@@ -266,7 +289,7 @@
       button.tabIndex = index === latest.tab ? 0 : -1;
     });
     panel.setAttribute('aria-labelledby', buttons[latest.tab].id);
-    description.textContent = quick ? '复制示例可联网运行。项目接入时可将依赖和资源一起部署。' : originalDescription;
+    description.textContent = quick ? (latest.example.description || '复制示例可联网运行。项目接入时可将依赖和资源一起部署。') : originalDescription;
     notes.hidden = !quick;
     downloadButton.hidden = quick;
     downloadButton.disabled = !ready;
