@@ -184,10 +184,12 @@
   sample.className = 'individual-component-sample';
   sample.innerHTML = '<div class="gs-quick-select" data-quick-select></div>';
   article.append(sample);
-  linkedGroup.before(article);
+  // 用快捷选胶囊接替旧的时段示例，保留日期组件已建立的顺序。
+  linkedGroup.replaceWith(article);
   mount(sample);
 
   const specification = '<dl class="component-rule-list">' + [
+    ['使用方式','常用时段可直接切换。自定义日期框放在「更多」面板底部，收起时仅在选中自定义区间后显示完整起止日。'],
     ['容器','默认 269 × 32 px，白底无描边，内边距 2 px，圆角 32 px，阴影 0 0 12px rgba(0,0,0,.08)。'],
     ['选项','高 28 px，左右内边距 12 px，圆角 22 px。苹方 14 px，行高 Auto，字间距 0。默认 #666666，选中 #333333 Medium，底色 #F2F3F5。'],
     ['更多','点击展开或收起，箭头为 10 × 10 px。面板距胶囊 8 px，宽 320 px，白底，1 px #EBEBEB 描边，圆角 12 px。'],

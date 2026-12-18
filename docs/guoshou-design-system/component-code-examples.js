@@ -189,7 +189,7 @@
         stylesheet('quick-select.css?v=20261218-gs-pill-1'),
         '<div data-quick-select data-selection="common"></div>',
         script('linked-time.js?v=20261218-gs-type'),
-        script('quick-select.js?v=20261218-gs-pill-1'),
+        script('quick-select.js?v=20261218-gs-pill-2'),
         '<script>',
         '  const pill = document.querySelector("[data-quick-select]");',
         '  pill.addEventListener("timerangechange", ({detail}) => {',

@@ -31,8 +31,7 @@
     'component-select': '选择框 选择器 下拉菜单 dropdown select',
     'component-table': '表格 table',
     'component-single-date': '日期选择器 单日期选择器 区间日期选择器 日期区间 日历 calendar date picker date range',
-    'component-quick-pill': '快捷时间选择器 快捷选择胶囊 共同时段 快捷时段 近1年 近3年 更多 自定义区间 年度 quick select',
-    'component-time-range': '日期范围 日期选择 日期范围选择器 快捷时段 快捷时间选择器 日历 calendar date range',
+    'component-quick-pill': '快捷时间选择器 快捷选择胶囊 共同时段 时段快捷选择与日期区间 快捷时段 近1年 近3年 更多 自定义区间 自定义日期 日期范围 年度 日历 calendar date range quick select',
     'component-modal': '对话框 表单弹窗 弹窗增改 新建定时任务 触发时间 modal dialog',
     'component-pagination': '分页器 pagination'
   };
@@ -136,8 +135,8 @@
     } catch {
       return;
     }
-    if (id === 'component-date') id = 'component-time-range';
-    if (id === 'component-quick') id = 'component-quick-pill';
+    if (id === 'component-date') id = 'component-single-date--区间日期选框';
+    if (id === 'component-quick' || id === 'component-time-range') id = 'component-quick-pill';
     if (id === 'component-business-tags--分级标签') id = 'component-business-tags--级联标签';
     if (id === 'component-business-tags--单级标签') id = 'component-business-tags--单标签';
     if (id === 'component-modal--通用表格') id = 'component-modal--表单弹窗';
