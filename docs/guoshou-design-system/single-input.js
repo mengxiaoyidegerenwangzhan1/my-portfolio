@@ -16,19 +16,15 @@
       ['科创板50指数基金', '012350'],
       ['中证红利指数基金', '012351']
     ];
-    function field(state, initial) {
-      const id = 'gs-search-'+state;
-      return `<div class="gs-search-instance gs-search-${state}">
-        <div class="gs-search-field">
-          <input type="text" role="combobox" aria-label="基金名称或代码" aria-expanded="false"
-            aria-controls="${id}-results" aria-autocomplete="list" autocomplete="off"
-            spellcheck="false" placeholder="输入基金名称/代码" value="${initial}">
-          <button type="button" aria-label="搜索基金"><img width="20" height="20" alt="" src="${initial?icons.filled:icons.empty}"></button>
-        </div>
-        <div id="${id}-results" class="gs-search-results" role="listbox" aria-label="基金搜索结果" hidden></div>
-      </div>`;
-    }
-    root.innerHTML = '<div class="gs-search-defaults">'+field('blank','')+field('filled','中证500')+'</div>'+field('example','中5');
+    root.innerHTML = `<div class="gs-search-instance">
+      <div class="gs-search-field">
+        <input type="text" role="combobox" aria-label="基金名称或代码" aria-expanded="false"
+          aria-controls="gs-search-example-results" aria-autocomplete="list" autocomplete="off"
+          spellcheck="false" placeholder="输入基金名称/代码" value="中5">
+        <button type="button" aria-label="搜索基金"><img width="20" height="20" alt="" src="${icons.filled}"></button>
+      </div>
+      <div id="gs-search-example-results" class="gs-search-results" role="listbox" aria-label="基金搜索结果" hidden></div>
+    </div>`;
     // 优先连续匹配，未命中时按输入顺序查找，例如「中5」可匹配「中证500」。
     function match(label, query) {
       const source = label.toLowerCase();
@@ -60,140 +56,134 @@
       }
       return text;
     }
-    const controls = [];
-    for (const host of root.querySelectorAll('.gs-search-instance')) {
-      const input = host.querySelector('input');
-      const field = host.querySelector('.gs-search-field');
-      const toggle = host.querySelector('button');
-      const image = toggle.querySelector('img');
-      const menu = host.querySelector('.gs-search-results');
-      let current = -1, matches = [], composing = false, touched = false;
-      function paint() {
-        const open = !menu.hidden;
-        host.classList.toggle('is-open',open);
-        input.setAttribute('aria-expanded',String(open));
-        image.src = open ? icons.active : (input.value ? icons.filled : icons.empty);
-      }
-      function close() {
-        menu.hidden = true;
-        input.removeAttribute('aria-activedescendant');
-        current = -1;
-        paint();
-      }
-      function highlight(index,scroll=false) {
-        current = index;
-        input.removeAttribute('aria-activedescendant');
-        menu.querySelectorAll('.gs-search-row').forEach((row,i)=>{
-          row.classList.toggle('is-current',i===index);
-          row.setAttribute('aria-selected',String(i===index));
-          if (index!==i) return;
-          input.setAttribute('aria-activedescendant',row.id);
-          if (!scroll) return;
-          const top = row.offsetTop, bottom = top+row.offsetHeight;
-          if (top<menu.scrollTop) menu.scrollTop=top;
-          if (bottom>menu.scrollTop+menu.clientHeight) menu.scrollTop=bottom-menu.clientHeight;
-        });
-      }
-      function draw(showAll=false, preview=false) {
-        const query = input.value.trim().toLowerCase().replace(/\s+/g,'');
-        if (!query && !showAll) { close(); return; }
-        if (!preview) touched = true;
-        for (const other of controls) if (other.host!==host) other.close();
-        matches = [];
-        menu.replaceChildren();
-        for (const [name,code] of funds) {
-          const byName = match(name,query);
-          const byCode = byName ? null : match(code,query);
-          if (!byName && !byCode) continue;
-          const row = document.createElement('div');
-          const index = matches.length;
-          matches.push({name,code});
-          row.className = 'gs-search-row';
-          row.setAttribute('role','option');
-          row.setAttribute('aria-label',name+' '+code);
-          row.id = menu.id+'-'+index;
-          row.title = name+'  '+code;
-          row.dataset.index = index;
-          const label = document.createElement('span');
-          label.className = 'gs-search-name';
-          label.append(highlighted(name,byName));
-          const number = document.createElement('span');
-          number.className = 'gs-search-code';
-          number.append(highlighted(code,byCode));
-          row.append(label,number);
-          menu.append(row);
-        }
-        if (!matches.length) menu.innerHTML = '<div class="gs-search-empty" role="status">暂无匹配结果</div>';
-        menu.hidden = false;
-        menu.scrollTop = 0;
-        paint();
-        highlight(preview?1:-1);
-      }
-      function select(index) {
-        const item = matches[index];
-        if (!item) return;
-        touched = true;
-        input.value = item.name;
-        input.title = item.name+'  '+item.code;
-        input.focus({preventScroll:true});
-        input.setSelectionRange(0,0);
-        close();
-        host.dispatchEvent(new CustomEvent('fund-select',{bubbles:true,detail:{...item}}));
-      }
-      function search() {
-        input.removeAttribute('title');
-        if (!composing) draw();
-      }
-      field.addEventListener('click',e=>{
-        if (e.target.closest('button')) return;
-        input.focus();
-        if (menu.hidden && input.value.trim()) draw();
-        else if (!menu.hidden) touched = true;
-      });
-      input.addEventListener('input',search);
-      input.addEventListener('compositionstart',()=>{composing=true});
-      input.addEventListener('compositionend',()=>{composing=false;search()});
-      toggle.addEventListener('click',()=>{
-        input.focus({preventScroll:true});
-        if (menu.hidden) draw(true); else close();
-      });
-      menu.addEventListener('mousedown',e=>e.preventDefault());
-      menu.addEventListener('pointermove',e=>{
-        const row=e.target.closest('.gs-search-row');
-        if (row && current!==+row.dataset.index) highlight(+row.dataset.index);
-      });
-      menu.addEventListener('pointerleave',()=>highlight(-1));
-      menu.addEventListener('click',e=>{
-        const row=e.target.closest('.gs-search-row');
-        if (row) select(+row.dataset.index);
-      });
-      input.addEventListener('keydown',e=>{
-        if (e.isComposing || composing) return;
-        touched = true;
-        if (e.key==='Escape') {close(); return;}
-        if (e.key==='Tab') {close(); return;}
-        if (e.key==='Enter') {
-          e.preventDefault();
-          if (menu.hidden) draw(true); else if (matches.length) select(Math.max(0,current));
-          return;
-        }
-        if (e.key!=='ArrowDown' && e.key!=='ArrowUp') return;
-        e.preventDefault();
-        if (menu.hidden) draw(true);
-        if (!matches.length) return;
-        const count = matches.length;
-        const next = e.key==='ArrowDown' ? (current+1)%count : current<=0 ? count-1 : current-1;
-        highlight(next,true);
-      });
-      controls.push({host,close,active:()=>touched && !menu.hidden});
-      if (host.classList.contains('gs-search-example')) draw(false,true);
+    const host = root.querySelector('.gs-search-instance');
+    const input = host.querySelector('input');
+    const field = host.querySelector('.gs-search-field');
+    const toggle = host.querySelector('button');
+    const image = toggle.querySelector('img');
+    const menu = host.querySelector('.gs-search-results');
+    let current = -1, matches = [], composing = false, touched = false;
+    function paint() {
+      const open = !menu.hidden;
+      host.classList.toggle('is-open',open);
+      input.setAttribute('aria-expanded',String(open));
+      image.src = open ? icons.active : (input.value ? icons.filled : icons.empty);
     }
-    function dismiss(event) {
-      if (event.target.closest('.actions')) return;
-      for (const item of controls) {
-        if (item.host.contains(event.target)) continue;
-        if (root.contains(event.target) || item.active()) item.close();
+    function close() {
+      menu.hidden = true;
+      input.removeAttribute('aria-activedescendant');
+      current = -1;
+      paint();
+    }
+    function highlight(index,scroll=false) {
+      current = index;
+      input.removeAttribute('aria-activedescendant');
+      menu.querySelectorAll('.gs-search-row').forEach((row,i)=>{
+        row.classList.toggle('is-current',i===index);
+        row.setAttribute('aria-selected',String(i===index));
+        if (index!==i) return;
+        input.setAttribute('aria-activedescendant',row.id);
+        if (!scroll) return;
+        const top = row.offsetTop, bottom = top+row.offsetHeight;
+        if (top<menu.scrollTop) menu.scrollTop=top;
+        if (bottom>menu.scrollTop+menu.clientHeight) menu.scrollTop=bottom-menu.clientHeight;
+      });
+    }
+    function draw(showAll=false, preview=false) {
+      const query = input.value.trim().toLowerCase().replace(/\s+/g,'');
+      if (!query && !showAll) { close(); return; }
+      if (!preview) touched = true;
+      matches = [];
+      menu.replaceChildren();
+      for (const [name,code] of funds) {
+        const byName = match(name,query);
+        const byCode = byName ? null : match(code,query);
+        if (!byName && !byCode) continue;
+        const row = document.createElement('div');
+        const index = matches.length;
+        matches.push({name,code});
+        row.className = 'gs-search-row';
+        row.setAttribute('role','option');
+        row.setAttribute('aria-label',name+' '+code);
+        row.id = menu.id+'-'+index;
+        row.title = name+'  '+code;
+        row.dataset.index = index;
+        const label = document.createElement('span');
+        label.className = 'gs-search-name';
+        label.append(highlighted(name,byName));
+        const number = document.createElement('span');
+        number.className = 'gs-search-code';
+        number.append(highlighted(code,byCode));
+        row.append(label,number);
+        menu.append(row);
       }
+      if (!matches.length) menu.innerHTML = '<div class="gs-search-empty" role="status">暂无匹配结果</div>';
+      menu.hidden = false;
+      menu.scrollTop = 0;
+      paint();
+      highlight(preview?1:-1);
+    }
+    function select(index) {
+      const item = matches[index];
+      if (!item) return;
+      touched = true;
+      input.value = item.name;
+      input.title = item.name+'  '+item.code;
+      input.focus({preventScroll:true});
+      input.setSelectionRange(0,0);
+      close();
+      host.dispatchEvent(new CustomEvent('fund-select',{bubbles:true,detail:{...item}}));
+    }
+    function search() {
+      input.removeAttribute('title');
+      if (!composing) draw();
+    }
+    field.addEventListener('click',e=>{
+      if (e.target.closest('button')) return;
+      input.focus();
+      if (menu.hidden && input.value.trim()) draw();
+      else if (!menu.hidden) touched = true;
+    });
+    input.addEventListener('input',search);
+    input.addEventListener('compositionstart',()=>{composing=true});
+    input.addEventListener('compositionend',()=>{composing=false;search()});
+    toggle.addEventListener('click',()=>{
+      input.focus({preventScroll:true});
+      if (menu.hidden) draw(true); else close();
+    });
+    menu.addEventListener('mousedown',e=>e.preventDefault());
+    menu.addEventListener('pointermove',e=>{
+      const row=e.target.closest('.gs-search-row');
+      if (row && current!==+row.dataset.index) highlight(+row.dataset.index);
+    });
+    menu.addEventListener('pointerleave',()=>highlight(-1));
+    menu.addEventListener('click',e=>{
+      const row=e.target.closest('.gs-search-row');
+      if (row) select(+row.dataset.index);
+    });
+    input.addEventListener('keydown',e=>{
+      if (e.isComposing || composing) return;
+      touched = true;
+      if (e.key==='Escape') {close(); return;}
+      if (e.key==='Tab') {close(); return;}
+      if (e.key==='Enter') {
+        e.preventDefault();
+        if (menu.hidden) draw(true); else if (matches.length) select(Math.max(0,current));
+        return;
+      }
+      if (e.key!=='ArrowDown' && e.key!=='ArrowUp') return;
+      e.preventDefault();
+      if (menu.hidden) draw(true);
+      if (!matches.length) return;
+      const count = matches.length;
+      const next = e.key==='ArrowDown' ? (current+1)%count : current<=0 ? count-1 : current-1;
+      highlight(next,true);
+    });
+    // 新打开规范时展示搜索结果，开始操作后按正常交互收起。
+    draw(false,true);
+    function dismiss(event) {
+      if (!touched || menu.hidden || host.contains(event.target) || event.target.closest('.actions')) return;
+      close();
     }
     document.addEventListener('pointerdown',dismiss);
     document.addEventListener('focusin',dismiss);
@@ -220,7 +210,7 @@
     ['选项','每项高 40 px，左右内边距 12 px，移入底色 #F7F8FA。'],
     ['名称和代码','名称可用宽度 152 px，超长省略。间隔 8 px，代码区宽 54 px，#666666，右对齐。匹配字符使用 Medium 字重。']
   ];
-  const spec = '<dl class="component-rule-list">'+rules.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl><p class="component-rule-note">支持名称、代码和非连续字符搜索。用 ↑ ↓ 切换结果，按回车回填，按 Esc 收起。示例使用模拟数据。</p>';
+  const spec = '<dl class="component-rule-list">'+rules.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl><p class="component-rule-note">示例预填「中5」并展开匹配结果。支持按基金名称或代码搜索，也可输入不连续的字符。用 ↑ ↓ 切换结果，点击或按回车回填，按 Esc 收起。清空输入可重新搜索。示例使用模拟数据。</p>';
   async function exportCode() {
     const response = await fetch(document.querySelector('link[href^="single-input.css"]').href);
     if (!response.ok) throw Error('搜索样式读取失败');

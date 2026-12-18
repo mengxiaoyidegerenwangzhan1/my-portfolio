@@ -3,15 +3,12 @@
   font-size:16px; line-height:normal; letter-spacing:0; color:#333; font-weight:600;
 }
 .gs-search-demo {
-  display:flex; flex-wrap:wrap; align-items:flex-start; gap:27px 72px;
-  width:552px; max-width:100%; padding:0; margin:5px 0;
+  width:240px; max-width:100%; padding:0; margin:5px 0;
   font:400 14px/normal "PingFang SC","Microsoft YaHei",system-ui,sans-serif; letter-spacing:0; color:var(--zc-heading,#333333);
 }
 .gs-search-demo, .gs-search-demo * { box-sizing:border-box }
 .gs-search-demo [hidden] { display:none !important }
-.gs-search-defaults { display:grid; gap:27px; min-width:0; max-width:100% }
 .gs-search-instance { width:240px; max-width:100%; min-width:0; position:relative }
-.gs-search-instance.gs-search-example { min-height:186px }
 .gs-search-instance.is-open { z-index:4 }
 .gs-search-field {
   display:flex; align-items:center; gap:4px; background:#fff;
@@ -35,7 +32,7 @@
 .gs-search-field button:focus-visible { outline:1px solid #999; border-radius:4px; outline-offset:1px }
 .gs-search-field img { display:block; height:20px; width:20px }
 .gs-search-results {
-  position:absolute; left:0; top:40px; width:100%; max-height:146px;
+  position:relative; margin-top:8px; width:100%; max-height:146px;
   overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
   background:#fff; border:1px solid var(--zc-line,#ebebeb); border-radius:12px;
   padding:12px 0; box-shadow:0 4px 12px rgba(0,0,0,.08);

@@ -36,7 +36,6 @@
     'component-pagination': '分页器 pagination'
   };
   const variantAliases = {
-    'component-title-help--默认': '股票资产分布',
     'component-title-help--说明单条移入': '持有收益概率 单条说明',
     'component-title-help--说明多条移入': '大类资产分布 多条说明',
     'component-business-tags--级联标签': '分级标签 层级标签 级联分类',
@@ -140,6 +139,7 @@
     if (id === 'component-business-tags--分级标签') id = 'component-business-tags--级联标签';
     if (id === 'component-business-tags--单级标签') id = 'component-business-tags--单标签';
     if (id === 'component-modal--通用表格') id = 'component-modal--表单弹窗';
+    if (id === 'component-title-help--默认') id = 'component-title-help';
     if (id === 'component-single-input--单行输入框') id = 'component-single-input--搜索';
     if (id === 'component-single-date--单日期选择器') id = 'component-single-date--单日期选框';
     if (id === 'component-tabs--下划线-tab-一级-tab') id = 'component-tabs--一级-tab';

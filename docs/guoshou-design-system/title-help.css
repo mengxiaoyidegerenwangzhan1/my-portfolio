@@ -33,7 +33,6 @@
 .zc-title-help-examples { display:grid; grid-template-columns:minmax(0,1fr); gap:48px; min-width:0; }
 #visual-panel-components #component-title-help .zc-title-help-example { margin:0; border:0; padding:0; min-width:0; }
 #visual-panel-components #component-title-help .individual-component-heading { margin-bottom:20px; }
-#visual-panel-components #component-title-help .zc-title-help-example:first-child .individual-component-heading { margin-bottom:12px; }
 #visual-panel-components #component-title-help .individual-component-heading h4 { color:var(--zc-heading,#333333); letter-spacing:0; font:500 20px/normal "PingFang SC","Microsoft YaHei",sans-serif; }
 .zc-title-help-preview { flex-wrap:wrap; gap:8px 12px; }
 .zc-title-help-preview[data-panel-gap="8"] { column-gap:8px; }
