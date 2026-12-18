@@ -178,6 +178,28 @@
   }
 
   function exampleFor({name, page, html}) {
+    if (html.includes('data-quick-select')) return {
+      notes: [
+        ['默认项', '默认选中「共同时段」。也可用 data-selection="year" 或 "three-years" 指定近 1 年或近 3 年。'],
+        ['自定义', '选择「更多」底部的起止日期，选完后胶囊显示完整日期。'],
+        ['事件', '监听 timerangechange，读取选项、显示名称与实际起止日期。']
+      ],
+      code: standalone('快捷选胶囊', [
+        stylesheet('linked-time.css?v=20261218-gs-type'),
+        stylesheet('quick-select.css?v=20261218-gs-pill-1'),
+        '<div data-quick-select data-selection="common"></div>',
+        script('linked-time.js?v=20261218-gs-type'),
+        script('quick-select.js?v=20261218-gs-pill-1'),
+        '<script>',
+        '  const pill = document.querySelector("[data-quick-select]");',
+        '  pill.addEventListener("timerangechange", ({detail}) => {',
+        '    const {selection, label, start, end, source} = detail;',
+        '    console.log({selection, label, start, end, source});',
+        '  });',
+        '  GuoshouQuickSelect.mount(pill);',
+        '</script>'
+      ].join('\n'))
+    };
     if (name === '普通下拉' || name === '普通下拉 · 内置标题') return dropdownExample(name.endsWith('内置标题'));
     if (page === 'time' || html.includes('data-linked-time')) return dateExample(html.includes('data-shortcuts="false"'));
     const tableCase = html.match(/data-audit-case="([^"]+)"/)?.[1];

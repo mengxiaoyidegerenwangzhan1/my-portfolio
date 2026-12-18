@@ -491,7 +491,7 @@ async function checkboxCodeStyles() {
 
 async function svgFor(element) {
   await document.fonts.ready;
-  if (!element.matches('.zsd-demo')) element = element.querySelector('[data-gs-tabs], .lt-controls') || element;
+  if (!element.matches('.zsd-demo, .gs-quick-select')) element = element.querySelector('[data-gs-tabs], .lt-controls') || element;
   const search = element.matches('.gs-search-demo');
   const taskPanel = element.matches('.zc-task-panel');
   let bounds = element.getBoundingClientRect();
@@ -516,11 +516,12 @@ async function svgFor(element) {
   const parts = [];
   const capsule = element.dataset.gsTabs === 'capsule';
   const dropdown = element.matches('.gs-dd-strip');
+  const quickPill = element.matches('.gs-quick-select');
   const selectedDay = '.lt-days > button:enabled[aria-pressed="true"] > span';
   if (element.querySelector(selectedDay)) {
     parts.push('<defs><filter id="gs-selected-day" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1" stdDeviation="2.5" flood-color="#000" flood-opacity=".09"/></filter></defs>');
   }
-  if (capsule || dropdown || taskPanel || titleHelp) {
+  if (capsule || quickPill || dropdown || taskPanel || titleHelp) {
     parts.push('<defs><filter id="gs-tab-shadow" x="-20%" y="-100%" width="140%" height="300%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#000" flood-opacity="0.08"/></filter></defs>');
   }
   if (search) {
@@ -784,7 +785,7 @@ async function svgFor(element) {
         const end = x + rectangle.width, bottom = y + rectangle.height;
         const d = 'M'+(x+left)+' '+y+'H'+(end-right)+(right?'a16 16 0 0 1 0 32':'V'+bottom)+'H'+(x+left)+(left?'a16 16 0 0 1 0 -32':'V'+y)+'Z';
         parts.push('<path d="'+d+'" fill="'+background+'"/>');
-      } else if (capsule && node === element) {
+      } else if ((capsule && node === element) || (quickPill && node.matches('.gs-quick-bar'))) {
         parts.push('<rect x="'+x+'" y="'+y+'" width="'+rectangle.width+'" height="'+rectangle.height+'" rx="16" fill="#fff" filter="url(#gs-tab-shadow)"/>');
       } else if (node.matches(selectedDay)) {
         const r = rectangle.height / 2;
@@ -846,7 +847,7 @@ async function svgFor(element) {
     }
   }
   await walk(element);
-  return '<svg xmlns="' + namespace + '"' + (capsule || dropdown || search || taskPanel || titleHelp ? ' overflow="visible"' : '') + ' width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
+  return '<svg xmlns="' + namespace + '"' + (capsule || quickPill || dropdown || search || taskPanel || titleHelp ? ' overflow="visible"' : '') + ' width="' + Math.ceil(bounds.width) + '" height="' + Math.ceil(bounds.height) + '" viewBox="0 0 ' + Math.ceil(bounds.width) + ' ' + Math.ceil(bounds.height) + '">' + parts.join('') + '</svg>';
 }
 
 async function primaryButtonStyles() {
