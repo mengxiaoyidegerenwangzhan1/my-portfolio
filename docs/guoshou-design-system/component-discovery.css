@@ -1,0 +1,95 @@
+.component-directory-search { padding: 0 12px 10px; }
+
+.component-directory-search input {
+  width: 100%;
+  min-height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--zc-line);
+  border-radius: var(--zc-radius-panel);
+  background: var(--zc-surface);
+  color: var(--zc-heading);
+  font: inherit;
+}
+
+.component-directory-search input::placeholder { color: var(--zc-secondary); }
+
+.component-directory .directory-links[hidden],
+.component-directory .component-search-results[hidden] { display: none; }
+
+.component-search-status {
+  margin: 0 12px 4px;
+  color: var(--zc-secondary);
+  font-size: var(--zc-font-note);
+}
+
+.component-search-results ul {
+  max-height: 264px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.component-search-results a {
+  display: block;
+  padding: 6px 12px;
+  color: var(--zc-heading);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.component-search-results a small {
+  display: block;
+  color: var(--zc-secondary);
+  font-size: var(--zc-font-note);
+}
+
+.component-entry-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.component-copy-link {
+  display: grid;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--zc-secondary);
+  cursor: pointer;
+}
+
+.component-search-results a:hover,
+.component-copy-link:hover {
+  background: var(--zc-range);
+  color: var(--zc-primary);
+}
+
+.component-directory :is(input, a):focus-visible,
+.component-copy-link:focus-visible,
+.component-entry-title :is(h3, h4):focus-visible {
+  outline: 2px solid var(--zc-primary);
+  outline-offset: -2px;
+}
+
+@media (min-width: 1051px) {
+  .component-directory {
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 1050px) {
+  .component-directory-search { padding-bottom: 8px; }
+  .component-search-results ul { max-height: min(208px, 30dvh); }
+}
+
+@media print {
+  .component-copy-link { display: none; }
+}

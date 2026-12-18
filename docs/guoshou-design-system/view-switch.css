@@ -1,0 +1,16 @@
+.zc-view-switch {
+  display:inline-flex; align-items:center; gap:2px; width:62px; height:32px;
+  padding:2px; border:0; border-radius:99px; background:#fff;
+  box-sizing:border-box; box-shadow:0 0 12px rgba(0,0,0,.08);
+}
+.zc-view-switch button {
+  appearance:none; display:grid; place-items:center; flex:0 0 28px;
+  width:28px; height:28px; margin:0; padding:0; border:0;
+  border-radius:99px; background:transparent; cursor:pointer;
+}
+.zc-view-switch button img { display:block; width:28px; height:28px; max-width:none; pointer-events:none; }
+.zc-view-switch button:not([aria-pressed="true"]):not(:disabled):hover { background:#f2f3f5; }
+.zc-view-switch button:focus-visible { outline:2px solid #FE7202; outline-offset:2px; }
+.zc-view-switch button:disabled { opacity:.4; cursor:not-allowed; }
+.zc-view-switch-samples { display:grid; gap:24px; }
+#component-view-switch .zc-view-switch-example + .zc-view-switch-example { margin:0; padding-top:24px; }

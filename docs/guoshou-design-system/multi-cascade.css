@@ -1,0 +1,44 @@
+.zcm-cascader,.zcm-cascader *{box-sizing:border-box}
+.zcm-cascader{width:max-content;color:#333;font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif}
+.zcm-cascader button,.zcm-cascader input{font:inherit}
+.zcm-cascader button{appearance:none;border:0;margin:0;cursor:pointer}
+.zcm-trigger{position:relative;display:flex;align-items:center;gap:8px;width:max-content;height:32px;padding:0 12px;cursor:pointer;border:1px solid transparent;border-radius:20px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.08)}
+.zcm-trigger:hover,
+.zcm-trigger:has(>.zcm-toggle:focus-visible),
+.zcm-cascader[data-zcm-open="true"] .zcm-trigger{border-color:#FFBF8B}
+.zcm-toggle:focus-visible{outline:none}
+.zcm-toggle{position:absolute;inset:0;width:100%;height:100%;padding:0;background:transparent;border-radius:inherit}
+.zcm-trigger>:not(.zcm-toggle){position:relative}
+.zcm-trigger .zcm-field-label,.zcm-trigger .zcm-placeholder,.zcm-trigger .zcm-collapse{pointer-events:none}
+.zcm-field-label{flex:none;width:56px;color:#999;white-space:nowrap}
+.zcm-values,.zcm-value{display:flex;align-items:center}
+.zcm-values{gap:8px}
+.zcm-value{gap:2px}
+.zcm-value-label,.zcm-count{color:#FE7202;font-weight:500;white-space:nowrap}
+.zcm-remove{display:grid;flex:0 0 12px;place-items:center;width:12px;height:24px;padding:0;background:transparent;border-radius:2px}
+.zcm-remove img{display:block;width:12px;height:12px}
+.zcm-placeholder{width:197px;color:#999;white-space:nowrap}
+.zcm-collapse{display:block;flex:0 0 12px;width:12px;height:12px;color:#999999}
+.zcm-cascader[data-zcm-open="false"] .zcm-collapse{transform:rotate(180deg)}
+.zcm-cascader[data-zcm-open="true"] .zcm-collapse{color:#FE7202}
+.zcm-cascader svg{display:block;flex:none}
+.zcm-cascader button:not(.zcm-toggle):focus-visible,.zcm-check input:focus-visible+svg{outline:1px solid #FE7202;outline-offset:2px}
+.zcm-menu{display:flex;margin-top:8px;width:371px;height:210px;padding:8px 0;border:1px solid #FFBF8B;border-radius:8px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.08);overflow:hidden}
+.zcm-menu[hidden]{display:none}
+.zcm-groups{flex:0 0 160px;width:160px;height:192px;overflow:hidden}
+.zcm-divider{flex:0 0 1px;width:1px;height:192px;background:#eaeaea}
+.zcm-leaves{flex:0 0 208px;width:208px;height:192px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9c9d3 transparent}
+.zcm-row{display:flex;align-items:center;gap:8px;width:100%;height:32px;margin:0;padding:0 12px;background:#fff;color:#333;font:inherit;cursor:pointer;white-space:nowrap}
+.zcm-row:hover{background:#f7f7f9}
+.zcm-row.is-browsing{background:#f7f7f9}
+.zcm-row.is-selected{color:#FE7202}
+.zcm-check{position:relative;display:block;flex:0 0 14px;width:14px;height:14px}
+.zcm-check input{position:absolute;z-index:1;inset:0;appearance:none;width:14px;height:14px;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.zcm-check svg{width:14px;height:14px;pointer-events:none}
+.zcm-branch{display:flex;flex:1;align-items:center;justify-content:space-between;gap:8px;min-width:0;height:32px;padding:0;background:transparent;color:inherit;font:inherit!important;text-align:left}
+.zcm-branch-label,.zcm-leaf-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.zcm-branch-label{flex:1}
+.zcm-arrow{flex:0 0 12px;width:12px;height:12px}
+#visual-panel-components #component-select{padding-bottom:8px}
+#component-select .zcm-component-preview{max-width:100%;overflow-x:auto;padding:12px}
+@media print{.zcm-trigger,.zcm-menu{box-shadow:none}}
