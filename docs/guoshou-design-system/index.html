@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light">
     <title>国寿改版设计方案</title>
     <meta name="description" content="国寿改版设计方案，包含颜色、字体、表格、按钮、图表、状态插画与图标的交互示例。">
-    <link rel="stylesheet" href="design-tokens.css?v=20261201-color-tokens">
+    <link rel="stylesheet" href="design-tokens.css?v=20261218-gs-palette">
 <link rel="stylesheet" href="./styles.css?v=20261201-color-cards">
     <style>
       .visual-system-page { min-width: 0; background: #f2f3f5; color: #333; }
@@ -40,8 +40,6 @@
       .visual-segmented button.is-active, .visual-segmented button[aria-pressed="true"] { background: #FFE9D7; color: #333; }
       .visual-segmented button:focus-visible { outline: 2px solid #FE7202; outline-offset: 2px; }
       .visual-segmented.three-options { grid-template-columns: 92px 92px 114px; width: 302px; }
-      .rise-line { background: #bf3a61; }
-      .semantic-colors > div:first-child > strong { color: #bf3a61; }
       .alloc-stock { background: #FE7202; }
       .alloc-bond { background: #6078d9; }
       .alloc-cash { background: #ffc069; }
@@ -231,7 +229,7 @@
     </style>
   <link rel="stylesheet" href="components.css?v=20261218-guoshou-tabs">
 <link rel="stylesheet" href="component-discovery.css?v=20261201">
-<link rel="stylesheet" href="component-code-examples.css?v=20261201"><link rel="stylesheet" href="audit-components.css?v=20261218-gs-modal-checks"><link rel="stylesheet" href="table-cases.css?v=20261202-grouped-header"><link rel="stylesheet" href="linked-time.css?v=20261218-gs-day-state"><link rel="stylesheet" href="single-date.css?v=20261218-gs-day-state"><link rel="stylesheet" href="single-input.css?v=20261218-guoshou-input"><link rel="stylesheet" href="messages.css?v=20261118-success-border"><link rel="stylesheet" href="modals.css?v=20261218-gs-modal-checks"><link rel="stylesheet" href="module-actions.css?v=20261118-actions-clean"><link rel="stylesheet" href="title-help.css?v=20261218-gs-help"><link rel="stylesheet" href="view-switch.css?v=20261118-view-switch"><link rel="stylesheet" href="bar-charts.css?v=20261118-bar-variants"><link rel="stylesheet" href="line-charts.css?v=20261118-line-trend"><link rel="stylesheet" href="state-illustrations.css?v=20261218-gs-art36"><link rel="stylesheet" href="pagination.css?v=20261123-pagination-r3">
+<link rel="stylesheet" href="component-code-examples.css?v=20261201"><link rel="stylesheet" href="audit-components.css?v=20261218-gs-modal-checks"><link rel="stylesheet" href="table-cases.css?v=20261202-grouped-header"><link rel="stylesheet" href="linked-time.css?v=20261218-gs-palette"><link rel="stylesheet" href="single-date.css?v=20261218-gs-day-state"><link rel="stylesheet" href="single-input.css?v=20261218-gs-palette"><link rel="stylesheet" href="messages.css?v=20261118-success-border"><link rel="stylesheet" href="modals.css?v=20261218-gs-modal-checks"><link rel="stylesheet" href="module-actions.css?v=20261118-actions-clean"><link rel="stylesheet" href="title-help.css?v=20261218-gs-palette"><link rel="stylesheet" href="view-switch.css?v=20261118-view-switch"><link rel="stylesheet" href="bar-charts.css?v=20261118-bar-variants"><link rel="stylesheet" href="line-charts.css?v=20261118-line-trend"><link rel="stylesheet" href="state-illustrations.css?v=20261218-gs-art36"><link rel="stylesheet" href="pagination.css?v=20261123-pagination-r3">
 <style id="multi-choice-style">
 .zcm-cascader,.zcm-cascader *{box-sizing:border-box}
 .zcm-cascader{width:max-content;color:#333;font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif}
@@ -277,7 +275,7 @@
 </style>
 <link rel="stylesheet" href="rank-multiselect.css?v=20261218-gs-check4">
 <link rel="stylesheet" href="period-condition.css?v=20261126-period-range-white">
-<link rel="stylesheet" href="guoshou.css?v=20261218-gs-title">
+<link rel="stylesheet" href="guoshou.css?v=20261218-gs-palette">
 <link rel="stylesheet" href="tags.css?v=20261218-gs-tags">
 <style>
 #visual-panel-components .business-tag-spec .individual-component-heading h4 { font-size:16px; line-height:22px; font-weight:600; color:#333 }
@@ -285,9 +283,9 @@
 #visual-panel-components .business-tag-spec .individual-component + .individual-component { border:0; padding-top:0; margin-top:42px }
 #visual-panel-components .business-tag-spec .business-tag-example { max-width:100%; overflow-x:auto; scrollbar-width:thin }
 </style>
-<link rel="stylesheet" href="tabs.css?v=20261218-guoshou-tabs">
-<link rel="stylesheet" href="dropdowns.css?v=20261218-gs-cascade-tick">
-<link rel="stylesheet" href="primary-button.css?v=20261218-guoshou-dropdown">
+<link rel="stylesheet" href="tabs.css?v=20261218-gs-palette">
+<link rel="stylesheet" href="dropdowns.css?v=20261218-gs-palette">
+<link rel="stylesheet" href="primary-button.css?v=20261218-gs-palette">
 </head>
   <body class="visual-system-page">
     <a class="skip-link" href="#visual-main">跳到主要内容</a>
@@ -334,49 +332,32 @@
         </div>
       </section>
 
-      <section class="visual-section">
+      <section class="visual-section gs-palette" id="interface-colors">
         <div class="visual-section-heading">
           <span>02</span>
-          <div><h2>基础界面颜色</h2><p>白色内容表面置于浅灰页面画布之上；标题用 #333，组件正文用 #555759，说明用 #666，辅助用 #999，禁用用 #CBCBCB。描边与分割线统一使用 #EAEAEA。</p></div>
+          <div><h2>基础界面颜色</h2><p>用深浅灰区分文字层级，白色承载内容，浅灰色分隔模块。点击色卡可复制色值。</p></div>
         </div>
-        <div class="color-spec-grid neutral-colors">
-          <button type="button" class="color-token-card" data-color-token="--zc-heading" aria-label="复制主文字色值 #333333，变量 --zc-heading" title="复制 #333333"><i aria-hidden="true" style="--swatch:var(--zc-heading)"></i><b>主文字</b><code class="color-token-hex">#333333</code><code class="color-token-name">--zc-heading</code><span>标题、关键数值</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-body" aria-label="复制组件正文色值 #555759，变量 --zc-body" title="复制 #555759"><i aria-hidden="true" style="--swatch:var(--zc-body)"></i><b>组件正文</b><code class="color-token-hex">#555759</code><code class="color-token-name">--zc-body</code><span>按钮、快捷项与一般组件文本</span></button><button type="button" class="color-token-card" data-color-token="--zc-disabled" aria-label="复制禁用文字色值 #CBCBCB，变量 --zc-disabled" title="复制 #CBCBCB"><i aria-hidden="true" style="--swatch:var(--zc-disabled)"></i><b>禁用文字</b><code class="color-token-hex">#CBCBCB</code><code class="color-token-name">--zc-disabled</code><span>不可操作的控件与日期</span></button><button type="button" class="color-token-card" data-color-token="--zc-secondary" aria-label="复制次文字色值 #666666，变量 --zc-secondary" title="复制 #666666"><i aria-hidden="true" style="--swatch:var(--zc-secondary)"></i><b>次文字</b><code class="color-token-hex">#666666</code><code class="color-token-name">--zc-secondary</code><span>说明、字段名称、坐标轴和图例信息</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-muted" aria-label="复制弱文字色值 #999999，变量 --zc-muted" title="复制 #999999"><i aria-hidden="true" style="--swatch:var(--zc-muted)"></i><b>弱文字</b><code class="color-token-hex">#999999</code><code class="color-token-name">--zc-muted</code><span>表格顶部列标题与分组表头、日期、口径、占位提示和弱辅助信息</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-line" aria-label="复制描边与分割线色值 #EAEAEA，变量 --zc-line" title="复制 #EAEAEA"><i aria-hidden="true" style="--swatch:var(--zc-line)"></i><b>描边与分割线</b><code class="color-token-hex">#EAEAEA</code><code class="color-token-name">--zc-line</code><span>控件描边、卡片描边、表格分割线和坐标网格线</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-canvas" aria-label="复制页面画布色值 #F2F3F5，变量 --zc-canvas" title="复制 #F2F3F5"><i aria-hidden="true" style="--swatch:var(--zc-canvas)"></i><b>页面画布</b><code class="color-token-hex">#F2F3F5</code><code class="color-token-name">--zc-canvas</code><span>应用背景与模块间隔</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-surface" aria-label="复制内容表面色值 #FFFFFF，变量 --zc-surface" title="复制 #FFFFFF"><i aria-hidden="true" style="--swatch:var(--zc-surface)"></i><b>内容表面</b><code class="color-token-hex">#FFFFFF</code><code class="color-token-name">--zc-surface</code><span>卡片、面板和数据区域</span></button>
-        </div>
+        <div class="color-spec-grid neutral-colors" data-palette="content"></div>
+        <div class="color-spec-grid neutral-colors" data-palette="surface"></div>
       </section>
 
-      <section class="visual-section" id="brand-colors">
+      <section class="visual-section gs-palette" id="brand-colors">
         <div class="visual-section-heading">
           <span>03</span>
-          <div><h2>品牌与研究配色</h2><p>国寿主色用于主要操作和选中状态。点击色卡可复制色值。</p></div>
+          <div><h2>品牌与研究配色</h2><p>界面只在关键操作和选中标记上点缀橙色。图表用不同颜色区分指数、基准与涨跌。点击色卡可复制色值。</p></div>
         </div>
-        <div class="color-spec-grid brand-colors">
-          <button type="button" class="color-token-card" data-color-token="--zc-primary" aria-label="复制国寿主色 #FE7202，变量 --zc-primary" title="复制 #FE7202"><i aria-hidden="true" style="--swatch:var(--zc-primary)"></i><b>国寿主色</b><code class="color-token-hex">#FE7202</code><code class="color-token-name">--zc-primary</code><span>用于主按钮默认文字、选中态和图表主系列</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-primary-hover" aria-label="复制主色悬停色值 #FF8B35，变量 --zc-primary-hover" title="复制 #FF8B35"><i aria-hidden="true" style="--swatch:var(--zc-primary-hover)"></i><b>主色悬停</b><code class="color-token-hex">#FF8B35</code><code class="color-token-name">--zc-primary-hover</code><span>用于主按钮移入时的文字</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-benchmark-fill" aria-label="复制基准-块色值 #F3A179，变量 --zc-benchmark-fill" title="复制 #F3A179"><i aria-hidden="true" style="--swatch:var(--zc-benchmark-fill)"></i><b>基准-块</b><code class="color-token-hex">#F3A179</code><code class="color-token-name">--zc-benchmark-fill</code><span>所有业绩比较基准系列；基准柱、基准面积等数据图形统一使用橙色系</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-benchmark-line" aria-label="复制指数基准-线色值 #D98257，变量 --zc-benchmark-line" title="复制 #D98257"><i aria-hidden="true" style="--swatch:var(--zc-benchmark-line)"></i><b>指数基准-线</b><code class="color-token-hex">#D98257</code><code class="color-token-name">--zc-benchmark-line</code><span>所有指数基准走势线；基准与基金曲线同图时统一使用橙色描边</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-success" aria-label="复制提示正确色值 #48CB95，变量 --zc-success" title="复制 #48CB95"><i aria-hidden="true" style="--swatch:var(--zc-success)"></i><b>提示正确</b><code class="color-token-hex">#48CB95</code><code class="color-token-name">--zc-success</code><span>成功状态、操作完成反馈、校验通过标识</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-warning" aria-label="复制提示警告色值 #FFC069，变量 --zc-warning" title="复制 #FFC069"><i aria-hidden="true" style="--swatch:var(--zc-warning)"></i><b>提示警告</b><code class="color-token-hex">#FFC069</code><code class="color-token-name">--zc-warning</code><span>警告与待关注提示、风险提醒图标及标签底色</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-danger" aria-label="复制提示错误色值 #F26173，变量 --zc-danger" title="复制 #F26173"><i aria-hidden="true" style="--swatch:var(--zc-danger)"></i><b>提示错误</b><code class="color-token-hex">#F26173</code><code class="color-token-name">--zc-danger</code><span>错误与失败状态、表单校验错误、危险操作提示</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-positive" aria-label="复制涨跌红/同类平均-线色值 #BF3A61，变量 --zc-positive" title="复制 #BF3A61"><i aria-hidden="true" style="--swatch:var(--zc-positive)"></i><b>涨跌红/同类平均-线</b><code class="color-token-hex">#BF3A61</code><code class="color-token-name">--zc-positive</code><span>上涨 / 正贡献；正收益、正超额、正向归因数值</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-peer-average-fill" aria-label="复制同类平均-块色值 #D96E8D，变量 --zc-peer-average-fill" title="复制 #D96E8D"><i aria-hidden="true" style="--swatch:var(--zc-peer-average-fill)"></i><b>同类平均-块</b><code class="color-token-hex">#D96E8D</code><code class="color-token-name">--zc-peer-average-fill</code><span>同类平均的柱、面积、区间等填充图形</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-negative" aria-label="复制涨跌绿色值 #36B397，变量 --zc-negative" title="复制 #36B397"><i aria-hidden="true" style="--swatch:var(--zc-negative)"></i><b>涨跌绿</b><code class="color-token-hex">#36B397</code><code class="color-token-name">--zc-negative</code><span>下跌 / 负贡献；负收益、负超额、负向归因数值</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-research-canvas" aria-label="复制背景底色色值 #F7FAFF，变量 --zc-research-canvas" title="复制 #F7FAFF"><i aria-hidden="true" style="--swatch:var(--zc-research-canvas)"></i><b>背景底色</b><code class="color-token-hex">#F7FAFF</code><code class="color-token-name">--zc-research-canvas</code><span>页面与模块的浅冷底色、卡片间隔区域背景</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-active-pill" aria-label="复制胶囊按钮当前色值 #FFE9D7，变量 --zc-active-pill" title="复制 #FFE9D7"><i aria-hidden="true" style="--swatch:var(--zc-active-pill)"></i><b>胶囊按钮当前</b><code class="color-token-hex">#FFE9D7</code><code class="color-token-name">--zc-active-pill</code><span>分段胶囊控件的当前选中项背景、tab 选中底色</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-range" aria-label="复制表头与悬停底色 #FFF4EB，变量 --zc-range" title="复制 #FFF4EB"><i aria-hidden="true" style="--swatch:var(--zc-range)"></i><b>表头与悬停底色</b><code class="color-token-hex">#FFF4EB</code><code class="color-token-name">--zc-range</code><span>默认表格表头背景色，或白色按钮、表格行 hover 时的底色</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-panel-line" aria-label="复制主色浅描边色值 #FFBF8B，变量 --zc-panel-line" title="复制 #FFBF8B"><i aria-hidden="true" style="--swatch:var(--zc-panel-line)"></i><b>主色浅描边</b><code class="color-token-hex">#FFBF8B</code><code class="color-token-name">--zc-panel-line</code><span>用于日期、下拉选择等浮层的描边</span></button>
-          <button type="button" class="color-token-card" data-color-token="--zc-link" aria-label="复制链接文字色值 #6078D9，变量 --zc-link" title="复制 #6078D9"><i aria-hidden="true" style="--swatch:var(--zc-link)"></i><b>链接文字</b><code class="color-token-hex">#6078D9</code><code class="color-token-name">--zc-link</code><span>唯一的文字链接色；用于可点击链接、跳转入口、外链与查看更多文字</span></button>
-        </div>
-        <div class="semantic-colors">
-          <div><i class="rise-line"></i><span><b>上涨 / 正贡献</b><code>#BF3A61</code></span><strong>+22.64%</strong></div>
-          <div><i class="fall-line"></i><span><b>下跌 / 负贡献</b><code>#36B397</code></span><strong>-3.64%</strong></div>
-          <p>涨跌、贡献方向必须同时保留正负号、文字标签或图形方向，不能只依赖红绿色彩。</p>
-        </div>
-
+        <h3>品牌色</h3>
+        <div class="color-spec-grid brand-colors" data-palette="brand"></div>
+        <details class="gs-palette-details" id="component-colors">
+          <summary>组件状态用色<span>按钮、复选框、下拉、搜索和日期</span></summary>
+          <div class="color-spec-grid" data-palette="states"></div>
+        </details>
+        <h3>指数对比</h3>
+        <div class="color-spec-grid" data-palette="series"></div>
+        <h3>行情与基准</h3>
+        <div class="color-spec-grid" data-palette="market"></div>
+        <h3>操作反馈</h3>
+        <div class="color-spec-grid" data-palette="feedback"></div>
       </section>
 
       <section class="visual-section" id="general-surfaces">
@@ -1958,4 +1939,4 @@
       })();
     </script>
 
-<div id="toast" role="status"></div><dialog id="code-dialog"><div class="dialog-head"><div><b id="dialog-title">组件代码</b><p>独立 HTML，包含样式与交互，可直接保存运行</p></div><button id="close-dialog" aria-label="关闭">×</button></div><div class="code-toolbar"><span>HTML / CSS / JavaScript</span><button id="copy-code">复制代码</button><button id="download-code">下载 HTML</button></div><pre><code id="code-text"></code></pre></dialog><button id="floating-top" class="backtop" aria-label="回到顶部"><img src="assets/top.svg" width="27" height="38" alt=""></button><dialog id="spec-dialog" aria-labelledby="spec-dialog-title"><div class="dialog-head"><div><b id="spec-dialog-title">设计规范</b><p>组件尺寸、视觉样式与交互规则</p></div><button id="close-spec-dialog" aria-label="关闭规范">×</button></div><div id="spec-dialog-body"></div></dialog><script src="linked-time.js?v=20261218-gs-day-state"></script><script src="components.js?v=20261218-gs-day-state"></script><script src="component-code-examples.js?v=20261218-gs-day-state"></script><script src="table-cases.js?v=20261218-gs-modal-checks"></script><script src="dropdowns.js?v=20261218-gs-cascade-tick"></script><script src="audit-components.js?v=20261218-guoshou-dropdown"></script><script src="messages.js?v=20261118-success-border"></script><script src="modals.js?v=20261218-gs-modal-checks"></script><script src="module-actions.js?v=20261118-actions-clean"></script><script src="title-help.js?v=20261218-gs-help"></script><script src="view-switch.js?v=20261118-view-single"></script><script src="pagination.js?v=20261123-pagination-r3"></script><script id="multi-choice-module" src="multi-cascade.js?v=20261218-gs-check4"></script><script src="rank-multiselect.js?v=20261218-gs-check4"></script><script src="period-condition.js?v=20261126-period-default-empty"></script><script src="single-date.js?v=20261218-gs-day-state"></script><script src="single-input.js?v=20261218-guoshou-input"></script><script src="usability.js?v=20261218-gs-help"></script><script src="color-tokens.js?v=20261201"></script><script src="bar-charts.js?v=20261118-bar-variants"></script><script src="line-charts.js?v=20261118-line-trend"></script><script src="state-illustrations.js?v=20261218-gs-art36"></script></body></html>
+<div id="toast" role="status"></div><dialog id="code-dialog"><div class="dialog-head"><div><b id="dialog-title">组件代码</b><p>独立 HTML，包含样式与交互，可直接保存运行</p></div><button id="close-dialog" aria-label="关闭">×</button></div><div class="code-toolbar"><span>HTML / CSS / JavaScript</span><button id="copy-code">复制代码</button><button id="download-code">下载 HTML</button></div><pre><code id="code-text"></code></pre></dialog><button id="floating-top" class="backtop" aria-label="回到顶部"><img src="assets/top.svg" width="27" height="38" alt=""></button><dialog id="spec-dialog" aria-labelledby="spec-dialog-title"><div class="dialog-head"><div><b id="spec-dialog-title">设计规范</b><p>组件尺寸、视觉样式与交互规则</p></div><button id="close-spec-dialog" aria-label="关闭规范">×</button></div><div id="spec-dialog-body"></div></dialog><script src="linked-time.js?v=20261218-gs-palette"></script><script src="components.js?v=20261218-gs-palette"></script><script src="component-code-examples.js?v=20261218-gs-palette"></script><script src="table-cases.js?v=20261218-gs-modal-checks"></script><script src="dropdowns.js?v=20261218-gs-palette"></script><script src="audit-components.js?v=20261218-guoshou-dropdown"></script><script src="messages.js?v=20261118-success-border"></script><script src="modals.js?v=20261218-gs-modal-checks"></script><script src="module-actions.js?v=20261118-actions-clean"></script><script src="title-help.js?v=20261218-gs-palette"></script><script src="view-switch.js?v=20261118-view-single"></script><script src="pagination.js?v=20261123-pagination-r3"></script><script id="multi-choice-module" src="multi-cascade.js?v=20261218-gs-check4"></script><script src="rank-multiselect.js?v=20261218-gs-check4"></script><script src="period-condition.js?v=20261126-period-default-empty"></script><script src="single-date.js?v=20261218-gs-palette"></script><script src="single-input.js?v=20261218-gs-palette"></script><script src="usability.js?v=20261218-gs-help"></script><script src="color-tokens.js?v=20261218-gs-palette"></script><script src="bar-charts.js?v=20261118-bar-variants"></script><script src="line-charts.js?v=20261118-line-trend"></script><script src="state-illustrations.js?v=20261218-gs-art36"></script></body></html>

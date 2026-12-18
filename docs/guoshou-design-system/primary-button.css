@@ -9,9 +9,9 @@ button.gs-primary {
   min-width: 70px;
   height: 30px;
   padding: 4px 20px;
-  border: 1px solid #FFC394;
+  border: 1px solid var(--zc-primary-border,#FFC394);
   border-radius: 99px;
-  background: #FFF4EB;
+  background: var(--zc-primary-bg,#FFF4EB);
   color: var(--zc-primary, #FE7202);
   font: 500 14px/20px "PingFang SC", "Microsoft YaHei", sans-serif;
   letter-spacing: 0;
@@ -19,14 +19,14 @@ button.gs-primary {
   cursor: pointer;
 }
 button.gs-primary:enabled:is(:hover, .hover) {
-  background: #FFF8F3;
-  border-color: #FFC08E80;
+  background: var(--zc-primary-hover-bg,#FFF8F3);
+  border-color: var(--zc-primary-hover-border,#FFC08E80);
   color: var(--zc-primary-hover, #FF8B35);
 }
 button.gs-primary:disabled {
-  background: #F9F6F3;
-  border-color: #EADDD4;
-  color: #D9C4B3;
+  background: var(--zc-primary-disabled-bg,#F9F6F3);
+  border-color: var(--zc-primary-disabled-border,#EADDD4);
+  color: var(--zc-primary-disabled-text,#D9C4B3);
   opacity: 1;
   cursor: not-allowed;
 }

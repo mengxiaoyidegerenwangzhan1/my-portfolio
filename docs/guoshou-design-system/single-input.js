@@ -214,7 +214,7 @@
   else catalog.append(article);
   const rules = [
     ['搜索框','240 × 32 px，圆角 99 px，左右内边距 12 px，纯白底，阴影 0 0 12 px 黑色 8%'],
-    ['输入文字','14 px / 20 px，PingFang SC Regular，常规文字 #292929，占位文字 #999999'],
+    ['输入文字','14 px / 20 px，PingFang SC Regular，常规文字 #333333，占位文字 #999999'],
     ['搜索图标','20 × 20 px，靠右对齐，与文字间隔 4 px。展开时图标加深，选框增加 1 px #EBEBEB 内描边。'],
     ['结果面板','宽 240 px，三行高 146 px，距选框 8 px。圆角 12 px，描边 1 px #EBEBEB，阴影 0 4 px 12 px 黑色 8%。'],
     ['选项','行高 40 px，左右内边距 12 px，移入底色 #F7F8FA。'],

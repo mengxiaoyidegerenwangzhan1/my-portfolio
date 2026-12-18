@@ -213,7 +213,7 @@
   ];
   const spec = rows => '<dl class="component-rule-list">' + rows.map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>').join('') + '</dl>';
   const rangeSpec = spec([
-    ['选框', '294 × 32 px，圆角 20 px。白底，1 px #EBEBEB 描边，左右内距 12 px。日期文字 14 px，颜色 #292929。'],
+    ['选框', '294 × 32 px，圆角 20 px。白底，1 px #EBEBEB 描边，左右内距 12 px。日期文字 14 px，颜色 #333333。'],
     ['图标', '左侧日历为 16 px，默认 #999999，展开 #333333。有值时右侧显示 14 px 清空图标。'],
     ...common,
     GuoshouLinkedTime.rangeRule,
@@ -222,7 +222,7 @@
     ['接入', '设置 data-shortcuts="false" 单独使用区间框。timerangechange 返回 start、end 和 source。']
   ]);
   const singleSpec = spec([
-    ['选框', '160 × 32 px，圆角 20 px。日期文字 14 px，颜色 #292929。左右内距 12 px，右侧日历图标 16 px。'],
+    ['选框', '160 × 32 px，圆角 20 px。日期文字 14 px，颜色 #333333。左右内距 12 px，右侧日历图标 16 px。'],
     ['展开', '默认白底无描边，图标 #999999。展开后显示 1 px #EBEBEB 描边，图标变为 #333333。'],
     ...common,
     ['选择', '选中后按 YYYY-MM-DD 回填并收起。再次打开时定位到选中月份。支持方向键切换日期，点击外部或按 Esc 收起。'],

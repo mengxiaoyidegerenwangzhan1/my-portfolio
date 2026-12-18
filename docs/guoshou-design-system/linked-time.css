@@ -1,4 +1,4 @@
-.linked-time-widget{--lt-primary:#FE7202;--lt-text:#666;--lt-heading:#333;--lt-muted:#999;--lt-line:#FFBF8B;--lt-canvas:#f2f3f5;--lt-range:#f8f8f8;--lt-day-hover:#f2f2f2;--lt-value:#292929;--lt-border:#ebebeb;--lt-day-disabled:#ccc;position:relative;width:100%;min-width:0;color:var(--lt-text);font:400 14px/20px "PingFang SC","Microsoft YaHei",Arial,sans-serif}
+.linked-time-widget{--lt-primary:var(--zc-primary,#FE7202);--lt-text:#666;--lt-heading:var(--zc-heading,#333333);--lt-muted:#999;--lt-line:#FFBF8B;--lt-canvas:#f2f3f5;--lt-range:var(--zc-day-range,#f8f8f8);--lt-day-hover:var(--zc-day-hover,#f2f2f2);--lt-value:var(--zc-heading,#333333);--lt-border:var(--zc-line,#ebebeb);--lt-day-disabled:var(--zc-day-disabled,#ccc);position:relative;width:100%;min-width:0;color:var(--lt-text);font:400 14px/20px "PingFang SC","Microsoft YaHei",Arial,sans-serif}
 .linked-time-widget *{box-sizing:border-box}
 .linked-time-widget button,.linked-time-widget input{font:inherit;color:inherit}
 .linked-time-widget button{cursor:pointer;border:0;background:transparent;padding:0}

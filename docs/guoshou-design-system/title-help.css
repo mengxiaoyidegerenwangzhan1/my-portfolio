@@ -34,7 +34,7 @@
 #visual-panel-components #component-title-help .zc-title-help-example { margin:0; border:0; padding:0; min-width:0; }
 #visual-panel-components #component-title-help .individual-component-heading { margin-bottom:20px; }
 #visual-panel-components #component-title-help .zc-title-help-example:first-child .individual-component-heading { margin-bottom:12px; }
-#visual-panel-components #component-title-help .individual-component-heading h4 { color:#292929; font:500 20px/28px "PingFang SC","Microsoft YaHei",sans-serif; }
+#visual-panel-components #component-title-help .individual-component-heading h4 { color:var(--zc-heading,#333333); font:500 20px/28px "PingFang SC","Microsoft YaHei",sans-serif; }
 .zc-title-help-preview { flex-wrap:wrap; gap:8px 12px; }
 .zc-title-help-preview[data-panel-gap="8"] { column-gap:8px; }
 .zc-title-help-preview .zc-title-help-panel { position:static; max-height:none; max-width:100%; }

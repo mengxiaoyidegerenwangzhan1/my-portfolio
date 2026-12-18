@@ -14,7 +14,7 @@
   const stylesheet = path => '<link rel="stylesheet" href="' + asset(path) + '">';
   const script = path => '<script src="' + asset(path) + '"></script>';
   const sharedStyles = [
-    stylesheet('design-tokens.css'),
+    stylesheet('design-tokens.css?v=20261218-gs-palette'),
     stylesheet('audit-components.css?v=20261218-gs-modal-checks'),
     '<style>*{box-sizing:border-box} body{margin:24px;font:14px/1.6 "PingFang SC",sans-serif} button{font:inherit}</style>',
   ].join('\n');
@@ -66,10 +66,10 @@
         ['事件', 'timerangechange 返回已生效的 start、end 和 source。'],
       ],
       code: standalone(dateOnly ? '日期区间' : '时段快捷选择与日期区间', [
-        stylesheet('linked-time.css?v=20261218-gs-day-state'),
+        stylesheet('linked-time.css?v=20261218-gs-palette'),
         '<div id="date-range" class="linked-time-widget" data-linked-time',
         '  data-inception="2001-12-18" ' + options + '></div>',
-        script('linked-time.js?v=20261218-gs-day-state'),
+        script('linked-time.js?v=20261218-gs-palette'),
         '<script>',
         '  const range = document.querySelector("#date-range");',
         '  range.addEventListener("timerangechange", ({ detail }) => {',

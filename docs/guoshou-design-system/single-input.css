@@ -5,7 +5,7 @@
 .gs-search-demo {
   display:flex; flex-wrap:wrap; align-items:flex-start; gap:27px 72px;
   width:552px; max-width:100%; padding:0; margin:5px 0;
-  font:400 14px/20px "PingFang SC",system-ui,"Microsoft YaHei",sans-serif; color:#292929;
+  font:400 14px/20px "PingFang SC",system-ui,"Microsoft YaHei",sans-serif; color:var(--zc-heading,#333333);
 }
 .gs-search-demo, .gs-search-demo * { box-sizing:border-box }
 .gs-search-demo [hidden] { display:none !important }
@@ -19,7 +19,7 @@
   box-shadow:0 0 12px rgba(0,0,0,.08); cursor:text;
 }
 .gs-search-instance.is-open .gs-search-field, .gs-search-field:focus-within {
-  border:1px solid #ebebeb; padding-inline:11px;
+  border:1px solid var(--zc-line,#ebebeb); padding-inline:11px;
 }
 .gs-search-field input, .gs-search-field button {
   appearance:none; min-width:0; margin:0; padding:0; height:20px;
@@ -37,16 +37,16 @@
 .gs-search-results {
   position:absolute; left:0; top:40px; width:100%; max-height:146px;
   overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
-  background:#fff; border:1px solid #ebebeb; border-radius:12px;
+  background:#fff; border:1px solid var(--zc-line,#ebebeb); border-radius:12px;
   padding:12px 0; box-shadow:0 4px 12px rgba(0,0,0,.08);
 }
 .gs-search-row {
   display:flex; height:40px; width:100%; padding:10px 12px; gap:8px;
-  align-items:center; background:#fff; font:inherit; color:#292929; cursor:pointer;
+  align-items:center; background:#fff; font:inherit; color:var(--zc-heading,#333333); cursor:pointer;
 }
-.gs-search-row.is-current { background:#f7f8fa }
+.gs-search-row.is-current { background:var(--zc-hover,#f7f8fa) }
 .gs-search-name, .gs-search-code { font:inherit; white-space:nowrap; letter-spacing:0 }
 .gs-search-name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis }
 .gs-search-code { flex:none; width:54px; text-align:right; color:#666; font-variant-numeric:tabular-nums }
-.gs-search-row strong { font:inherit; font-weight:500; color:#292929 }
+.gs-search-row strong { font:inherit; font-weight:500; color:var(--zc-heading,#333333) }
 .gs-search-results .gs-search-empty { height:40px; padding:10px 12px; text-align:center; color:#999 }

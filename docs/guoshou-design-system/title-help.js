@@ -80,7 +80,7 @@
   }
 
   async function exportCode(example) {
-    const response = await fetch('title-help.css?v=20261218-gs-help');
+    const response = await fetch('title-help.css?v=20261218-gs-palette');
     if (!response.ok) throw new Error('标题说明样式读取失败');
     const demo = document.createElement('div');
     demo.innerHTML = markup(example, 'title-help-export');

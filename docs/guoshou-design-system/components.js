@@ -836,7 +836,7 @@ async function svgFor(element) {
 }
 
 async function primaryButtonStyles() {
-  const response = await fetch('primary-button.css?v=20261218-guoshou-dropdown');
+  const response = await fetch('primary-button.css?v=20261218-gs-palette');
   if (!response.ok) throw new Error('主按钮样式读取失败');
   return response.text();
 }
@@ -874,7 +874,7 @@ function tabSpec(kind) {
       ['水平间距','左右内距 20 px，选项间距 20 px'],
       ['文字','PingFang SC，16 px，行高 22 px'],
       ['未选中','Regular 400，#666666'],
-      ['选中','Semibold 600，#292929'],
+      ['选中','Semibold 600，#333333'],
       ['指示条','32 × 2 px，#FE7202。距文字下方 8 px，始终在选项下方居中。'],
       ['底部分割线','1 px，#EBEBEB，与指示条底边对齐']
     ],
@@ -884,7 +884,7 @@ function tabSpec(kind) {
       ['水平间距','选项间距 16 px，首项与模块左侧对齐'],
       ['文字','PingFang SC，14 px，行高 20 px'],
       ['未选中','Regular 400，#666666'],
-      ['选中','Medium 500，#292929。无指示条、底色或阴影。'],
+      ['选中','Medium 500，#333333。无指示条、底色或阴影。'],
       ['切换事件','选项变化时触发 moduletabchange，detail.value 对应所选项的 data-module-value。']
     ],
     capsule: [
