@@ -6,7 +6,7 @@
   --dd-shadow:0 0 12px rgba(0,0,0,.08);
   --dd-width:200px; --dd-menu:200px; --dd-height:178px;
 }
-.gs-dd-demo[data-kind="cascade"] { --dd-menu:607px; --dd-height:176px }
+.gs-dd-demo[data-kind="cascade"] { --dd-menu:591px; --dd-height:176px }
 .gs-dd-demo[data-kind="multi"] { --dd-width:240px; --dd-menu:240px; --dd-height:246px }
 .gs-dd-demo *, .gs-dd-demo *::after { box-sizing:border-box }
 .gs-dd-demo [hidden] { display:none !important }
@@ -50,8 +50,9 @@
   padding:8px 0; background:white; border:1px solid #ebebeb; border-radius:12px;
   box-shadow:var(--dd-shadow); overflow:auto; overscroll-behavior:contain;
 }
-.gs-dd-menu.gs-dd-cascade { display:flex; gap:0; padding:7px 8px; width:max-content; min-width:min(200px,100cqi); max-width:min(607px,100cqi) }
+.gs-dd-menu.gs-dd-cascade { display:flex; gap:0; padding:8px 0 6px; width:max-content; min-width:min(200px,100cqi); max-width:min(var(--dd-menu),100cqi) }
 .gs-dd-column { flex:none; height:160px; width:160px; overflow-y:auto; scrollbar-width:thin }
+.gs-dd-column:only-child { flex-grow:1 }
 .gs-dd-column[data-level="1"] { width:144px }
 .gs-dd-column[data-level="2"] { width:147px }
 .gs-dd-column[data-level="3"] { width:135px }
@@ -60,12 +61,10 @@
   display:flex; width:100%; height:32px; gap:8px; padding:0 12px; align-items:center;
   justify-content:space-between; color:#333;
 }
-.gs-dd-cascade .gs-dd-row { color:#666 }
+.gs-dd-cascade .gs-dd-row { color:#666; border-radius:0 }
 .gs-dd-menu .gs-dd-row:is([aria-selected="true"], [aria-checked="true"]) { font-weight:500; color:#292929 }
 .gs-dd-row:hover:enabled, .gs-dd-row:focus-visible, .gs-dd-row.gs-dd-preview,
 .gs-dd-cascade .gs-dd-row[aria-selected="true"] { background:#f9f9f9 }
-.gs-dd-column:first-child .gs-dd-row[aria-selected="true"] { border-radius:16px 0 0 16px }
-.gs-dd-column:last-child .gs-dd-row[aria-selected="true"] { border-radius:0 16px 16px 0 }
 .gs-dd-row:disabled { color:#d5d5d5; cursor:not-allowed; opacity:1 }
 .gs-dd-multi .gs-dd-row { color:#292929; justify-content:flex-start }
 .gs-dd-demo .gs-dd-box {
@@ -92,7 +91,7 @@
 }
 .gs-dd-clear:hover { color:#292929 }
 .gs-dd-clear span:first-child { width:14px; height:14px; display:grid; place-items:center }
-@container dropdown (max-width:853px) {
+@container dropdown (max-width:837px) {
   [data-kind="cascade"] .gs-dd-left { width:100%; display:flex; gap:16px 47px; flex-wrap:wrap }
 }
 @container dropdown (max-width:526px) {

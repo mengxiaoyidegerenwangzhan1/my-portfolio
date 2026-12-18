@@ -1,7 +1,7 @@
 /* 国寿基金研究 · 级联 / 单选 / 多选 */
 const GuoshouDropdowns = (() => {
   const icons = Object.fromEntries(['right','down','branch','disabled','tick','check','dash','clear']
-    .map(name => [name, 'assets/dropdown/' + name + '.svg']));
+    .map(name => [name, 'assets/dropdown/' + name + (name==='tick'?'.png':'.svg')]));
 
   function mount(root, kind, icons) {
     const tree = [
@@ -14,7 +14,10 @@ const GuoshouDropdowns = (() => {
     const types = ['货币型','股票型','债券型','混合型','指数型'];
     const cascade = kind === 'cascade', multi = kind === 'multi';
     const title = multi ? '类型' : '基准';
-    const icon = name => '<img src="' + icons[name] + '" alt="" draggable="false">';
+    const icon = name => {
+      const size = name === 'tick' ? ' width="14" height="14"' : '';
+      return '<img src="' + icons[name] + '"' + size + ' alt="" draggable="false">';
+    };
     const box = checked => '<span class="gs-dd-box">' + (checked ? icon('check') : '') + '</span>';
     const instance = (mode) => `<div class="gs-dd-instance gs-dd-${mode}" data-mode="${mode}">
       <div class="gs-dd-field"><span class="gs-dd-label">${title}</span><span class="gs-dd-contents"></span>
@@ -268,14 +271,15 @@ const GuoshouDropdowns = (() => {
   }
 
   const specs = {
-    cascade: ['级联下拉','200 × 32 px','607 × 176 px',[
+    cascade: ['级联下拉','200 × 32 px','591 × 176 px',[
       ['四列宽度','160 / 144 / 147 / 135 px，分隔线 1 px，#EAEAEA'],
-      ['选中路径','底色 #F9F9F9，文字 #292929 Medium，末级对勾 #FE7202'],
+      ['选项背景','面板左右内边距为 0，行内左右各留 12 px。移入和选中时使用直角浅灰底 #F9F9F9，铺满整列。'],
+      ['选中路径','文字 #292929 Medium，末级右侧使用 14 × 14 px 橙色对勾（2 倍 PNG）。'],
       ['未选 / 禁用','文字 #666666 / #D5D5D5']
     ], '点击父级查看子项，选中末级后回填名称。移入选框可查看完整路径，重新展开时恢复已选路径。'],
     single: ['单选下拉','200 × 32 px','200 × 178 px',[
       ['普通 / 移入','文字 #333333，移入底色 #F9F9F9'],
-      ['选中','文字 #292929 Medium，右侧 12 × 12 px 对勾 #FE7202']
+      ['选中','文字 #292929 Medium，右侧使用 14 × 14 px 橙色对勾（2 倍 PNG）']
     ], '选择一项后收起菜单并回填，重新展开时显示已选项。'],
     multi: ['多选下拉','240 × 32 px','240 × 246 px',[
       ['复选框','14 × 14 px，圆角 4 px，默认描边 #C4C4C4'],
@@ -292,7 +296,9 @@ const GuoshouDropdowns = (() => {
     await Promise.all(Object.entries(icons).map(async ([key,path])=>{
       const icon = await fetch(path);
       if (!icon.ok) throw Error('下拉图标读取失败');
-      inline[key] = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(await icon.text())));
+      const mime = path.endsWith('.png') ? 'image/png' : 'image/svg+xml';
+      const bytes = new Uint8Array(await icon.arrayBuffer());
+      inline[key] = 'data:' + mime + ';base64,' + btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
     }));
     return `<!doctype html>
 <html lang="zh-CN">
