@@ -28,6 +28,7 @@
     'component-tabs': '页签 标签页 tabs',
     'component-select': '选择框 选择器 下拉菜单 dropdown select',
     'component-table': '表格 table',
+    'component-single-date': '日期选择器 单日期选择器 区间日期选择器 日期区间 日历 calendar date picker date range',
     'component-time-range': '日期范围 日期选择 日期范围选择器 快捷时段 快捷时间选择器 日历 calendar date range',
     'component-modal': '对话框 modal dialog',
     'component-pagination': '分页器 pagination'
@@ -123,6 +124,7 @@
       return;
     }
     if (id === 'component-date' || id === 'component-quick') id = 'component-time-range';
+    if (id === 'component-single-date--单日期选择器') id = 'component-single-date--单日期选框';
     const entry = entries.get(id);
     if (!entry) return;
     const {element, group, heading} = entry;

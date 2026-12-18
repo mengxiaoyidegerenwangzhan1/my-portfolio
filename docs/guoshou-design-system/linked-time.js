@@ -11,7 +11,7 @@
     ['手动修改日期', '可在快捷区间基础上单独修改任一端，保留另一端；有效的新范围生效后清除快捷项高亮，更多恢复原名称。'],
     ['选择起止日期', '点击字段切换单日历，首次选好开始日期后自动进入结束日期选择；开始不能晚于结束，结束不能早于开始。'],
     ['打开日历或尚未选完', '保留上一次生效的结果及快捷项选中态。'],
-    ['清空日期', '有日期时，移入日期框或获得焦点后显示右侧清空按钮，提示“清空日期”；组合组件清空后自动恢复配置的默认时段，并将默认起止日期回填到日期框。手动删空两端日期时执行相同规则；单独使用日期框时保持为空。']
+    ['清空日期', '有日期时，右侧常显清空按钮，移入提示“清空日期”；组合组件清空后自动恢复配置的默认时段，并将默认起止日期回填到日期框。手动删空两端日期时执行相同规则；单独使用日期框时保持为空。']
   ];
   const specHtml = '<h3>尺寸与样式</h3><table><thead><tr><th>规范项</th><th>值 / 说明</th></tr></thead><tbody>' + [
     ['默认范围', '组合组件默认选中成立以来；可用data-default-shortcut指定其他默认项；data-shortcuts="false"时仅显示日期框，初始为空'],
@@ -20,17 +20,17 @@
     ['更多面板', '宽271px，内边距上下16px、左右12px，圆角8px，描边#FFBF8B'],
     ['经理任期浮层', '与主面板内容区等宽，距入口下方6px，圆角8px，描边#FFBF8B；悬停底色铺满整行，左右无外间距；选中经理显示勾选和主色文字'],
     ['经理任期展开态', '入口无填充，主色文字；入口、经理浮层与更多面板的描边统一#FFBF8B'],
-    ['日期输入框', '294 × 32px，圆角20px，日历图标默认#666，移入或展开使用#FE7202'],
-    ['日期框描边', '默认无描边；移入、聚焦或展开日历时显示1px #FFBF8B描边'],
-    ['单日历', '314 × 324px，内边距16px，日期单元格40 × 32px，行间距6px；打开时定位当前字段对应月份'],
-    ['当前字段', '开始或结束字段使用主色强调；首次开始选定后自动切换结束字段，已有完整范围时可单独修改任一端，另一端保留'],
+    ['日期输入框', '294 × 32 px，圆角 20 px。两端日期为 #292929，日历图标默认 #999999，移入或展开变为 #333333'],
+    ['日期框描边', '白底，1 px #EBEBEB 描边，阴影 0 0 12px rgba(0,0,0,.08)'],
+    ['单日历', '297 × 324 px，圆角 12 px，距选框 8 px。周日为首列，固定六周，行高 32 px，行间距 6 px'],
+    ['当前字段', '点击起止字段定位对应月份。首次选好开始日期后自动切换到结束日期，已有完整范围时可单独修改任一端'],
     ['日期边界', '结束日历禁用开始日期之前的日期；开始日历禁用结束日期之后的日期，允许起止同一天；月份和年份导航遵循相同边界'],
     ['日历导航', '双箭头位于外侧，切换年份；单箭头位于内侧，切换月份；不可切换时禁用并使用#CBCBCB'],
     ['年份快切', '目标年份仍有可选日期时允许切换；原月份超出范围时定位至该年的边界月份，整年无可选日期时禁用'],
-    ['选中区间', '起止数字使用24px圆形主色底；浅橙区间端点圆弧半径16px，上下及外侧与主色圆均间隔4px'],
-    ['日单元格', '40 × 32px，数字区域24 × 24px，14px / 20px；普通#666，悬停仅数字变为#FE7202，今日使用Medium，禁用#CCC'],
-    ['日状态', '普通、悬停、今日、禁用、区间内、区间内今日、起点、终点；区间底色#FFF4EB，起止数字为白色Regular'],
-    ['字体与配色', '苹方14px，经理任期明细12px；选中背景#F2F3F5，区间底色#FFF4EB'],
+    ['选中区间', '区间浅灰底 #F9F9F9，两端圆弧半径 16 px。起止日使用 24 px 白色圆底、#292929 中等字重'],
+    ['日单元格', '七列等宽，数字区域 24 × 24 px，字号 14 px。平日 #666666，移入数字 #FE7202，今天使用中等字重，禁用 #CBCBCB'],
+    ['日状态', '起止日期可以相同。切换到其他月份时，区间底色按实际日期延续，相邻月份的补位日期不可选'],
+    ['字体与配色', '苹方 14 px，年月 16 px Medium，经理任期明细 12 px。快捷项选中底色 #F2F3F5'],
     ['演示数据', '成立日2001-12-18；孙悦萌2025-08-25至今；姜华2024-06-07至2025-08-25。共同任期使用演示重叠范围。']
   ].map(row => '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td></tr>').join('') +
     '</tbody></table><h3>联动规则</h3><ol>' + rules.map(row => '<li>' + row[0] + '，' + row[1] + '</li>').join('') + '</ol>';
@@ -96,7 +96,7 @@
         '<input class="lt-input" data-lt-input="start" aria-label="开始日期" placeholder="开始日期" inputmode="numeric" maxlength="10" autocomplete="off">' +
         '<span class="lt-to">至</span><input class="lt-input" data-lt-input="end" aria-label="结束日期" placeholder="结束日期" inputmode="numeric" maxlength="10" autocomplete="off">' +
         '<button type="button" class="lt-clear" data-lt-clear aria-label="清空日期" title="清空日期">' + icon('clear') + '</button></div>' +
-        '<div class="lt-calendar" data-lt-calendar aria-label="开始日期选择面板" hidden></div></div></div>' +
+        '<div class="lt-calendar" role="group" data-lt-calendar aria-label="开始日期选择面板" hidden></div></div></div>' +
         '<p class="lt-error" data-lt-error role="alert" hidden></p>';
       const get = selector => host.querySelector(selector);
       const getAll = selector => host.querySelectorAll(selector);
@@ -265,7 +265,7 @@
           const arrow = (kind,amount,aria) => '<button type="button" class="lt-nav" data-lt-nav="' + amount + '" data-lt-side="' + side + '" aria-label="' + fieldName + aria + '" ' + (monthAvailable(navigationMonth(month,amount))?'':'disabled') + '>' + icon(kind) + '</button>';
           const view = state.views[side];
           const header = '<div class="lt-month-head">' + arrow('prev-year',-12,'上一年') + arrow('prev-month',-1,'上个月') +
-            '<div class="lt-year-month"><button type="button" data-lt-view="year" data-lt-side="'+side+'" aria-label="'+fieldName+'选择年份" class="'+(view==='year'?'is-active':'')+'">'+year+'</button>' +
+            '<div class="lt-year-month" aria-live="polite"><button type="button" data-lt-view="year" data-lt-side="'+side+'" aria-label="'+fieldName+'选择年份" class="'+(view==='year'?'is-active':'')+'">'+year+'年</button>' +
             '<button type="button" data-lt-view="month" data-lt-side="'+side+'" aria-label="'+fieldName+'选择月份" class="'+(view==='month'?'is-active':'')+'">'+(mon+1)+'月</button></div>' +
             arrow('next-month',1,'下个月') + arrow('next-year',12,'下一年') + '</div>';
           let body = '';
@@ -408,7 +408,11 @@
       });
       host.addEventListener('keydown',event => {
         if (event.key==='Escape') {event.preventDefault();closePanels();}
-        if (event.key==='ArrowDown' && event.target.dataset.ltInput) {event.preventDefault();openCalendar(event.target.dataset.ltInput);get('[data-lt-nav]')?.focus();}
+        if (event.key==='ArrowDown' && event.target.dataset.ltInput) {
+          event.preventDefault();
+          openCalendar(event.target.dataset.ltInput);
+          (get('[data-lt-day].is-endpoint:enabled') || get('[data-lt-day]:enabled'))?.focus();
+        }
         if (event.key==='Enter' && event.target.dataset.ltInput) {
           event.preventDefault();
           if (!state.draft.start && !state.draft.end) resetDates();
@@ -418,12 +422,13 @@
       host.linkedTimeApi={getState:()=>JSON.parse(JSON.stringify(state)),select:selectOption,clear:()=>get('[data-lt-clear]').click(),close:closePanels};
       renderMore();renderFields();syncCommittedState();
       if (!restored && hasShortcuts && !selectOption(defaultShortcut)) selectOption(firstShortcut.key);
+      if (options.expandEnd) openCalendar('end');
     });
     if (!document.linkedTimeOutsideListening) {
       document.linkedTimeOutsideListening = true;
       const closeOutside = event => {
         document.querySelectorAll('[data-linked-time]').forEach(host => {
-          if (!host.contains(event.target)) host.linkedTimeApi?.close();
+          if (!host.contains(event.target) && !host.hasAttribute('data-date-preview')) host.linkedTimeApi?.close();
         });
       };
       document.addEventListener('pointerdown',closeOutside);
@@ -431,18 +436,29 @@
     }
   }
 
+  async function dateStyles(single = false) {
+    const sheets = single ? ['linked-time.css','single-date.css'] : ['linked-time.css'];
+    const css = (await Promise.all(sheets.map(async path => {
+      const url = document.querySelector('link[href^="' + path + '"]')?.href || path;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('日期组件样式读取失败');
+      return response.text();
+    }))).join('\n');
+    const icons = [...new Set(Array.from(css.matchAll(/assets\/time\/[\w-]+\.svg/g),m=>m[0]))];
+    const data = await Promise.all(icons.map(async path => {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error('日历图标读取失败');
+      return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(await response.text())));
+    }));
+    return icons.reduce((result,path,index) => result.replaceAll(path,data[index]), css);
+  }
+
   async function exportCode(html) {
-    let css = await (await fetch('linked-time.css?v=20261118-date-border')).text();
-    const assets = [...new Set(Array.from(css.matchAll(/assets\/time\/[\w-]+\.svg/g),match=>match[0]))];
-    for (const asset of assets) {
-      const response=await fetch(asset);
-      if (!response.ok) throw new Error('Missing component asset');
-      const svg=await response.text();
-      css=css.replaceAll(asset,'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svg))));
-    }
+    const css = await dateStyles();
     const holder=document.createElement('div');
     holder.innerHTML=html || markup();
     const current=holder.querySelector('[data-linked-time]');
+    const exportTitle = current?.dataset.shortcuts === 'false' ? '区间日期选框' : title;
     let example=markup();
     if (current) {
       const saved=document.createElement('div');
@@ -453,7 +469,7 @@
       });
       example=saved.outerHTML;
     }
-    return '<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{margin:32px;background:#fff}'+css+'</style>'+example+'<script>('+runtime.toString()+')();<\/script></html>';
+    return '<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+exportTitle+'</title><style>body{margin:32px;background:#fff}'+css+'</style>'+example+'<script>('+runtime.toString()+')();<\/script></html>';
   }
-  window.GuoshouLinkedTime={markup,mount:runtime,runtime,exportCode,specHtml,title,rules};
+  window.GuoshouLinkedTime={markup,mount:runtime,runtime,exportCode,dateStyles,specHtml,title,rules};
 })();

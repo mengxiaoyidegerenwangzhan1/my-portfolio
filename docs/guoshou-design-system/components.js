@@ -452,7 +452,7 @@ function runtime(root = document) {
 runtime();
 async function svgFor(element) {
   await document.fonts.ready;
-  element = element.querySelector('.lt-controls') || element;
+  if (!element.matches('.zsd-demo')) element = element.querySelector('.lt-controls') || element;
   let bounds = element.getBoundingClientRect();
   for (const child of element.querySelectorAll('*')) {
     const rectangle = child.getBoundingClientRect();
@@ -610,7 +610,9 @@ async function svgFor(element) {
       const maskSize = (style.maskSize || style.webkitMaskSize).split(' ').map(parseFloat);
       const iconWidth = Number.isFinite(maskSize[0]) ? maskSize[0] : rectangle.width;
       const iconHeight = Number.isFinite(maskSize[1]) ? maskSize[1] : rectangle.height;
-      parts.push(vectorMarkup(source,x+(rectangle.width-iconWidth)/2,y+(rectangle.height-iconHeight)/2,iconWidth,iconHeight,style.color,angle));
+      const flipDateArrow = node.matches('.lt-icon-next-month,.lt-icon-next-year');
+      const vector = vectorMarkup(source,x+(rectangle.width-iconWidth)/2,y+(rectangle.height-iconHeight)/2,iconWidth,iconHeight,style.color,flipDateArrow ? 0 : angle);
+      parts.push(flipDateArrow ? '<g transform="translate(' + (2*x+rectangle.width) + ' 0) scale(-1 1)">' + vector + '</g>' : vector);
       return;
     }
     if (node.tagName === 'IMG') {
@@ -654,6 +656,9 @@ async function svgFor(element) {
       } else {
         parts.push('<rect x="' + (x + border / 2) + '" y="' + (y + border / 2) + '" width="' + Math.max(0, rectangle.width - border) + '" height="' + Math.max(0, rectangle.height - border) + '" rx="' + Math.min(parseFloat(style.borderTopLeftRadius) || 0, rectangle.height / 2) + '" fill="' + (background === 'rgba(0, 0, 0, 0)' ? 'none' : background) + '" stroke="' + (border ? style.borderTopColor : 'none') + '" stroke-width="' + border + '"/>');
       }
+    }
+    if (node.classList.contains('lt-week')) {
+      parts.push('<rect x="'+x+'" y="'+(y+rectangle.height-1)+'" width="'+rectangle.width+'" height="1" fill="'+style.borderBottomColor+'"/>');
     }
     if (node.classList.contains('fund-tabs-demo')) {
       parts.push('<rect x="'+x+'" y="'+(y+rectangle.height-1)+'" width="'+rectangle.width+'" height="1" fill="#d9d9d9"/>');

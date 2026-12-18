@@ -58,18 +58,18 @@
   }
 
   function dateExample(dateOnly) {
-    const options = dateOnly ? 'data-shortcuts="false"' : 'data-default-shortcut="inception"';
+    const options = dateOnly ? 'data-shortcuts="false" data-lt-state="committed" data-lt-start="2025-12-18" data-lt-end="2026-12-18"' : 'data-default-shortcut="inception"';
     return {
       notes: [
-        ['默认值', dateOnly ? '仅显示日期区间，开始和结束日期默认为空。' : '组合组件默认选中「成立以来」。仅需日期区间时设 data-shortcuts="false"。'],
+        ['默认值', dateOnly ? '示例回填 2025-12-18 至 2026-12-18。移除 data-lt-state、data-lt-start 和 data-lt-end 即可默认留空。' : '组合组件默认选中「成立以来」。仅需日期区间时设 data-shortcuts="false"。'],
         ['配置', 'data-min、data-max 限制可选日期，格式为 YYYY-MM-DD。'],
         ['事件', 'timerangechange 返回已生效的 start、end 和 source。'],
       ],
       code: standalone(dateOnly ? '日期区间' : '时段快捷选择与日期区间', [
-        stylesheet('linked-time.css'),
+        stylesheet('linked-time.css?v=20261218-guoshou-date'),
         '<div id="date-range" class="linked-time-widget" data-linked-time',
         '  data-inception="2001-12-18" ' + options + '></div>',
-        script('linked-time.js'),
+        script('linked-time.js?v=20261218-guoshou-date'),
         '<script>',
         '  const range = document.querySelector("#date-range");',
         '  range.addEventListener("timerangechange", ({ detail }) => {',
