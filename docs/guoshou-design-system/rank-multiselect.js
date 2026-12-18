@@ -1,7 +1,7 @@
 (function installRankMultiselect() {
   const host = document.querySelector('#visual-panel-components .select-control-demo');
   const name = '多选下拉 · 排名';
-  const stylesheet = 'rank-multiselect.css?v=20261218-gs-type';
+  const stylesheet = document.querySelector('link[href^="rank-multiselect.css"]').href;
   const presets = ['1–10名', '11–20名', '21–50名', '51–100名', '101名以上'];
   const bound = (name, label) => `<label class="zr-bound">
     <input type="number" name="${name}" min="1" step="1" placeholder="第" aria-label="${label}" aria-describedby="zr-range-error">
@@ -56,7 +56,7 @@
       clear.disabled = picked.length === 0;
       values.innerHTML = picked.length ? picked.map(([key, label]) => `<span class="zr-chip"><span>${label}</span>
         <button type="button" class="zr-remove" data-zr-remove="${key}" aria-label="移除${label}">
-          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M3.2 3.2 8.8 8.8M8.8 3.2 3.2 8.8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9.53516" y="1.50195" width="1" height="11.3608" rx="0.5" transform="rotate(45 9.53516 1.50195)" fill="currentColor"/><rect x="10.499" y="9.53516" width="1" height="11.3608" rx="0.5" transform="rotate(135 10.499 9.53516)" fill="currentColor"/></svg>
         </button></span>`).join('') + '<span class="zr-count" hidden></span>' : '<span class="zr-placeholder">不限</span>';
       fitValues();
     }
@@ -175,7 +175,7 @@
           <button type="submit" hidden>确定</button>
         </form>
       </div>
-      <div class="zr-menu-footer"><button type="button" class="zr-clear" aria-label="清空排名" data-component-bitmap disabled></button></div>
+      <div class="zr-menu-footer"><button type="button" class="zr-clear" aria-label="清空排名" disabled>${GuoshouDropdowns.clearContent}</button></div>
     </div>
   </div>`;
   host.append(sample);
@@ -188,9 +188,10 @@
     <div><dt>菜单</dt><dd>与触发器同宽，间距 6px，圆角 8px，选项行高 32px</dd></div>
     <div><dt>多选框</dt><dd>14 × 14px，圆角 4px。未选为白底，禁用为 #EBEBEB 灰底，描边均为 #C4C4C4。选中和半选用 #FFF4EB 底、#FFC394 描边，勾和横线用 #FE7202。</dd></div>
     <div><dt>多选</dt><dd>勾选后保留菜单。触发器尽量展示完整标签，剩余项用 +N</dd></div>
+    <div><dt>已选项关闭</dt><dd>12 × 12 px，默认 #C8C8C8，鼠标移入图标时为 #B4B4B4，移出恢复。</dd></div>
     <div><dt>自定义名次</dt><dd>填写正整数，允许只填一端。勾选自定义或按 Enter 应用</dd></div>
     <div><dt>占位文字</dt><dd>空值显示「第」，输入后隐藏，右侧单位「名」保留</dd></div>
-    <div><dt>底部清空</dt><dd>未选时置灰。点击后重置预设和自定义，恢复「不限」并保持展开</dd></div>
+    <div><dt>底部清空</dt><dd>图标 14 × 14 px，间距 4 px，文字 12 px Medium。默认 #666666，移入时图标与文字同步变为 #FF8B35。未选时置灰。点击后重置预设和自定义，恢复「不限」并保持展开</dd></div>
   </dl>`;
   async function exportCode() {
     const response = await fetch(stylesheet);

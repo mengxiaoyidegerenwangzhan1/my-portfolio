@@ -7,7 +7,7 @@
   --dd-width:200px; --dd-menu:200px; --dd-height:178px;
 }
 .gs-dd-demo[data-kind="cascade"] { --dd-menu:591px; --dd-height:176px }
-.gs-dd-demo[data-kind="multi"] { --dd-width:240px; --dd-menu:240px; --dd-height:246px }
+.gs-dd-demo[data-kind="multi"] { --dd-width:272px; --dd-menu:272px; --dd-height:246px }
 .gs-dd-demo *, .gs-dd-demo *::after { box-sizing:border-box }
 .gs-dd-demo [hidden] { display:none !important }
 .gs-dd-demo button, .gs-dd-demo input {
@@ -38,13 +38,16 @@
 .gs-dd-label, .gs-dd-empty { color:#999 }
 .gs-dd-contents { display:flex; min-width:0; align-items:center; flex:1; gap:10px }
 .gs-dd-text { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-.gs-dd-chip { display:inline-flex; align-items:center; gap:2px; min-width:0 }
-.gs-dd-chip:last-child { flex:none; max-width:100% }
+.gs-dd-chip { display:inline-flex; align-items:center; flex:none; gap:2px; white-space:nowrap }
+.gs-dd-chip .gs-dd-text { flex:none; overflow:visible; text-overflow:clip }
+.gs-dd-label,.gs-dd-arrow { flex:none }
+.gs-dd-arrow { width:12px; height:12px }
 .gs-dd-chip button {
-  flex:none; position:relative; z-index:1; height:16px; width:12px;
-  display:grid; place-items:center; grid-template-rows:100%; font:300 17px/normal Arial,sans-serif; text-align:center; color:#c8c8c8;
+  flex:none; position:relative; z-index:1; height:16px; width:12px; min-width:0; padding:0;
+  display:grid; place-items:center; grid-template-rows:100%; color:#C8C8C8;
 }
-.gs-dd-chip button:hover { color:#666 }
+.gs-dd-chip button svg { display:block }
+.gs-dd-chip button:hover, .gs-dd-chip button:focus-visible { color:#B4B4B4 }
 .gs-dd-menu {
   position:absolute; left:0; top:40px; width:var(--dd-menu); max-width:100cqi;
   padding:8px 0; background:white; border:1px solid var(--zc-line,#ebebeb); border-radius:12px;
@@ -86,20 +89,18 @@
 .gs-dd-range-error { padding:0 12px 6px; font-size:12px; color:#ba3243 }
 .gs-dd-rule { height:1px; background:var(--zc-line,#ebebeb) }
 .gs-dd-menu .gs-dd-clear {
-  height:25px; display:flex; gap:4px; padding:8px 12px 0; align-items:center; margin-left:auto;
-  color:#666; font-size:12px; font-weight:500;
+  width:42px; height:17px; display:flex; align-items:center; gap:4px; margin:8px 12px 0 auto;
+  color:#666666; font:500 12px/normal "PingFang SC","Microsoft YaHei",sans-serif;
 }
-.gs-dd-clear:hover { color:var(--zc-heading,#333333) }
-.gs-dd-clear span:first-child { width:14px; height:14px; display:grid; place-items:center }
-@container dropdown (max-width:837px) {
-  [data-kind="cascade"] .gs-dd-left { width:100%; display:flex; gap:16px 47px; flex-wrap:wrap }
-}
-@container dropdown (max-width:526px) {
+.gs-dd-menu .gs-dd-clear:is(:hover,:focus-visible) { color:var(--zc-primary-hover,#FF8B35) }
+.gs-dd-clear svg { display:block; flex:none }
+.gs-dd-demo:not([data-kind="multi"]) .gs-dd-right:not(:has(.gs-dd-toggle[aria-expanded="true"])) { min-height:32px }
+@container dropdown (max-width:590px) {
   .gs-dd-strip { row-gap:24px }
   .gs-dd-left, [data-kind="multi"] .gs-dd-left { gap:16px }
 }
 
-#visual-panel-components #component-select .individual-component:has(.gs-dd-demo) .individual-component-heading h4 {
+#visual-panel-components #component-select .individual-component:has(.gs-dd-demo,.zcm-cascader) .individual-component-heading h4 {
   font-size:16px; font-weight:600; line-height:normal; letter-spacing:0; color:#333;
 }
 #visual-panel-components #component-select .component-demo-surface { min-width:0; overflow:visible }

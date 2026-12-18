@@ -12,41 +12,25 @@
 .zsd-value[data-empty] {color:var(--lt-muted)}
 .zc-single-date .zsd-calendar {left:0;right:auto}
 
-/* 规范站对照示例。下拉示例占据实际版面，普通实例仍为浮层。 */
+/* 规范站示例展开时占据实际版面，普通实例仍为浮层。 */
 #visual-panel-components #component-single-date .individual-component-heading h4 {
   color:var(--zc-heading,#333);font-size:16px;line-height:normal;letter-spacing:0;font-weight:600;
 }
 #visual-panel-components #component-single-date .individual-component-heading {margin-bottom:6px}
 .zsd-demo {
-  display:flex;
-  align-items:flex-start;
-  flex-wrap:wrap;
-  gap:24px 43px;
+  width:297px;
   max-width:100%;
-  width:fit-content;
+  margin-right:auto;
+  text-align:left;
 }
-.zsd-demo--single {column-gap:39px}
-.zsd-example {flex:none;min-width:0;max-width:100%}
-.zsd-example:first-child {width:294px}
-.zsd-demo--single .zsd-example:first-child {width:160px}
-.zsd-example:last-child {width:297px}
-.zsd-example-label {
-  display:block;
-  margin-bottom:8px;
-  color:var(--zc-muted,#999);
-  font:400 14px/normal "PingFang SC","Microsoft YaHei",sans-serif; letter-spacing:0;
-}
-.zsd-example .lt-calendar {left:0;right:auto}
-.zsd-example:last-child .lt-calendar {position:relative;top:auto;margin-top:8px;z-index:auto}
-.zsd-example:last-child .lt-date-wrap {width:297px}
-.zsd-example:last-child .zc-single-date {width:297px}
-.zsd-example:last-child .zsd-trigger {width:160px;max-width:100%}
-.zsd-demo--single:has(.zsd-example:first-child .zsd-trigger[aria-expanded="true"]) .zsd-example:last-child .zsd-calendar {visibility:hidden}
-#component-single-date:has(.zsd-example:first-child .lt-calendar:not([hidden])) {position:relative;z-index:21}
-@media (max-width:700px) {
-  .zsd-demo {width:100%;row-gap:20px}
-  .zsd-example .lt-calendar {position:relative;top:auto;width:min(297px,100%);margin-top:8px}
-  .zsd-demo .zsd-example:first-child,.zsd-demo .zc-single-date,.zsd-demo .lt-date-wrap {width:297px}
-  .zsd-demo .zsd-trigger {width:160px;max-width:100%}
-  .zsd-demo--single:has(.zsd-example:first-child .zsd-trigger[aria-expanded="true"]) .zsd-example:last-child .zsd-calendar {visibility:visible}
+.zsd-demo .lt-controls, .zsd-demo .lt-date-wrap, .zsd-demo .zc-single-date {width:100%}
+.zsd-demo .zsd-trigger {width:160px;max-width:100%}
+.zsd-demo .lt-calendar {
+  position:relative;
+  top:auto;
+  left:0;
+  right:auto;
+  z-index:auto;
+  margin-top:8px;
+  width:min(297px,100%);
 }

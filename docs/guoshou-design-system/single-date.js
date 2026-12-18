@@ -156,12 +156,10 @@
   article.innerHTML = '<div class="original-spec-heading"><h3>日期组件</h3></div>';
   timeRange.after(article);
 
-  function sample(kind, makePicker) {
+  function sample(kind, markup) {
     const demo = document.createElement('div');
     demo.className = 'individual-component-sample';
-    demo.innerHTML = '<div class="zsd-demo zsd-demo--' + kind + '">' + ['默认','下拉'].map((label, index) =>
-      '<div class="zsd-example"><span class="zsd-example-label">' + label + '</span>' + makePicker(Boolean(index)) + '</div>'
-    ).join('') + '</div>';
+    demo.innerHTML = '<div class="zsd-demo zsd-demo--' + kind + '">' + markup + '</div>';
     article.append(demo);
     return demo;
   }
@@ -181,21 +179,18 @@
     picker.addEventListener('focusin', activate, {once:true});
   }
 
-  const range = sample('range', expanded =>
+  const range = sample('range',
     '<div class="linked-time-widget" data-linked-time data-shortcuts="false" data-lt-state="committed"'
-      + ' data-lt-start="2025-12-18" data-lt-end="2026-12-18"' + (expanded ? ' data-date-preview' : '') + '></div>'
+      + ' data-lt-start="2025-12-18" data-lt-end="2026-12-18" data-date-preview></div>'
   );
-  const single = sample('single', expanded => pickerMarkup(expanded ? 'zsd-selected-panel' : 'zsd-default-panel', {value:'2026-12-18', expanded}));
-  GuoshouLinkedTime.mount(range, host => ({expandEnd:host.hasAttribute('data-date-preview')}));
+  const single = sample('single', pickerMarkup('zsd-selected-panel', {value:'2026-12-18', expanded:true}));
+  GuoshouLinkedTime.mount(range, () => ({expandEnd:true}));
   mountSingleDates(single);
   preview(range);
   preview(single);
 
-  // 同一组件的两个示例均可交互，导出时采用最后一次生效的选择。
-  let currentRange = range.querySelector('[data-linked-time]');
-  let currentSingle = single.querySelector('input[name="date"]');
-  range.addEventListener('timerangechange', event => { currentRange = event.target; });
-  single.addEventListener('change', event => { currentSingle = event.target; });
+  const currentRange = range.querySelector('[data-linked-time]');
+  const currentSingle = single.querySelector('input[name="date"]');
 
   async function exportSingle() {
     const css = await GuoshouLinkedTime.dateStyles(true);

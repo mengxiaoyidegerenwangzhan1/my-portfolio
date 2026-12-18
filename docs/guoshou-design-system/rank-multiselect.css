@@ -84,12 +84,12 @@
   border: 0;
   border-radius: 3px;
   background: transparent;
-  color: #ccc;
+  color: #C8C8C8;
   cursor: pointer;
 }
 
 .zr-remove svg { display: block; }
-.zr-remove:hover { background: #FFF0E5; color: var(--zr-accent); }
+.zr-remove:hover, .zr-remove:focus-visible { color: #B4B4B4; }
 .zr-multiselect .zr-remove:focus-visible { outline-offset: -2px; }
 
 .zr-chevron {
@@ -181,24 +181,25 @@
   display: flex;
   flex: none;
   justify-content: flex-end;
-  padding: 4px 12px;
+  padding: 9px 12px;
   border-top: 1px solid var(--zr-line);
 }
-
-.zr-clear {
+.zr-multiselect .zr-clear {
   width: 42px;
-  height: 27px;
+  height: 17px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   padding: 0;
+  margin: 0;
   border: 0;
-  border-radius: 4px;
-  background: url("assets/rank-multiselect/filter-clear.png") center / contain no-repeat;
+  background: transparent;
+  color: #666666;
+  font: 500 12px/normal "PingFang SC","Microsoft YaHei",sans-serif;
+  white-space: nowrap;
   cursor: pointer;
 }
-
-.zr-clear:enabled:is(:hover, :focus-visible) {
-  background: var(--zr-accent);
-  mask: url("assets/rank-multiselect/filter-clear.png") center / contain no-repeat;
-}
-
+.zr-clear svg { display: block; flex: none; }
+.zr-clear:enabled:is(:hover, :focus-visible) { color: var(--zc-primary-hover, #FF8B35); }
 .zr-clear:disabled { opacity: .45; cursor: default; }
 .zr-multiselect [hidden] { display: none; }
