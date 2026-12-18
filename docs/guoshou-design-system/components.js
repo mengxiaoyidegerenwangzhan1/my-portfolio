@@ -777,8 +777,8 @@ async function svgFor(element) {
         const path = 'M'+(left?x+r:x)+' '+y+'H'+(right?end-r:end)
           +(right?'a'+r+' '+r+' 0 0 1 0 '+rectangle.height:'V'+bottom)+'H'+(left?x+r:x)
           +(left?'a'+r+' '+r+' 0 0 1 0 -'+rectangle.height:'V'+y)+'Z';
-        const alpha = [23,15,8][Array.from(node.parentElement.children).indexOf(node)] || 8;
-        parts.push('<path d="'+path+'" fill="#000000" fill-opacity="'+(alpha/255)+'"/>');
+        const alpha = style.getPropertyValue('--gs-tag-alpha').trim();
+        parts.push('<path d="'+path+'" fill="#000000" fill-opacity="'+alpha+'"/>');
       } else if (dropdown && node.matches('.gs-dd-column .gs-dd-row[aria-selected="true"]')) {
         const left = parseFloat(style.borderTopLeftRadius) || 0;
         const right = parseFloat(style.borderTopRightRadius) || 0;

@@ -30,12 +30,17 @@
 }
 .gs-tag-chain > span, .gs-tag--small {
   height:22px;
-  padding:3px 8px;
+  padding:3px 12px;
   font-size:12px;
 }
-.gs-tag-chain > span { border-radius:0; background:#00000008 }
-.gs-tag-chain > span:first-child { background:#00000017; border-radius:99px 0 0 99px }
-.gs-tag-chain > span:nth-child(2) { background:#0000000F }
+.gs-tag--small { padding-inline:8px }
+.gs-tag-chain > span {
+  --gs-tag-alpha:0.04;
+  border-radius:0;
+  background:rgba(0,0,0,var(--gs-tag-alpha));
+}
+.gs-tag-chain > span:first-child { --gs-tag-alpha:0.08; border-radius:99px 0 0 99px }
+.gs-tag-chain > span:nth-child(2) { --gs-tag-alpha:0.06 }
 .gs-tag-chain > span:last-child { border-top-right-radius:99px; border-bottom-right-radius:99px }
 .gs-tag--primary { background:#FFF4EB; color:#FE7202 }
 .gs-tag-grid {
