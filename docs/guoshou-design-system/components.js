@@ -462,6 +462,33 @@ function runtime(root = document) {
   });
 }
 runtime();
+// Export the same four vector resources used by the live native checkboxes.
+const checkboxSources = new Map();
+function checkboxSvg(state) {
+  if (!checkboxSources.has(state)) {
+    const source = fetch('assets/table-reference/gs-' + state + '.svg').then(response => {
+      if (!response.ok) throw new Error('多选框资源读取失败');
+      return response.text();
+    }).catch(error => {
+      checkboxSources.delete(state);
+      throw error;
+    });
+    checkboxSources.set(state, source);
+  }
+  return checkboxSources.get(state);
+}
+
+async function checkboxCodeStyles() {
+  const sheet = document.querySelector('link[href^="audit-components.css"]').sheet;
+  let css = [...sheet.cssRules]
+    .filter(rule => /^\.audit-checkbox(?::|$)/.test(rule.selectorText))
+    .map(rule => rule.cssText).join('\n');
+  const states = ['unchecked', 'checked', 'indeterminate', 'disabled'];
+  const icons = await Promise.all(states.map(checkboxSvg));
+  return css.replace(/url\(["']?[^)"']*\/gs-(unchecked|checked|indeterminate|disabled)\.svg["']?\)/g,
+    (_, state) => 'url("data:image/svg+xml;base64,' + btoa(icons[states.indexOf(state)]) + '")');
+}
+
 async function svgFor(element) {
   await document.fonts.ready;
   if (!element.matches('.zsd-demo')) element = element.querySelector('[data-gs-tabs], .lt-controls') || element;
@@ -620,32 +647,23 @@ async function svgFor(element) {
       parts.push(vectorMarkup(node.outerHTML, x, y, rectangle.width, rectangle.height, style.color));
       return;
     }
-    if (node.matches('.audit-checkbox, [data-component-bitmap]')) {
+    if (node.matches('input[type="checkbox"]:not([role="switch"])')) {
+      const state = node.disabled ? 'disabled' : node.indeterminate ? 'indeterminate' : node.checked ? 'checked' : 'unchecked';
+      const size = Math.min(rectangle.width, rectangle.height);
+      parts.push(vectorMarkup(await checkboxSvg(state), x + (rectangle.width - size) / 2,
+        y + (rectangle.height - size) / 2, size, size, style.color));
+      return;
+    }
+    if (node.matches('[data-component-bitmap]')) {
       const imageUrl = style.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1];
       if (imageUrl) {
         const response = await fetch(imageUrl);
         if (!response.ok) throw new Error('组件图像资源读取失败');
-        if (node.matches('.audit-checkbox')) {
-          parts.push(vectorMarkup(await response.text(), x, y, rectangle.width, rectangle.height, style.color));
-          return;
-        }
         const bytes = new Uint8Array(await response.arrayBuffer());
         const data = btoa(String.fromCharCode(...bytes));
         parts.push('<image x="' + x + '" y="' + y + '" width="' + rectangle.width + '" height="' + rectangle.height + '" opacity="' + style.opacity + '" href="data:image/png;base64,' + data + '"/>');
         return;
       }
-    }
-    if (node.tagName === 'INPUT' && node.type === 'checkbox') {
-      const size = Math.min(rectangle.width, rectangle.height);
-      const left = x + (rectangle.width - size) / 2;
-      const top = y + (rectangle.height - size) / 2;
-      const selected = node.checked || node.indeterminate;
-      const accent = node.disabled ? '#CBCBCB' : '#FE7202';
-      const radius = Math.min(size / 2, parseFloat(style.borderTopLeftRadius) || 0);
-      parts.push('<rect x="' + (left + .5) + '" y="' + (top + .5) + '" width="' + (size - 1) + '" height="' + (size - 1) + '" rx="' + radius + '" fill="' + (selected ? accent : node.disabled ? '#F7F8FA' : '#ffffff') + '" stroke="' + (selected || node.disabled ? accent : '#999999') + '"/>');
-      if (node.indeterminate) parts.push('<path d="M' + (left + size * .25) + ' ' + (top + size * .5) + 'H' + (left + size * .75) + '" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>');
-      else if (node.checked) parts.push('<path d="M' + (left + size * .22) + ' ' + (top + size * .5) + 'l' + (size * .2) + ' ' + (size * .2) + ' ' + (size * .36) + ' ' + (-size * .4) + '" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>');
-      return;
     }
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(node.tagName)) {
       const value = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent || '' : node.value || node.placeholder;

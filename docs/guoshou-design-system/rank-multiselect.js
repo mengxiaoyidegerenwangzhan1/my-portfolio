@@ -1,7 +1,7 @@
 (function installRankMultiselect() {
   const host = document.querySelector('#visual-panel-components .select-control-demo');
   const name = '多选下拉 · 排名';
-  const stylesheet = 'rank-multiselect.css?v=20261126-rank-multiselect';
+  const stylesheet = 'rank-multiselect.css?v=20261218-gs-check4';
   const presets = ['1–10名', '11–20名', '21–50名', '51–100名', '101名以上'];
   const bound = (name, label) => `<label class="zr-bound">
     <input type="number" name="${name}" min="1" step="1" placeholder="第" aria-label="${label}" aria-describedby="zr-range-error">
@@ -151,11 +151,11 @@
     <div id="zr-rank-menu" class="zr-menu" role="group" aria-label="排名选项">
       <div class="zr-menu-body">
         <div class="zr-options">${presets.map((label, index) => `<label class="zr-option">
-          <input type="checkbox" class="zr-checkbox" value="${index}" data-component-bitmap><span>${label}</span>
+          <input type="checkbox" class="zr-checkbox audit-checkbox" value="${index}"><span>${label}</span>
         </label>`).join('')}</div>
         <form class="zr-range-form" novalidate>
           <div class="zr-range-fields">
-            <input type="checkbox" name="useCustom" class="zr-checkbox" aria-label="自定义排名区间" aria-describedby="zr-range-error" data-component-bitmap>
+            <input type="checkbox" name="useCustom" class="zr-checkbox audit-checkbox" aria-label="自定义排名区间" aria-describedby="zr-range-error">
             ${bound('minimum', '起始名次')}<span class="zr-dash" aria-hidden="true">–</span>${bound('maximum', '结束名次')}
           </div>
           <p class="zr-error" id="zr-range-error" role="alert"></p>
@@ -172,6 +172,7 @@
   const spec = `<dl class="component-rule-list">
     <div><dt>触发器</dt><dd>292 × 32px，圆角 20px，左右内距 12px</dd></div>
     <div><dt>菜单</dt><dd>与触发器同宽，间距 6px，圆角 8px，选项行高 32px</dd></div>
+    <div><dt>多选框</dt><dd>14 × 14px，圆角 4px。未选为白底，禁用为 #EBEBEB 灰底，描边均为 #C4C4C4。选中和半选用 #FFF4EB 底、#FFC394 描边，勾和横线用 #FE7202。</dd></div>
     <div><dt>多选</dt><dd>勾选后保留菜单。触发器尽量展示完整标签，剩余项用 +N</dd></div>
     <div><dt>自定义名次</dt><dd>填写正整数，允许只填一端。勾选自定义或按 Enter 应用</dd></div>
     <div><dt>占位文字</dt><dd>空值显示「第」，输入后隐藏，右侧单位「名」保留</dd></div>
@@ -189,6 +190,7 @@
       return [path, 'data:image/png;base64,' + btoa(String.fromCharCode(...bytes))];
     }));
     for (const [path, data] of embedded) css = css.replaceAll(path, data);
+    css += '\n' + await checkboxCodeStyles();
     const snapshot = widget.cloneNode(true);
     const checkboxes = widget.querySelectorAll('.zr-option input');
     snapshot.querySelectorAll('.zr-option input').forEach((input, index) => {

@@ -6,29 +6,30 @@
 
   const illustrations = [
     { id: 'empty', title: '空状态', caption: '暂无数据' },
-    { id: 'permission', title: '暂无权限', caption: '暂无访问权限' },
+    { id: 'permission', title: '暂无权限', caption: '暂无权限访问' },
     { id: 'network', title: '加载失败 / 网络异常', caption: '加载失败 / 网络异常' },
     { id: 'search', title: '搜索无结果', caption: '暂无搜索结果' },
     { id: 'not-found', title: '页面不存在（404）', caption: '页面不存在' }
   ];
-  const assetBase = 'assets/state-illustrations/';
+  const assetUrl = (id, format) => 'assets/state-illustrations/' + id + '.' + format + '?v=20261218-gs-art36';
   const svgCache = new Map();
   const copyIcon = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="5.5" y="4.5" width="7" height="9" rx=".5" stroke="currentColor"/><path d="M10.5 4V2.5h-7v9H5" stroke="currentColor" stroke-linejoin="round"/></svg>';
   const downloadIcon = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7.5l3 3 3-3M2.5 11v2.5h11V11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   panel.innerHTML = '<section id="state-illustrations" class="state-illustration-library" aria-labelledby="state-illustrations-title">' +
-    '<h2 id="state-illustrations-title">状态插画</h2>' +
+    '<div class="state-illustration-header"><h2 id="state-illustrations-title">状态插画</h2>' +
+      '<p>同屏出现多个空状态时，仅显示转圈加载动画。</p></div>' +
     '<nav class="state-illustration-nav" aria-label="状态插画目录">' + illustrations.map(item =>
       '<a href="#state-illustration-' + item.id + '">' + item.title + '</a>'
     ).join('') + '</nav>' +
     '<div class="state-illustration-grid">' + illustrations.map(item =>
       '<article class="state-illustration-card" id="state-illustration-' + item.id + '" aria-labelledby="state-title-' + item.id + '">' +
         '<div class="state-illustration-card-heading"><h3 id="state-title-' + item.id + '">' + item.title + '</h3></div>' +
-        '<figure class="state-illustration-preview"><img src="' + assetBase + item.id + '.svg" alt="" width="200" height="160" decoding="async">' +
+        '<figure class="state-illustration-preview"><img src="' + assetUrl(item.id, 'svg') + '" alt="" width="200" height="160" decoding="async">' +
           '<figcaption>' + item.caption + '</figcaption></figure>' +
         '<div class="state-illustration-actions">' +
-          '<a href="' + assetBase + item.id + '.png" download="guoshou-state-' + item.id + '.png" aria-label="下载' + item.title + ' PNG切图">' + downloadIcon + '<span>下载 PNG</span></a>' +
-          '<a href="' + assetBase + item.id + '.svg" download="guoshou-state-' + item.id + '.svg" aria-label="下载' + item.title + ' SVG切图">' + downloadIcon + '<span>下载 SVG</span></a>' +
+          '<a href="' + assetUrl(item.id, 'png') + '" download="guoshou-state-' + item.id + '.png" aria-label="下载' + item.title + ' PNG切图">' + downloadIcon + '<span>下载 PNG</span></a>' +
+          '<a href="' + assetUrl(item.id, 'svg') + '" download="guoshou-state-' + item.id + '.svg" aria-label="下载' + item.title + ' SVG切图">' + downloadIcon + '<span>下载 SVG</span></a>' +
           '<button type="button" data-state-art-copy="' + item.id + '" aria-label="复制' + item.title + ' SVG">' + copyIcon + '<span>复制 SVG</span></button>' +
         '</div>' +
       '</article>'
@@ -45,7 +46,7 @@
 
   function fetchSvg(id) {
     if (!svgCache.has(id)) {
-      const request = fetch(assetBase + id + '.svg').then(response => {
+      const request = fetch(assetUrl(id, 'svg')).then(response => {
         if (!response.ok) throw new Error('SVG unavailable');
         return response.text();
       }).then(text => {

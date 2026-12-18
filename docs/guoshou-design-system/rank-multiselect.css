@@ -134,20 +134,7 @@
 .zr-option:hover { background: #f6f6f8; }
 .zr-option:has(.zr-checkbox:checked) { color: var(--zr-accent); font-weight: 500; }
 
-.zr-checkbox {
-  appearance: none;
-  flex: none;
-  width: 14px;
-  height: 14px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: url("assets/rank-multiselect/filter-checkbox-unchecked.png") center / contain no-repeat;
-  cursor: pointer;
-}
-
-.zr-checkbox:checked { background-image: url("assets/rank-multiselect/filter-checkbox-checked.png"); }
-
+/* Ranking inputs share the four .audit-checkbox states with tables and cascading filters. */
 .zr-range-form { margin: 0; padding: 6px 12px 14px; }
 .zr-range-fields {
   display: grid;
