@@ -873,7 +873,7 @@ ${sheet}</style>
 ${c.html.trim()}
 <script>(${tabRuntime.toString()})();<\/script>
 </body></html>`;
-  for (const path of new Set(html.match(/assets\/tabs\/[\w-]+\.svg/g) || [])) {
+  for (const path of new Set(html.match(/assets\/tabs\/[\w-]+\.svg(?:\?v=[\w-]+)?/g) || [])) {
     const icon = await fetch(path);
     if (!icon.ok) throw new Error('选中指示条读取失败');
     html = html.replaceAll(path, 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(await icon.text()))));
@@ -885,13 +885,13 @@ function tabSpec(kind) {
   const rows = {
     primary: [
       ['用途','一级页面内容切换'],
-      ['示例尺寸','645 × 32 px，窄屏可横向滚动'],
+      ['示例尺寸','645 × 34 px，窄屏可横向滚动'],
       ['水平间距','左右内距 20 px，选项间距 20 px'],
       ['文字','PingFang SC，16 px，行高 Auto，字距 0'],
       ['未选中','Regular 400，#666666'],
       ['选中','Semibold 600，#333333'],
-      ['指示条','32 × 2 px，#FE7202。距文字下方 8 px，始终在选项下方居中。'],
-      ['底部分割线','1 px，#EBEBEB，与指示条底边对齐']
+      ['指示条','32 × 3 px，#FE7202。顶部两角为 3 px 圆角，距文字下方 8 px，始终在选项下方居中。'],
+      ['底部分割线','1 px，#EBEBEB，紧贴指示条下方，横贯整个页签栏。']
     ],
     module: [
       ['用途','同一模块内切换标题与内容'],

@@ -1,4 +1,4 @@
-/* 国寿基金研究 · 页签。三类共用等高的单行布局。 */
+/* 国寿基金研究 · 页签。一级高 34px，模块和胶囊高 32px。 */
 .gs-tabs {
   display:flex;
   align-items:center;
@@ -36,27 +36,26 @@
 .gs-tabs > [aria-selected="true"] {font-weight:500}
 .gs-tabs > [role="tab"]:focus-visible {outline:1px solid #666;outline-offset:-1px}
 
-/* 一级页签。分割线和指示条共用底边。 */
+/* 一级页签。指示条下方保留 1px 分隔线。 */
 .gs-tabs[data-gs-tabs="primary"] {
   width:645px;
+  height:34px;
   gap:20px;
-  padding:0 20px;
+  padding:0 20px 1px;
   box-shadow:inset 0 -1px var(--zc-line,#ebebeb);
   font-size:16px;
 }
 .gs-tabs[data-gs-tabs="primary"] > [role="tab"] {
   display:grid;
-  grid-template-rows:minmax(0,1fr) 2px;
+  height:33px;
+  grid-template-rows:minmax(0,1fr) 3px;
   justify-items:center;
   row-gap:8px;
   min-width:32px;
 }
 .gs-tabs[data-gs-tabs="primary"] > [aria-selected="true"] {font-weight:600}
-.gs-tabs .gs-tab-marker {display:block;flex:none;width:32px;height:2px;pointer-events:none}
-.gs-tabs [aria-selected="false"] .gs-tab-marker {
-  background:url("assets/tabs/tab-unselected.svg") center no-repeat;
-}
-.gs-tabs .gs-tab-marker img {display:block}
+.gs-tabs .gs-tab-marker {display:block;flex:none;width:32px;height:3px;pointer-events:none}
+.gs-tabs .gs-tab-marker img {display:block;width:100%;height:100%}
 .gs-tabs [aria-selected="false"] .gs-tab-marker img {display:none}
 
 /* 二级页签只通过字重与灰度标记当前模块。 */
