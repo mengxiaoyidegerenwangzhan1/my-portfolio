@@ -23,8 +23,9 @@
   --zc-positive:#CB3D48;
   --zc-negative:#36B397;
   --zc-success:#48CB95;
-  --zc-warning:#FFB44B;
-  --zc-danger:#F26173;
+  --zc-notice:#FFB44B;
+  --zc-warning:#F26173;
+  --zc-danger:var(--zc-warning);
   --zc-primary-hover-bg:#FFF8F3;
   --zc-primary-hover-border:#FFC08E80;
   --zc-primary-disabled-text:#D9C4B3;

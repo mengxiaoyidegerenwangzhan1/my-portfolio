@@ -250,7 +250,7 @@
 .period-condition .ml-threshold-bound input:focus-visible { outline: 0; }
 .period-condition .ml-threshold-dash { color: var(--cl-muted); }
 .period-condition [data-ml-custom-selected] :is(.ml-threshold-bound input, .ml-threshold-dash) { color: var(--cl-accent); }
-.period-condition .ml-threshold-error { margin: 6px 12px 0; color: #b63c58; font-size: 12px; }
+.period-condition .ml-threshold-error { margin: 6px 12px 0; color: var(--zc-warning, #F26173); font-size: 12px; }
 .period-condition .ml-threshold-error.is-wrapped { line-height: 22px; letter-spacing: .5px; }
 .period-condition .ml-threshold-error:empty { display: none; }
 

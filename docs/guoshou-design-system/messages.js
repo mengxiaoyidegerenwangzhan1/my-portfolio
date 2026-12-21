@@ -1,11 +1,13 @@
 (function installMessages() {
+  const warning = getComputedStyle(document.documentElement).getPropertyValue('--zc-warning').trim() || '#F26173';
+  const alertColors = {accent: warning, background: '#FFF0F2', border: '#FFD8DC'};
   const types = [
-    {type: 'error', title: '错误', text: '什么什么操作失败', accent: '#F26173', background: '#FFF0F2', border: '#FFD8DC', node: '610-83961'},
-    {type: 'warning', title: '警告', text: '您选择了不同类型的基金，建议同类型基金对比更具有参考意义。', accent: getComputedStyle(document.documentElement).getPropertyValue('--zc-warning').trim() || '#FFB44B', background: '#FFFAF2', border: '#FFECD2', node: '610-83973'},
+    {type: 'error', title: '错误', text: '什么什么操作失败', ...alertColors, node: '610-83961'},
+    {type: 'warning', title: '警告', text: '您选择了不同类型的基金，建议同类型基金对比更具有参考意义。', ...alertColors, node: '610-83973'},
     {type: 'success', title: '正确', text: '什么什么操作已经成功', accent: '#48CB95', background: '#F0FFF9', border: '#DBF2E9', node: '610-83985'}
   ];
 
-  const messageIcon = item => 'assets/messages/' + item.type + '.png' + (item.type === 'warning' ? '?v=ffb44b' : '');
+  const messageIcon = item => 'assets/messages/' + item.type + '.png' + (item.type === 'warning' ? '?v=f26173' : '');
 
   function markup(item, icon = messageIcon(item)) {
     return '<div class="guoshou-message" data-type="' + item.type + '" role="' + (item.type === 'success' ? 'status' : 'alert') + '">' +

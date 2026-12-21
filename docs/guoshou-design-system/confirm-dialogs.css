@@ -7,7 +7,7 @@
 }
 .gs-confirm, .gs-confirm *, .gs-confirm-result { box-sizing: border-box; }
 .gs-confirm {
-  --accent: var(--zc-danger, #F26173);
+  --accent: var(--zc-warning, #F26173);
   --tint: #FFF3F5;
   --edge: #FFA9B3;
   --cancel-edge: #EBEBEB;
@@ -25,7 +25,7 @@
   text-align: left;
 }
 .gs-confirm[data-kind="notice"] {
-  --accent: var(--zc-warning, #FFB44B);
+  --accent: var(--zc-notice, #FFB44B);
   --tint: #FFFBF3;
   --edge: #FFE2B4;
   --cancel-edge: rgba(234,234,234,.85);

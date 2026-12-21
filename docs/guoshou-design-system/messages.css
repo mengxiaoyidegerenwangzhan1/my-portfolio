@@ -17,15 +17,11 @@
   box-shadow: 0 0 12px rgba(0, 0, 0, .08);
   letter-spacing: 0; font: 400 12px/normal "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.guoshou-message[data-type="error"] {
-  --message-accent: #f26173;
+.guoshou-message[data-type="error"],
+.guoshou-message[data-type="warning"] {
+  --message-accent: var(--zc-warning, #F26173);
   --message-background: #fff0f2;
   --message-border: #ffd8dc;
-}
-.guoshou-message[data-type="warning"] {
-  --message-accent: var(--zc-warning, #FFB44B);
-  --message-background: #fffaf2;
-  --message-border: #ffecd2;
 }
 .guoshou-message[hidden], .message-restore[hidden] { display: none; }
 .guoshou-message-icon { display: block; flex: 0 0 12px; width: 12px; height: 12px; color: var(--message-accent); }

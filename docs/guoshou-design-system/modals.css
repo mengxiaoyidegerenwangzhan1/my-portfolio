@@ -52,10 +52,10 @@
 }
 .zc-task-time-wrap:focus-within .zc-task-clock { color: #333; }
 .zc-task-panel .zc-task-select-wrap:focus-within .zc-task-select-arrow { color: #333; }
-.zc-task-panel .zc-task-control[aria-invalid="true"] { border-color: #f26173; }
+.zc-task-panel .zc-task-control[aria-invalid="true"] { border-color: var(--zc-warning, #F26173); }
 .zc-task-control:disabled { color: #cbcbcb; background: #f7f8fa; cursor: not-allowed; }
 .zc-task-textarea { height: 100px; padding-block: 8px; border-radius: 12px; line-height: 24px; letter-spacing: .5px; overflow: auto; resize: none; }
-.zc-task-error { margin: 4px 0 0; color: #f26173; font-size: 12px; line-height: normal; }
+.zc-task-error { margin: 4px 0 0; color: var(--zc-warning, #F26173); font-size: 12px; line-height: normal; }
 .zc-task-footer {
   display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px;
   padding: 12px 24px 16px; border-top: 1px solid #eee;

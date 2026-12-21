@@ -14,15 +14,18 @@ const GuoshouDropdowns = (() => {
     {label:'债券指数',children:['中债综合指数','中证全债指数']},{label:'基金指数',children:['股票基金指数','混合基金指数']},{label:'商品指数',children:['商品综合指数']},{label:'港股指数',children:['恒生指数','恒生科技指数']}
   ];
     const sectors = ['申万行业分类','中证行业分类','中信行业分类','证监会行业分类','板块分布'];
-    const types = ['货币型','股票型','债券型','混合型','指数型'];
     const cascade = kind === 'cascade', multi = kind === 'multi';
-    const title = multi ? '类型' : '基准';
+    // Both multi-selects share the same field, menu, chip measurement and keyboard handling.
+    const variants = multi ? [
+      {key:'type', title:'类型', choices:['货币型','股票型','债券型','混合型','指数型'], unit:'亿'},
+      {key:'rank', title:'排名', choices:['1–10名','11–20名','21–50名','51–100名','101名以上'], unit:'名'}
+    ] : [{key:kind, title:'基准'}];
     const icon = name => {
       const size = name === 'tick' ? ' width="14" height="14"' : '';
       return '<img src="' + icons[name] + '"' + size + ' alt="" draggable="false">';
     };
     const box = checked => '<span class="gs-dd-box">' + (checked ? icon('check') : '') + '</span>';
-    const instance = (mode) => `<div class="gs-dd-instance gs-dd-${mode}" data-mode="${mode}">
+    const instance = ({key,title}) => `<div class="gs-dd-instance" data-mode="${key}">
       <div class="gs-dd-field"><span class="gs-dd-label">${title}</span><span class="gs-dd-contents"></span>
         <button type="button" class="gs-dd-toggle" aria-expanded="false"></button>
         <span class="gs-dd-arrow">${icon('right')}</span>
@@ -30,8 +33,7 @@ const GuoshouDropdowns = (() => {
       <div class="gs-dd-menu gs-dd-${kind}" role="${kind==='single'?'listbox':'group'}" aria-label="${title}选项" hidden></div>
     </div>`;
     root.dataset.kind = kind;
-    const examples = multi ? `<div class="gs-dd-left">${instance('empty')}${instance('filled')}</div>` : '';
-    root.innerHTML = `<div class="gs-dd-strip">${examples}${instance('right')}</div>`;
+    root.innerHTML = `<div class="gs-dd-strip">${variants.map(instance).join('')}</div>`;
     const widgets = [];
     const levels = (path) => {
       let list = tree;
@@ -41,19 +43,20 @@ const GuoshouDropdowns = (() => {
         return item.label || item;
       });
     };
-    for (const host of root.querySelectorAll('.gs-dd-instance')) {
+    for (const {key,title,choices,unit} of variants) {
+      const host = root.querySelector('[data-mode="'+key+'"]');
+      const rank = key === 'rank', empty = rank ? '不限' : '请选择';
       const find = s => host.querySelector(s);
       const trigger = find('.gs-dd-toggle'), text = find('.gs-dd-contents'), menu = find('.gs-dd-menu');
-      const example = host.dataset.mode === 'right', filled = host.dataset.mode !== 'empty';
-      let chosen = !filled ? [] : multi ? (example ? [0,1,2,3] : [0,1,2]) : cascade ? [0,0,0,0] : [0];
-      let path = [...chosen], opened = false, preview = example && multi;
+      let chosen = multi ? (rank ? [] : [0,1]) : cascade ? [0,0,0,0] : [0];
+      let path = [...chosen], opened = false;
       let range = ['', ''], useRange = false, invalid = '';
       const labels = () => {
         if (cascade) return levels(chosen);
         if (!multi) return chosen.map(i => sectors[i]);
-        const result = chosen.map(i => types[i]);
+        const result = chosen.map(i => choices[i]);
         if (useRange && !invalid && range.some(Boolean)) {
-          result.push(range[0] && range[1] ? range.join('–')+'亿' : range[0] ? '≥'+range[0]+'亿' : '≤'+range[1]+'亿');
+          result.push((range[0] && range[1] ? range.join('–') : range[0] ? '≥'+range[0] : '≤'+range[1]) + unit);
         }
         return result;
       };
@@ -91,14 +94,14 @@ const GuoshouDropdowns = (() => {
       }
       function sync(notify=false) {
         const values = labels();
-        const full = values.join(cascade?' / ':'、') || '请选择';
+        const full = values.join(cascade?' / ':'、') || empty;
         trigger.title = full;
         trigger.setAttribute('aria-label', title+' '+full);
-        if (!values.length) text.innerHTML = '<span class="gs-dd-empty">请选择</span>';
+        if (!values.length) text.innerHTML = '<span class="gs-dd-empty">'+empty+'</span>';
         else if (!multi) text.innerHTML = '<span class="gs-dd-text">'+values.at(-1)+'</span>';
         else fitChips(values);
         host.dataset.value = JSON.stringify(values);
-        if (notify) host.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{value:values}}));
+        if (notify) host.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{value:values,field:key}}));
       }
       function drawColumns(focusLevel=-1) {
         let list = tree;
@@ -121,25 +124,30 @@ const GuoshouDropdowns = (() => {
         }
       }
       function drawMulti() {
-        const rows = types.map((name,i) => {
+        const rows = choices.map((name,i) => {
           const checked = chosen.includes(i);
-          return `<button type="button" class="gs-dd-row${preview && i===2?' gs-dd-preview':''}" role="checkbox" aria-checked="${checked}" data-index="${i}">${box(checked)}<span>${name}</span></button>`;
+          return `<button type="button" class="gs-dd-row" role="checkbox" aria-checked="${checked}" data-index="${i}">${box(checked)}<span>${name}</span></button>`;
         }).join('');
-        const field = (placeholder,i) => `<label class="gs-dd-amount"><input type="number" min="0" step="any" inputmode="decimal" aria-label="${placeholder}规模（亿）" placeholder="${placeholder}" value="${range[i]}"><span>亿</span></label>`;
+        const field = (name,i) => `<label class="gs-dd-amount">
+          <input type="number" min="${rank?1:0}" step="${rank?1:'any'}" inputmode="${rank?'numeric':'decimal'}"
+            aria-label="${rank ? (i?'结束名次':'起始名次') : name+'规模（亿）'}"
+            placeholder="${rank?'第':name}" value="${range[i]}"><span>${unit}</span></label>`;
         menu.innerHTML = rows+`<div class="gs-dd-range">
-          <button type="button" data-range role="checkbox" aria-checked="${useRange}" aria-label="按规模筛选">${box(useRange)}</button>
+          <button type="button" data-range role="checkbox" aria-checked="${useRange}" aria-label="${rank?'自定义排名区间':'按规模筛选'}">${box(useRange)}</button>
           ${field('最低',0)}${icon('dash')}${field('最高',1)}
           </div><div class="gs-dd-range-error" role="status" hidden></div>
-          <div class="gs-dd-rule"></div><button type="button" class="gs-dd-clear">${clearContent}</button>`;
+          <div class="gs-dd-rule"></div><button type="button" class="gs-dd-clear" aria-label="清空${title}">${clearContent}</button>`;
         validate();
       }
       function validate() {
         const fields = [...menu.querySelectorAll('input')];
         invalid = '';
         if (useRange) {
-          if (fields.some(f => f.validity.badInput || f.validity.rangeUnderflow)) invalid = '请输入非负数';
-          else if (range.every(Boolean) && Number(range[0])>Number(range[1])) invalid = '最低规模不能高于最高规模';
+          if (fields.some(f => !f.validity.valid)) invalid = rank ? '请输入大于或等于 1 的整数' : '请输入非负数';
+          else if (range.every(Boolean) && Number(range[0])>Number(range[1]))
+            invalid = rank ? '起始值不能大于结束值' : '最低规模不能高于最高规模';
         }
+        fields.forEach(f => f.setAttribute('aria-invalid',String(!!invalid)));
         const check = find('[data-range]');
         check.setAttribute('aria-checked',String(useRange));
         check.innerHTML = box(useRange);
@@ -156,34 +164,27 @@ const GuoshouDropdowns = (() => {
         }).join('');
       }
       function position() {
-        if (!opened) return;
+        if (!opened || multi) return;
         const left = host.getBoundingClientRect().left - root.getBoundingClientRect().left;
         menu.style.left = Math.min(0,root.clientWidth - left - menu.offsetWidth)+'px';
       }
-      function show(next) {
+      function show(next, initial=false) {
         opened = next;
         trigger.setAttribute('aria-expanded',String(next));
         find('.gs-dd-arrow').innerHTML = icon(next?'down':'right');
         menu.hidden = !next;
         if (next) {
           for (const peer of widgets) {
-            if (peer.host !== host && peer.trigger.getAttribute('aria-expanded')==='true') peer.show(false);
+            if (!initial && peer.host !== host && peer.trigger.getAttribute('aria-expanded')==='true') peer.show(false);
           }
           path = [...chosen];
           draw();
           position();
         } else {
           delete host.dataset.active;
-          preview = false;
         }
       }
-      function interact() {
-        if (!preview) return;
-        preview = false;
-        menu.querySelector('.gs-dd-preview')?.classList.remove('gs-dd-preview');
-      }
       function activate() {
-        interact();
         host.dataset.active = '';
       }
       function choose(row) {
@@ -243,10 +244,11 @@ const GuoshouDropdowns = (() => {
           find('.gs-dd-clear').focus({preventScroll:true});
         }
       });
-      menu.addEventListener('pointerenter', interact);
       menu.addEventListener('pointerdown', activate);
+      if (multi) menu.addEventListener('focusin', activate);
       menu.addEventListener('input', e => {
         if (!multi || !e.target.matches('input')) return;
+        activate();
         range = Array.from(menu.querySelectorAll('input'), el=>el.value);
         useRange = range.some(Boolean) || e.target.validity.badInput;
         validate(); sync(true);
@@ -283,7 +285,7 @@ const GuoshouDropdowns = (() => {
         }
       });
       widgets.push({host,show,position,trigger});
-      sync(); if (example) show(true);
+      sync(); show(true, true);
       if (multi) {
         // A tab may be hidden at mount time. Remeasure once visible and when
         // the content area or browser font metrics change.
@@ -291,11 +293,12 @@ const GuoshouDropdowns = (() => {
         document.fonts?.ready.then(() => fitChips());
       }
     }
-    // 展开态样例在首次交互前保留，便于并排核对默认态。
+    // 首次展示时并排打开，便于对照两种区间。
     const dismiss = event => {
       for (const widget of widgets) {
-        if (!widget.host.hasAttribute('data-active') || widget.host.contains(event.target)) continue;
-        if (event.target.closest('.actions')) continue;
+        if (widget.host.contains(event.target) || event.target.closest('.actions')) continue;
+        if (!widget.host.hasAttribute('data-active')) continue;
+        if (multi && root.contains(event.target)) continue;
         widget.show(false);
       }
     };
@@ -325,8 +328,10 @@ const GuoshouDropdowns = (() => {
       ['回填','按选择顺序显示能完整放下的名称和删除按钮，不截断文字。放不下的选项合并为 +N，移入可查看名称。点击 × 移除对应项或折叠项。'],
       ['底部清空','图标 14 × 14 px，间距 4 px，文字 12 px Medium。默认 #666666，移入时图标与文字同步变为 #FF8B35。'],
       ['已选项关闭','12 × 12 px，默认 #C8C8C8，鼠标移入图标时为 #B4B4B4，移出恢复。'],
-      ['规模区间','输入框高 30 px，数字使用 Roboto 14 px，单位为亿，可单独设置最低或最高值。']
-    ], '勾选后立即回填，菜单保持展开。点击「清空」同时清除类型和规模区间。']
+      ['规模区间','高度 30 px，数字使用 Roboto 14 px，单位为亿。允许非负小数，可只填最低或最高值。'],
+      ['排名区间','输入大于或等于 1 的整数，单位为名。可只填一端。选择预设排名或输入自定义名次后立即回填。'],
+      ['校验警告','输入不合法或起始值高于结束值时，输入框描边和 12 px 提示文字均为 #F26173。纠正后恢复。']
+    ], '勾选后立即回填，菜单保持展开。点击「清空」只清除当前下拉框的勾选和区间，不影响另一个下拉框。']
   };
 
   async function exportCode(kind) {

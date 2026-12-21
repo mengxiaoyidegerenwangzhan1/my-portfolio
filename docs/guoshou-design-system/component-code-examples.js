@@ -66,7 +66,7 @@
         ['事件', 'timerangechange 返回已生效的 start、end 和 source。'],
       ],
       code: standalone(dateOnly ? '日期区间' : '时段快捷选择与日期区间', [
-        stylesheet('linked-time.css?v=20261218-gs-date-focus'),
+        stylesheet(document.querySelector('link[href^="linked-time.css"]').getAttribute('href')),
         '<div id="date-range" class="linked-time-widget" data-linked-time',
         '  data-inception="2001-12-18" ' + options + '></div>',
         script('linked-time.js?v=20261218-gs-type'),
@@ -208,7 +208,7 @@
         ['事件', '监听 timerangechange，读取选项、显示名称与实际起止日期。']
       ],
       code: standalone('快捷选胶囊', [
-        stylesheet('linked-time.css?v=20261218-gs-date-focus'),
+        stylesheet(document.querySelector('link[href^="linked-time.css"]').getAttribute('href')),
         stylesheet('quick-select.css?v=20261218-gs-pill-1'),
         '<div data-quick-select data-selection="common"></div>',
         script('linked-time.js?v=20261218-gs-type'),

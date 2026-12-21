@@ -7,7 +7,7 @@
   --dd-width:200px; --dd-menu:200px; --dd-height:178px;
 }
 .gs-dd-demo[data-kind="cascade"] { --dd-menu:591px; --dd-height:176px }
-.gs-dd-demo[data-kind="multi"] { --dd-width:272px; --dd-menu:272px; --dd-height:246px }
+.gs-dd-demo[data-kind="multi"] { --dd-width:272px; --dd-menu:272px }
 .gs-dd-demo *, .gs-dd-demo *::after { box-sizing:border-box }
 .gs-dd-demo [hidden] { display:none !important }
 .gs-dd-demo button, .gs-dd-demo input {
@@ -18,10 +18,10 @@
 .gs-dd-demo img { flex:none; display:block }
 .gs-dd-demo button:focus-visible { outline:2px solid #999; outline-offset:-2px }
 .gs-dd-strip { display:flex; flex-wrap:wrap; align-items:flex-start; gap:32px 47px; width:100%; padding:5px 0 }
-.gs-dd-left { display:grid; gap:32px; width:var(--dd-width); max-width:100% }
-.gs-dd-demo[data-kind="multi"] .gs-dd-left { gap:38px }
 .gs-dd-instance { position:relative; min-width:0; max-width:100%; width:var(--dd-width) }
-.gs-dd-right { width:var(--dd-menu); min-height:calc(40px + var(--dd-height)) }
+.gs-dd-demo:not([data-kind="multi"]) .gs-dd-instance:has(.gs-dd-toggle[aria-expanded="true"]) {
+  width:var(--dd-menu); min-height:calc(40px + var(--dd-height));
+}
 .gs-dd-instance[data-active] { z-index:5 }
 .gs-dd-field {
   width:var(--dd-width); max-width:100%; height:32px; padding:0 12px; border-radius:20px;
@@ -66,9 +66,10 @@
 }
 .gs-dd-cascade .gs-dd-row { color:#666; border-radius:0 }
 .gs-dd-menu .gs-dd-row:is([aria-selected="true"], [aria-checked="true"]) { font-weight:500; color:var(--zc-heading,#333333) }
-.gs-dd-row:hover:enabled, .gs-dd-row:focus-visible, .gs-dd-row.gs-dd-preview,
+.gs-dd-row:hover:enabled, .gs-dd-row:focus-visible,
 .gs-dd-cascade .gs-dd-row[aria-selected="true"] { background:var(--zc-option-hover,#f9f9f9) }
 .gs-dd-row:disabled { color:var(--zc-disabled,#d5d5d5); cursor:not-allowed; opacity:1 }
+.gs-dd-menu.gs-dd-multi { position:static; width:100%; margin-top:8px }
 .gs-dd-multi .gs-dd-row { color:var(--zc-heading,#333333); justify-content:flex-start }
 .gs-dd-demo .gs-dd-box {
   display:grid; place-content:center; flex:none; width:14px; height:14px;
@@ -85,8 +86,8 @@
 .gs-dd-amount input { flex:1; width:0; min-width:0; outline:0; color:var(--zc-heading,#333333); font-family:Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums; -moz-appearance:textfield }
 .gs-dd-amount input::placeholder { font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:#999; opacity:1 }
 .gs-dd-amount input::-webkit-inner-spin-button, .gs-dd-amount input::-webkit-outer-spin-button { appearance:none }
-.gs-dd-range[aria-invalid=true] .gs-dd-amount { border-color:#f26173 }
-.gs-dd-range-error { padding:0 12px 6px; font-size:12px; color:#ba3243 }
+.gs-dd-range[aria-invalid=true] .gs-dd-amount { border-color:var(--zc-warning,#F26173) }
+.gs-dd-range-error { padding:0 12px 6px; font-size:12px; color:var(--zc-warning,#F26173) }
 .gs-dd-rule { height:1px; background:var(--zc-line,#ebebeb) }
 .gs-dd-menu .gs-dd-clear {
   width:42px; height:17px; display:flex; align-items:center; gap:4px; margin:8px 12px 0 auto;
@@ -94,14 +95,15 @@
 }
 .gs-dd-menu .gs-dd-clear:is(:hover,:focus-visible) { color:var(--zc-primary-hover,#FF8B35) }
 .gs-dd-clear svg { display:block; flex:none }
-.gs-dd-demo:not([data-kind="multi"]) .gs-dd-right:not(:has(.gs-dd-toggle[aria-expanded="true"])) { min-height:32px }
 @container dropdown (max-width:590px) {
-  .gs-dd-strip { row-gap:24px }
-  .gs-dd-left, [data-kind="multi"] .gs-dd-left { gap:16px }
+  .gs-dd-strip { gap:20px 24px }
 }
 
 #visual-panel-components #component-select .individual-component:has(.gs-dd-demo,.zcm-cascader) .individual-component-heading h4 {
   font-size:16px; font-weight:600; line-height:normal; letter-spacing:0; color:#333;
 }
 #visual-panel-components #component-select .component-demo-surface { min-width:0; overflow:visible }
-.gs-dd-right:has(.gs-dd-range[aria-invalid="true"]) { min-height:calc(66px + var(--dd-height)) }
+#visual-panel-components #component-select .individual-component { scroll-margin-top:85px }
+@media(max-width:1050px) {
+  #visual-panel-components #component-select .individual-component { scroll-margin-top:186px }
+}
